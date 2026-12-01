@@ -1,4 +1,4 @@
-// Published parking policy for catalog CO/UT resorts (data/parking.json).
+// Published parking policy for catalog resorts (data/parking.json).
 // Pure helpers can be unit-tested in Node. This is not live lot availability
 // and never claims a space is held.
 const GROUPS = [

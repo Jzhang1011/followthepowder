@@ -13,7 +13,10 @@ await loadParking(async () => raw);
 
 const ids = Object.keys(raw.resorts);
 test('catalog-sized parking file', () => {
-  assert.equal(ids.length, 24);
+  const catalog = JSON.parse(readFileSync(join(root, 'data/catalog.json'), 'utf8'));
+  const catalogIds = catalog.resorts.map(r => r.id);
+  assert.equal(ids.length, catalogIds.length);
+  assert.deepEqual([...ids].sort(), [...catalogIds].sort());
   for (const id of ids) {
     const r = raw.resorts[id];
     assert.ok(r.headline, id);
@@ -155,4 +158,57 @@ test('peek shows summary, today line, and book button when a URL exists', () => 
   assert.match(steam, /Paid parking; Upper Knoll/);
   assert.doesNotMatch(steam, /Book parking/);
   assert.doesNotMatch(steam, /park-src/);
+});
+
+test('Palisades: free midweek Dec 1, required Saturday Dec 5 before 1 PM PT', () => {
+  const p = raw.resorts.palisades;
+  const tuePT = new Date('2026-12-01T18:00:00Z'); // 10 AM PT
+  assert.equal(todayStatus(p, tuePT).status, 'free');
+  const satAM = new Date('2026-12-05T18:00:00Z'); // Sat Dec 5 10 AM PT
+  assert.equal(todayStatus(p, satAM).status, 'reservation_required');
+  const satPM = new Date('2026-12-05T21:30:00Z'); // 1:30 PM PT
+  assert.equal(todayStatus(p, satPM).status, 'free');
+});
+
+test('Crystal: required Saturday morning through Mar 28, not after noon or midweek', () => {
+  const c = raw.resorts.crystal;
+  const satAM = new Date('2027-01-09T18:00:00Z'); // Sat Jan 9 10 AM PT
+  assert.equal(todayStatus(c, satAM).status, 'reservation_required');
+  const satPM = new Date('2027-01-09T20:30:00Z'); // 12:30 PM PT
+  assert.equal(todayStatus(c, satPM).status, 'free');
+  const tuePT = new Date('2026-12-01T18:00:00Z');
+  assert.equal(todayStatus(c, tuePT).status, 'free');
+  const afterSeason = new Date('2027-04-03T18:00:00Z'); // Sat after Mar 28
+  assert.equal(todayStatus(c, afterSeason).status, 'free');
+});
+
+test('Whistler: no reservation required on Tuesday Dec 1; required Saturday morning', () => {
+  const w = raw.resorts.whistler;
+  const tuePT = new Date('2026-12-01T18:00:00Z'); // 10 AM PT
+  assert.notEqual(todayStatus(w, tuePT).status, 'reservation_required');
+  const satAM = new Date('2026-12-05T16:00:00Z'); // Sat Dec 5 8 AM PT
+  assert.equal(todayStatus(w, satAM).status, 'reservation_required');
+  const satLate = new Date('2026-12-05T19:00:00Z'); // 11 AM PT, after 10:30
+  assert.notEqual(todayStatus(w, satLate).status, 'reservation_required');
+});
+
+test('Canadian prices are labelled CAD', () => {
+  const cyp = parkingHtml('cypress', t, tueMorning);
+  assert.match(cyp, /CAD \$15/);
+  assert.match(cyp, /CAD \$10/);
+  const blu = parkingHtml('blue-mountain-on', t, tueMorning);
+  assert.match(blu, /CAD \$15/);
+  assert.match(blu, /CAD \$30/);
+  const wh = parkingHtml('whistler', t, tueMorning);
+  assert.match(wh, /CAD \$21/);
+  assert.match(wh, /CAD \$13/);
+});
+
+test('known systems that do not require a general reservation this season', () => {
+  const tueMT = new Date('2026-12-05T17:00:00Z'); // Sat 10 AM MT
+  assert.notEqual(todayStatus(raw.resorts['big-sky'], tueMT).status, 'reservation_required');
+  assert.notEqual(todayStatus(raw.resorts['jackson-hole'], tueMT).status, 'reservation_required');
+  assert.notEqual(todayStatus(raw.resorts.mammoth, new Date('2026-12-05T18:00:00Z')).status, 'reservation_required');
+  const bach = todayStatus(raw.resorts['mt-bachelor'], new Date('2026-12-05T18:00:00Z'));
+  assert.notEqual(bach.status, 'reservation_required');
 });

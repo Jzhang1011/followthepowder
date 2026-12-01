@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "updated": "2026-12-01",
   "note": "Published parking policy compiled from official resort or official parking-operator pages on 2026-12-01, except where a source is tagged in the Sources footer (for example Ski Utah, a news report, or a prior season). This is not live lot availability and does not hold a parking space.",
   "resorts": {
@@ -1194,6 +1194,2634 @@
       "bookingLabel": null,
       "notes": [],
       "moreBookings": []
+    },
+    "palisades": {
+      "headline": "Reservation required weekends and holiday periods, Dec 5–Apr 11, before 1 PM",
+      "today": [
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2026-12-05",
+          "to": "2026-12-06"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2026-12-12",
+          "to": "2026-12-13"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2026-12-19",
+          "to": "2026-12-31"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2027-01-01",
+          "to": "2027-01-03"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2027-01-09",
+          "to": "2027-01-10"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2027-01-16",
+          "to": "2027-01-18"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2027-01-23",
+          "to": "2027-01-24"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2027-01-30",
+          "to": "2027-01-31"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2027-02-06",
+          "to": "2027-02-07"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2027-02-13",
+          "to": "2027-02-21"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2027-02-27",
+          "to": "2027-02-28"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2027-03-06",
+          "to": "2027-03-07"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2027-03-13",
+          "to": "2027-03-14"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2027-03-20",
+          "to": "2027-03-21"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2027-03-27",
+          "to": "2027-03-28"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2027-04-03",
+          "to": "2027-04-04"
+        },
+        {
+          "status": "reservation_required",
+          "until": "13:00",
+          "label": "reservation required before 1 PM",
+          "from": "2027-04-10",
+          "to": "2027-04-11"
+        },
+        {
+          "status": "free",
+          "label": "free parking, no reservation needed (midweek, or after 1 PM on reservation days)"
+        }
+      ],
+      "infoUrl": "https://www.palisadestahoe.com/mountain-information/parking-and-road-conditions/parking-program",
+      "bookingUrl": "https://www.parkpalisadestahoe.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.palisadestahoe.com/mountain-information/parking-and-road-conditions/parking-program"
+        },
+        {
+          "url": "https://www.parkpalisadestahoe.com/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Palisades and Alpine lots — weekend and holiday reservations",
+          "group": "reservation",
+          "price": "Most reservations are free; a limited number of advance paid reservations are $30 / car / day",
+          "when": "Required on the published weekend and holiday dates from Dec 5, 2026, through Apr 11, 2027, until 1 PM. After 1 PM on those days, parking is free and no reservation is required, as space becomes available. Midweek (Monday–Friday) outside holiday periods is free, first come, first served.",
+          "notes": "Free weekend reservations are released each week (Park Palisades Tahoe says Tuesdays at 12 PM and 7 PM). Cancel by 9 AM PT the day of or a $100 no-show fee may apply ($200 if unpaid within 10 days). Parking without a required reservation may be cited. A reservation is for a designated base area (The Village at Palisades Tahoe or Alpine Main Lodge), not a specific stall."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "mammoth": {
+      "headline": "Free and paid lots, no reservation needed",
+      "today": [
+        {
+          "status": "paid",
+          "label": "free general lots; preferred parking is paid, first come, first served"
+        }
+      ],
+      "infoUrl": "https://www.mammothmountain.com/discover-mammoth/getting-around/parking",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.mammothmountain.com/discover-mammoth/getting-around/parking"
+        }
+      ],
+      "lots": [
+        {
+          "name": "General lots at Main, Canyon, and Eagle Lodges, plus Chair 4 and Chair 2 (The Mill)",
+          "group": "free",
+          "price": "Free",
+          "when": "Lots typically open at 6:00 AM, and may be limited or delayed by conditions. Overnight parking is prohibited in winter."
+        },
+        {
+          "name": "Preferred parking at all lodges",
+          "group": "paid",
+          "price": "Price not listed",
+          "when": "First come, first served. Pay a parking attendant. The space is not held if you leave."
+        },
+        {
+          "name": "The Village lots",
+          "group": "paid",
+          "price": "Free 2-hour spaces; paid parking in the general lot (price not listed)",
+          "when": "Town shuttle hub; not a mountain-base reservation lot."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "june": {
+      "headline": "Parking details not published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official page for current parking details"
+        }
+      ],
+      "infoUrl": "https://www.junemountain.com/plan-your-trip/getting-here",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.junemountain.com/plan-your-trip/getting-here"
+        }
+      ],
+      "lots": [
+        {
+          "name": "June Mountain parking lot",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "The official getting-here page describes a parking lot about 4 miles from the south junction of US 395 and State Route 158, and says to arrive early because parking can fill on busy weekends. It does not list a price or a reservation requirement."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": [
+        "The official pages checked do not list a parking price or reservation program."
+      ]
+    },
+    "big-bear": {
+      "headline": "Paid base lots on peak dates; buy ahead or pay on arrival if space remains",
+      "today": [
+        {
+          "status": "paid",
+          "label": "paid parking may be in effect in the base lots on published peak dates"
+        }
+      ],
+      "infoUrl": "https://www.bigbearmountainresort.com/transportation/parking",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.bigbearmountainresort.com/transportation/parking"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Snow Summit and Bear Mountain base lots — peak dates",
+          "group": "paid",
+          "price": "$30–$40",
+          "when": "Paid parking is in effect on published dates: Dec 11–31, 2026; Jan 1–10, 15–18, 22–24, 29–31, 2027; Feb 5–7, 12–21, 26–28, 2027; Mar 5–7, 12–14, 19–21, 26–28, 2027. Spaces are first come, first served. Online tickets must be purchased at least 24 hours ahead; same-day purchases may be available from an attendant if space remains. Daily paid parking is refundable; premium parking passes are non-refundable.",
+          "notes": "The official page covers Big Bear Mountain Resort lots at Snow Summit and Bear Mountain. Public City of Big Bear Lake lots with free Mountain Transit are also mentioned as an option."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "snow-valley": {
+      "headline": "Paid base lots on peak dates; some passholders park free",
+      "today": [
+        {
+          "status": "paid",
+          "label": "paid parking may be in effect in the base lots on published peak dates"
+        }
+      ],
+      "infoUrl": "https://www.bigbearmountainresort.com/transportation/parking",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.bigbearmountainresort.com/transportation/parking"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Snow Valley base lots — peak dates",
+          "group": "paid",
+          "price": "$25–$30",
+          "when": "Paid parking is in effect on published dates: Dec 11–31, 2026; Jan 1–10, 15–18, 22–24, 29–31, 2027; Feb 5–7, 12–21, 26–28, 2027; Mar 5–7, 12–14, 19–21, 26–28, 2027. Spaces are first come, first served. Online tickets must be purchased at least 24 hours ahead; same-day purchases may be available from an attendant if space remains.",
+          "notes": "Ikon Pass, Ikon Base Pass, BBMR Anytime, BBMR Midweek, and Snow Valley Anytime season pass holders park for free at Snow Valley, according to the official page."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "sierra-at-tahoe": {
+      "headline": "Reservation required weekends and holidays, Dec 19–Apr 4, before noon",
+      "today": [
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "from": "2026-12-19",
+          "to": "2027-01-03"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "from": "2027-01-09",
+          "to": "2027-01-10"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "from": "2027-01-16",
+          "to": "2027-01-18"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "from": "2027-01-23",
+          "to": "2027-01-24"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "from": "2027-01-30",
+          "to": "2027-01-31"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "from": "2027-02-06",
+          "to": "2027-02-07"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "from": "2027-02-13",
+          "to": "2027-02-15"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "from": "2027-02-19",
+          "to": "2027-02-21"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "from": "2027-02-27",
+          "to": "2027-02-28"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "from": "2027-03-06",
+          "to": "2027-03-07"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "from": "2027-03-13",
+          "to": "2027-03-14"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "from": "2027-03-20",
+          "to": "2027-03-21"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "from": "2027-03-27",
+          "to": "2027-03-28"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "from": "2027-04-03",
+          "to": "2027-04-04"
+        },
+        {
+          "status": "free",
+          "label": "no reservation needed after noon, on non-holiday weekdays, or before Dec 19"
+        }
+      ],
+      "infoUrl": "https://sierraattahoe.com/parking/",
+      "bookingUrl": "https://sierraattahoe.com/parking/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://sierraattahoe.com/parking/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Lots A–F — weekend and holiday reservations",
+          "group": "reservation",
+          "price": "$25 / day; free for Sierra-at-Tahoe passholders (on valid days) and for vehicles with 4+ people",
+          "when": "Required every Saturday and Sunday, plus holiday periods, from Dec 19, 2026, through Apr 4, 2027, until 12 PM. Holiday periods listed: Dec 19, 2026–Jan 1, 2027; Jan 18; Feb 15; Feb 19, 2027. After 12 PM, no reservation is required (first come, first served, as space allows). Midweek outside those dates is first come, first served.",
+          "carpool": "4+ people: free reservation, validated on arrival.",
+          "notes": "Ikon Pass and Powder Alliance passholders do not get free reservations unless they are carpooling with 4+ people. Cancel by 8 AM the day of. The official page says not to arrive without a reservation during required hours; after noon, leftover space is first come, first served. A reservation is for access to Sierra lots, not a specific stall."
+        },
+        {
+          "name": "Premier Parking Lot (front of C Lot)",
+          "group": "reservation",
+          "price": "Season Premier Parking Pass (daily rate not listed)",
+          "when": "Open daily for 2026/27. A reservation is still required on weekends and holiday periods."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "heavenly": {
+      "headline": "Reservation required at California Base weekends and peak mornings until 11:30 AM; Nevada lots are free",
+      "today": [
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2026-12-12",
+          "to": "2026-12-13"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2026-12-19",
+          "to": "2026-12-24"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2026-12-26",
+          "to": "2026-12-31"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2027-01-01",
+          "to": "2027-01-03"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2027-01-09",
+          "to": "2027-01-10"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2027-01-16",
+          "to": "2027-01-18"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2027-01-23",
+          "to": "2027-01-24"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2027-01-30",
+          "to": "2027-01-31"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2027-02-06",
+          "to": "2027-02-07"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2027-02-13",
+          "to": "2027-02-15"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2027-02-19",
+          "to": "2027-02-21"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2027-02-27",
+          "to": "2027-02-28"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2027-03-06",
+          "to": "2027-03-07"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2027-03-13",
+          "to": "2027-03-14"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2027-03-20",
+          "to": "2027-03-21"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2027-03-27",
+          "to": "2027-03-28"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM at California Base",
+          "from": "2027-04-03",
+          "to": "2027-04-04"
+        },
+        {
+          "status": "free",
+          "label": "no reservation needed after 11:30 AM, on non-peak weekdays, or in the Nevada-side lots"
+        }
+      ],
+      "infoUrl": "https://www.parkheavenly.com/parkingreservations",
+      "bookingUrl": "https://www.parkheavenly.com/parkingreservations",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.parkheavenly.com/parkingreservations"
+        }
+      ],
+      "lots": [
+        {
+          "name": "California Base Area lot",
+          "group": "reservation",
+          "price": "$20 / reservation for 1–3 passengers; free for carpools of 4+",
+          "when": "Reservations required on weekends and listed peak dates from Dec 12, 2026, through Apr 4, 2027, until 11:30 AM. After 11:30 AM, parking in this lot is free and no reservation is required. Christmas Day is not on the official reservation-date list.",
+          "carpool": "4+ occupants: free reservation, must be verified.",
+          "notes": "Cancel by 8 AM; a $50 no-show fee applies."
+        },
+        {
+          "name": "Nevada-side lots (Boulder and Stagecoach)",
+          "group": "free",
+          "price": "Free",
+          "when": "No reservation required on weekends and peak periods, according to Park Heavenly."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "northstar": {
+      "headline": "Reservations required in Village View and Preferred lots on peak mornings; Castle Peak is free",
+      "today": [
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2026-12-12",
+          "to": "2026-12-13"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2026-12-19",
+          "to": "2026-12-31"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2027-01-01",
+          "to": "2027-01-03"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2027-01-09",
+          "to": "2027-01-10"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2027-01-16",
+          "to": "2027-01-18"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2027-01-23",
+          "to": "2027-01-24"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2027-01-30",
+          "to": "2027-01-31"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2027-02-06",
+          "to": "2027-02-07"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2027-02-13",
+          "to": "2027-02-21"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2027-02-27",
+          "to": "2027-02-28"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2027-03-06",
+          "to": "2027-03-07"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2027-03-13",
+          "to": "2027-03-14"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2027-03-20",
+          "to": "2027-03-21"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2027-03-27",
+          "to": "2027-03-28"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2027-04-03",
+          "to": "2027-04-04"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM in Village View (Preferred lot until 3 PM)",
+          "from": "2027-04-10",
+          "to": "2027-04-11"
+        },
+        {
+          "status": "paid",
+          "label": "no reservation needed in Village View after 11:30 AM or midweek; Castle Peak is free; Preferred is paid daily"
+        }
+      ],
+      "infoUrl": "https://www.northstarcalifornia.com/explore-the-resort/about-the-resort/getting-here.aspx",
+      "bookingUrl": "https://www.parknorthstar.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.northstarcalifornia.com/explore-the-resort/about-the-resort/getting-here.aspx"
+        },
+        {
+          "url": "https://www.parknorthstar.com/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Castle Peak lots",
+          "group": "free",
+          "price": "Free",
+          "when": "Free every day, no reservation required. Midweek these lots open once Village View is full, with a shuttle until 6 PM. Weekends have a free shuttle to the Village until 10 PM. No overnight camping."
+        },
+        {
+          "name": "Village View lots",
+          "group": "reservation",
+          "price": "$20 for 1–3 passengers on reservation days; free for 4+; free midweek and after 11:30 AM",
+          "when": "Reservations required on weekends and listed peak periods between 7:00 AM and 11:30 AM. After 11:30 AM on those days, parking is free and no reservation is required. Monday–Friday non-peak is free, first come, first served.",
+          "carpool": "4+ occupants: free reservation; check in with all occupants in the vehicle starting at 7 AM."
+        },
+        {
+          "name": "Preferred Paid lot (closest to the Village)",
+          "group": "reservation",
+          "price": "$25 Monday–Friday; $50 weekends and peak periods; free for 4+ with a carpool reservation",
+          "when": "Paid every day. Reservations required on weekends and peak periods from 7 AM to 3 PM. Guests must be parked by 1 PM to guarantee a reservation. Complimentary after 3 PM. Paid parking begins at 5:30 AM."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "kirkwood": {
+      "headline": "Reservation required in all lots weekends and peak mornings until 11:30 AM",
+      "today": [
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2026-12-12",
+          "to": "2026-12-13"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2026-12-19",
+          "to": "2026-12-24"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2026-12-26",
+          "to": "2026-12-31"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2027-01-01",
+          "to": "2027-01-03"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2027-01-09",
+          "to": "2027-01-10"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2027-01-16",
+          "to": "2027-01-18"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2027-01-23",
+          "to": "2027-01-24"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2027-01-30",
+          "to": "2027-01-31"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2027-02-06",
+          "to": "2027-02-07"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2027-02-13",
+          "to": "2027-02-15"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2027-02-19",
+          "to": "2027-02-21"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2027-02-27",
+          "to": "2027-02-28"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2027-03-06",
+          "to": "2027-03-07"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2027-03-13",
+          "to": "2027-03-14"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2027-03-20",
+          "to": "2027-03-21"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2027-03-27",
+          "to": "2027-03-28"
+        },
+        {
+          "status": "reservation_required",
+          "until": "11:30",
+          "label": "reservation required before 11:30 AM",
+          "from": "2027-04-03",
+          "to": "2027-04-04"
+        },
+        {
+          "status": "free",
+          "label": "free parking, no reservation needed after 11:30 AM or on non-peak weekdays"
+        }
+      ],
+      "infoUrl": "https://www.parkkirkwood.com/parkingreservations",
+      "bookingUrl": "https://www.parkkirkwood.com/parkingreservations",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.parkkirkwood.com/parkingreservations"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Orange-zone lots (Village, Upper/Middle 7, Red Cliffs, Chair 5/6, Chair 9, and others listed on Park Kirkwood)",
+          "group": "reservation",
+          "price": "$20 / reservation for 1–3 passengers; free for carpools of 4+ and ADA",
+          "when": "Reservations required until 11:30 AM on weekends and listed peak dates from Dec 12, 2026, through Apr 4, 2027. After 11:30 AM (Park Kirkwood also says after 12 PM in one FAQ line) and on non-peak weekdays, parking is free in all lots with no reservation.",
+          "carpool": "4+ occupants: free reservation in Orange zones; check in with an attendant for a voucher.",
+          "notes": "Cancel by 8 AM; a $50 no-show fee applies. Lots are divided by zone — reserve the matching zone."
+        },
+        {
+          "name": "Blue-zone lots (Lower 7, Kirkwood Inn, Cross-Country, Kirkwood Meadows Drive north of Loop Rd., and others listed)",
+          "group": "reservation",
+          "price": "Free reservation",
+          "when": "A free reservation is required until 11:30 AM on weekends and listed peak dates. After that, and midweek, parking is free with no reservation."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "sugar-bowl": {
+      "headline": "Free lots; reserved paid Upper Lot spots on peak days",
+      "today": [
+        {
+          "status": "reservation_optional",
+          "label": "free Main Lodge lots, first come, first served; $35 reserved Upper Lot spots on select peak days"
+        }
+      ],
+      "infoUrl": "https://www.sugarbowl.com/parking-guide",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.sugarbowl.com/parking-guide"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Main Lodge lots",
+          "group": "free",
+          "price": "Free",
+          "when": "First come, first served, slopeside at the Main Lodge. A free shuttle circulates the Main lot on weekends and holidays. No overnight parking on resort property.",
+          "carpool": "More carpool spots are available on weekends and holidays in the Upper Lot for vehicles with 3+ passengers."
+        },
+        {
+          "name": "Upper Lot — priority reserved parking",
+          "group": "reservation",
+          "price": "$35",
+          "when": "Offered on select holidays and peak weekends in the Upper Lot, according to the official parking guide. Specific 2026/27 dates were not listed on that page."
+        },
+        {
+          "name": "Village Gondola parking lot",
+          "group": "free",
+          "price": "Season passholders only (price not listed for others)",
+          "when": "Dedicated to season passholders, first come, first served, with a gondola ride to Village Lodge."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "mt-rose": {
+      "headline": "First-come parking, no reservation needed",
+      "today": [
+        {
+          "status": "free",
+          "label": "first-come parking, no reservation needed"
+        }
+      ],
+      "infoUrl": "https://skirose.com/mountain-information/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://skirose.com/mountain-information/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Main Lodge and Winters Creek lots",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "First come, first served. Follow parking staff. Spaces may not be held or reserved for other vehicles. RVs are not allowed (Sprinter vans are OK). No overnight parking.",
+          "notes": "The official mountain-information page states the first-come rules but does not list a dollar rate. It does not describe a reservation or paid-parking program."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "crystal": {
+      "headline": "Reservation required Saturdays, Sundays, and holidays before noon, through Mar 28",
+      "today": [
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon",
+          "days": [
+            "sat",
+            "sun"
+          ],
+          "from": "2026-11-21",
+          "to": "2027-03-28"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon (holiday)",
+          "from": "2026-12-28",
+          "to": "2027-01-01"
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon (holiday)",
+          "dates": [
+            "2027-01-18"
+          ]
+        },
+        {
+          "status": "reservation_required",
+          "until": "12:00",
+          "label": "reservation required before noon (holiday)",
+          "dates": [
+            "2027-02-15"
+          ]
+        },
+        {
+          "status": "free",
+          "label": "no reservation needed after noon, Monday–Friday (except holidays), or after Mar 28"
+        }
+      ],
+      "infoUrl": "https://www.crystalmountainresort.com/plan-your-trip/parking-and-shuttle-information",
+      "bookingUrl": "https://parking.crystalmountainresort.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.crystalmountainresort.com/plan-your-trip/parking-and-shuttle-information"
+        },
+        {
+          "url": "https://parking.crystalmountainresort.com/help/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "General lots — weekend and holiday reservations",
+          "group": "reservation",
+          "price": "Free if you have lift access and book within a rolling 7-day window; $10 / day to book further ahead (non-refundable); $30 walk-up in F Lot if space remains",
+          "when": "Required before 12 PM on Saturdays, Sundays, and holidays through Mar 28, 2027. Not required after noon, Monday–Friday excluding holidays, or after Mar 28. Official holiday dates: Dec 28–Jan 1, MLK Day (Jan 18), and Presidents’ Day (Feb 15). Cancel by 6:00 AM the day of.",
+          "carpool": "C Lot (south / uphill end) is designated for carpools of 4+, but a reservation is still required.",
+          "notes": "ADA and EV spaces still require a reservation when the program is in effect. EV charging is $6 / hour for the first four hours and $15 / hour after that; EV stalls are first come, first served once you have a reservation. Anytime A Lot and Gold Hills parking-pass holders, and some Ski and Ride School lesson bookings, are listed as exceptions.",
+          "bookingUrl": "https://parking.crystalmountainresort.com/"
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "snoqualmie": {
+      "headline": "Paid on weekends and holidays, no reservation needed",
+      "today": [
+        {
+          "status": "paid",
+          "label": "paid parking in effect on Fridays, Saturdays, and Sundays",
+          "days": [
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "from": "2026-11-20",
+          "to": "2027-04-30"
+        },
+        {
+          "status": "paid",
+          "label": "paid parking in effect (holiday period)",
+          "from": "2026-12-18",
+          "to": "2027-01-03"
+        },
+        {
+          "status": "paid",
+          "label": "paid parking in effect (holiday)",
+          "dates": [
+            "2027-01-18"
+          ]
+        },
+        {
+          "status": "paid",
+          "label": "paid parking in effect (holiday)",
+          "dates": [
+            "2027-02-15"
+          ]
+        },
+        {
+          "status": "free",
+          "label": "free parking (not a paid date)"
+        }
+      ],
+      "infoUrl": "https://www.summitatsnoqualmie.com/parking-guide",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.summitatsnoqualmie.com/parking-guide"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Summit lots — paid dates",
+          "group": "paid",
+          "price": "5-hour $15; all-day $25",
+          "when": "Paid parking is required on Fridays, Saturdays, and Sundays from Nov 20 through Apr 30, plus Dec 18, 2026–Jan 3, 2027; Jan 18, 2027; and Feb 15, 2027, unless you have an eligible Summit lift or Nordic pass. Pay on arrival. Tubing-lot parking is included with a tubing ticket.",
+          "carpool": "Vehicles with 4+ occupants may qualify for free parking in designated carpool lots until the lot fills or 10:00 AM, whichever comes first.",
+          "notes": "Uphill Passes do not include free parking on paid dates. Eligible passholders register a license plate through Metropolis. No reservation system is described for day lots."
+        },
+        {
+          "name": "Summit lots — midweek and other unpaid dates",
+          "group": "free",
+          "price": "Free",
+          "when": "Days that are not on the official paid-date list."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "mt-bachelor": {
+      "headline": "Free lots available; paid premium reservations optional",
+      "today": [
+        {
+          "status": "reservation_optional",
+          "label": "free general lots, first come, first served; optional paid premium reservations"
+        }
+      ],
+      "infoUrl": "https://www.mtbachelor.com/the-mountain/getting-to-around-mt-bachelor/parking/",
+      "bookingUrl": "https://www.mtbachelor.com/the-mountain/getting-to-around-mt-bachelor/premium-parking/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.mtbachelor.com/the-mountain/getting-to-around-mt-bachelor/parking/"
+        },
+        {
+          "url": "https://www.mtbachelor.com/the-mountain/getting-to-around-mt-bachelor/premium-parking/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "West Village, Sunrise, and Skyliner general lots",
+          "group": "free",
+          "price": "Free",
+          "when": "Always free, first come, first served. From Apr 19–May 31, 2027, all lots are first come, first served. One official FAQ notes Sunrise lots close to general parking on Apr 19."
+        },
+        {
+          "name": "West Village and Sunrise premium parking",
+          "group": "reservation",
+          "price": "$30 Friday–Thursday; $40 Saturday–Sunday and school breaks; $50 holiday periods, per vehicle",
+          "when": "Optional reserved spaces. Official school-break and holiday dates: Dec 18, 2026–Jan 3, 2027; Jan 15–18, 2027; Feb 13–15, 2027; Mar 20–28, 2027. West Village premium is offered opening day through Apr 11, 2027, Friday–Sunday plus school breaks and holidays. Sunrise premium is offered Dec 19, 2026–Apr 18, 2027, Friday–Sunday plus breaks and holidays. Check in 7:00–11:00 AM; after 11:00 AM the reservation is forfeited with no refund. Exit by 5:00 PM. Cancel until 7:00 AM by emailing info@mtbachelor.com.",
+          "bookingUrl": "https://www.mtbachelor.com/the-mountain/getting-to-around-mt-bachelor/premium-parking/"
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "alyeska": {
+      "headline": "Parking details not published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official page for current parking details"
+        }
+      ],
+      "infoUrl": "https://www.alyeskaresort.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.alyeskaresort.com/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Alyeska parking",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "An official parking price or reservation policy was not found on the resort’s public pages checked on Dec 1, 2026."
+        }
+      ],
+      "tz": "America/Anchorage",
+      "checked": "2026-12-01",
+      "notes": [
+        "The official getting-here page redirected, and no published day-lot rate or reservation program was confirmed."
+      ]
+    },
+    "stevens-pass": {
+      "headline": "Reservation required on peak days before 10 AM",
+      "today": [
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2026-11-27",
+          "to": "2026-11-29"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2026-12-05",
+          "to": "2026-12-06"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2026-12-12",
+          "to": "2026-12-13"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2026-12-19",
+          "to": "2026-12-20"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2026-12-26",
+          "to": "2026-12-31"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2027-01-01",
+          "to": "2027-01-03"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2027-01-09",
+          "to": "2027-01-10"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2027-01-16",
+          "to": "2027-01-18"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2027-01-23",
+          "to": "2027-01-24"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2027-01-30",
+          "to": "2027-01-31"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2027-02-06",
+          "to": "2027-02-07"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2027-02-13",
+          "to": "2027-02-15"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2027-02-20",
+          "to": "2027-02-21"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2027-02-27",
+          "to": "2027-02-28"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2027-03-06",
+          "to": "2027-03-07"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2027-03-13",
+          "to": "2027-03-14"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:00",
+          "label": "reservation required before 10 AM",
+          "from": "2027-03-20",
+          "to": "2027-03-21"
+        },
+        {
+          "status": "free",
+          "label": "no reservation needed after 10 AM or on non-peak days (lots may still fill)"
+        }
+      ],
+      "infoUrl": "https://www.stevenspass.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx",
+      "bookingUrl": "https://www.parkstevenspass.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.stevenspass.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx"
+        },
+        {
+          "url": "https://www.parkstevenspass.com/parking-basics"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Summit lots — peak mornings",
+          "group": "reservation",
+          "price": "Paid reservations $20 / vehicle plus taxes and fees; some reservations are free (see notes)",
+          "when": "Reservations required to park before 10 AM on listed peak weekends and holiday periods. After 10 AM a reservation is not required, but the official page says lots often remain full into the afternoon and suggests arriving after 2 PM if you do not have one. On non-peak days all summit lots are free, first come, first served.",
+          "carpool": "Free carpool reservation for 4+ occupants, or one adult with at least two children 12 or younger (verified on site; a credit card is required). If the requirement is not met, the $20 fee applies.",
+          "notes": "Free general reservations are released each Tuesday at 12 PM and 7 PM for the following weekend. Paid and carpool reservations were released Nov 1 at noon. Cancel by 7 AM the day of. Parking without a required reservation may be cited. Yodelin satellite parking may open on select peak days. Lot F RV overnight parking requires a reservation.",
+          "bookingUrl": "https://www.parkstevenspass.com/"
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "mt-baker": {
+      "headline": "Free parking",
+      "today": [
+        {
+          "status": "free",
+          "label": "free parking, no reservation needed"
+        }
+      ],
+      "infoUrl": "https://www.mtbaker.us/getting-here/parking-travel-tips/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.mtbaker.us/getting-here/parking-travel-tips/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Mt. Baker lots",
+          "group": "free",
+          "price": "Free",
+          "when": "First come, first served. The official page says the resort has traditionally not imposed parking reservations or fees, and recommends arriving around 8 AM or after 12 PM on busy days."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "mt-hood-meadows": {
+      "headline": "Parking details not fully published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official page for current parking details"
+        }
+      ],
+      "infoUrl": "https://www.skihood.com/explore/Plan-Your-Visit/Transportation-and-Parking-FAQ",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.skihood.com/explore/Plan-Your-Visit/Transportation-and-Parking-FAQ"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Main, Sunrise, and Hood River Meadows lots",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "The official Transportation and Parking FAQ describes these lots, drop-off, roadblocks, and shuttles, and says overnight parking is not allowed. It does not list a day-lot price or a reservation program.",
+          "notes": "The FAQ mentions high demand in Sno-Parks on Mt. Hood, but unlike Timberline’s parking page it does not clearly state that Meadows guests must buy an Oregon Sno-Park permit."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": [
+        "The official FAQ does not list a day-lot price or reservation requirement."
+      ]
+    },
+    "timberline": {
+      "headline": "Free parking; Oregon Sno-Park permit required in season",
+      "today": [
+        {
+          "status": "free",
+          "label": "free parking; Oregon Sno-Park permit required Nov 1–Apr 30 in state-maintained lots"
+        }
+      ],
+      "infoUrl": "https://timberlinelodge.com/plan-your-trip/parking-ev-charging/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://timberlinelodge.com/plan-your-trip/parking-ev-charging/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Main and Salmon River lots (day visitors)",
+          "group": "free",
+          "price": "Free (Oregon Sno-Park permit required Nov 1–Apr 30 in state-maintained lots)",
+          "when": "First come, first served. The official page says Oregon Sno-Park permits are required in state-maintained lots from Nov 1–Apr 30 and can be purchased at ticket windows or Guest Services. The permit price is not listed on that page."
+        },
+        {
+          "name": "Hotel lot",
+          "group": "free",
+          "price": "Lodge guests",
+          "when": "Reserved for Timberline Lodge overnight guests."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "jackson-hole": {
+      "headline": "Paid and free lots, no reservation needed",
+      "today": [
+        {
+          "status": "paid",
+          "label": "paid Village lots, first come, first served; free Stilson lot with shuttle"
+        }
+      ],
+      "infoUrl": "https://www.jacksonhole.com/by-car",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.jacksonhole.com/by-car"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Stilson lot (Village Road Transit Center)",
+          "group": "free",
+          "price": "Free",
+          "when": "About 7 miles from Teton Village, with free frequent shuttles. No overnight parking. All Village parking is first come, first served; no individual reservations."
+        },
+        {
+          "name": "Ranch Lot",
+          "group": "paid",
+          "price": "$18 off-peak / $25 peak, 6:30 AM–1:00 PM; $5 / $10* with 3 people; free for 4+",
+          "when": "Pay on arrival by QR code or kiosk, 6:30 AM–1:00 PM. Peak dates: Dec 26–31, 2026; Jan 16–17, 2027; Feb 12–15, 2027; and weekends Jan 2–Mar 21, 2027.",
+          "carpool": "Free for 4+ occupants; $5 off-peak / $10 peak with 3 people.",
+          "notes": "Free short-term (1 hour) and ADA spaces are also described. Hotel guests may overnight only."
+        },
+        {
+          "name": "Base, Mid, and Upper Village lots",
+          "group": "paid",
+          "price": "$35 off-peak / $45 peak, 6:30 AM–1:00 PM; $10 from 1:00 PM–3:00 PM",
+          "when": "Pay on arrival by QR code or kiosk. Same peak dates as the Ranch Lot."
+        }
+      ],
+      "tz": "America/Denver",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "big-sky": {
+      "headline": "Paid and free lots, no reservation needed",
+      "today": [
+        {
+          "status": "paid",
+          "label": "free lots at Mountain Village and Madison Base; Exchange is a paid lot (rates vary)"
+        }
+      ],
+      "infoUrl": "https://www.bigskyresort.com/getting-here/parking",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.bigskyresort.com/getting-here/parking"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Mountain Village and Madison Base lots",
+          "group": "free",
+          "price": "Free",
+          "when": "Day parking. Shuttles run 8 AM–6 PM. No overnight parking or camping. The official page says reservations are not required this winter."
+        },
+        {
+          "name": "Exchange lot",
+          "group": "paid",
+          "price": "Price not listed (rates vary by time of season)",
+          "when": "The only paid lot. Take a ticket and pay on exit. Open 7:30 AM–5:30 PM; free after 5:30 PM. First 15 minutes are free. The official page says rates vary depending on the time of the season and does not list a dollar amount. Accessible parking is free in Exchange and Explorer."
+        }
+      ],
+      "tz": "America/Denver",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "sun-valley": {
+      "headline": "Parking details not published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official page for current parking details"
+        }
+      ],
+      "infoUrl": "https://www.sunvalley.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.sunvalley.com/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Sun Valley and mountain-base parking",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "An official public parking page listing a day-lot price or reservation policy was not confirmed on Dec 1, 2026."
+        }
+      ],
+      "tz": "America/Boise",
+      "checked": "2026-12-01",
+      "notes": [
+        "A marketing page for a college season pass mentions parking, but a general official parking policy with prices was not confirmed."
+      ]
+    },
+    "schweitzer": {
+      "headline": "Free and paid lots, no reservation needed",
+      "today": [
+        {
+          "status": "paid",
+          "label": "free Gateway, Fall Line, and Roundabout lots; Lakeview is $25 Friday–Sunday and holidays"
+        }
+      ],
+      "infoUrl": "https://www.schweitzer.com/mountain-info/shuttles-parking",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.schweitzer.com/mountain-info/shuttles-parking"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Gateway, Fall Line, and Roundabout / Fire Station lots",
+          "group": "free",
+          "price": "Free",
+          "when": "Winter 2026/27. First come, first served. The official page recommends the free SPOT / Red Barn shuttle. No day-lot reservation system is described."
+        },
+        {
+          "name": "Lakeview lot",
+          "group": "paid",
+          "price": "$25 Friday, Saturday, Sunday, and holidays; free midweek",
+          "when": "Winter 2026/27. Midweek parking in this lot is free."
+        }
+      ],
+      "tz": "America/Los_Angeles",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "taos": {
+      "headline": "Parking details not fully published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official parking page for current day-lot details"
+        }
+      ],
+      "infoUrl": "https://www.skitaos.com/parking",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.skitaos.com/parking"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Day lots",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "The official parking page lists EV charging and overnight RV rates, but does not clearly state a day-lot price or a reservation program."
+        },
+        {
+          "name": "Gila Lot — overnight RV",
+          "group": "paid",
+          "price": "$30 + tax Monday–Thursday; $45 + tax Friday–Sunday and peak",
+          "when": "Overnight RV parking in the Gila Lot, as listed on the official parking page."
+        }
+      ],
+      "tz": "America/Denver",
+      "checked": "2026-12-01",
+      "notes": [
+        "A general day-lot price was not listed on the official parking page checked Dec 1, 2026."
+      ]
+    },
+    "grand-targhee": {
+      "headline": "Mostly free lots; some Lot 1 rows paid on holidays and powder days",
+      "today": [
+        {
+          "status": "paid",
+          "label": "lots 2–4 are free; limited Lot 1 rows may be paid on holidays and powder days"
+        }
+      ],
+      "infoUrl": "https://www.grandtarghee.com/stay/getting-here/parking-travel-report",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.grandtarghee.com/stay/getting-here/parking-travel-report"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Lots 2, 3, and 4, and most of Lot 1",
+          "group": "free",
+          "price": "Free",
+          "when": "Lots 2, 3, and 4 are always free. In Lot 1, the first few rows and the back half remain free, first come, first served. Credit card only when a fee is collected. No reservations."
+        },
+        {
+          "name": "Lot 1 — limited paid rows",
+          "group": "paid",
+          "price": "Regular: $25 standard / $20 HOV 4+; holidays: $35 standard / $25 HOV 4+",
+          "when": "Limited rows in Lot 1 are paid on peak holidays and powder days. Official holiday dates: Dec 24, 2026–Jan 3, 2027, and Feb 12–14, 2027.",
+          "carpool": "HOV rate for 4+ occupants."
+        }
+      ],
+      "tz": "America/Denver",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "whitefish": {
+      "headline": "Paid and free lots, no reservation needed",
+      "today": [
+        {
+          "status": "paid",
+          "label": "some lots are paid Friday–Sunday and listed holidays; others are free"
+        }
+      ],
+      "infoUrl": "https://skiwhitefish.com/parking/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://skiwhitefish.com/parking/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Birch lot",
+          "group": "paid",
+          "price": "$20 / day ($360 season pass, renewals only)",
+          "when": "Daily rate. No reservations. Season-pass parking is described on the official page."
+        },
+        {
+          "name": "Cedar lot",
+          "group": "paid",
+          "price": "$15 Friday–Sunday, Dec 28–31, and Feb 15; free Monday–Thursday ($125 season)",
+          "when": "Paid on Friday–Sunday, Christmas period Dec 28–31, and Presidents’ Day (Feb 15). Free Monday–Thursday."
+        },
+        {
+          "name": "Dogwood lot",
+          "group": "paid",
+          "price": "$10 on the same paid days; free Monday–Thursday; free for 3+ carpools",
+          "when": "Same paid days as Cedar. No reservations.",
+          "carpool": "Free for 3+ occupants."
+        },
+        {
+          "name": "Spruce / Pine lots",
+          "group": "paid",
+          "price": "$15 on the same paid days; free Monday–Thursday; free for 3+ carpools ($125 season)",
+          "when": "Same paid days as Cedar.",
+          "carpool": "Free for 3+ occupants."
+        },
+        {
+          "name": "All other lots",
+          "group": "free",
+          "price": "Free"
+        },
+        {
+          "name": "Aspen lot — RV",
+          "group": "paid",
+          "price": "$25 + tax / day, maximum 3 days",
+          "when": "First come, first served."
+        }
+      ],
+      "tz": "America/Denver",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "bridger-bowl": {
+      "headline": "Free parking",
+      "today": [
+        {
+          "status": "free",
+          "label": "free parking, no reservation needed"
+        }
+      ],
+      "infoUrl": "https://bridgerbowl.com/mountain/getting-here/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://bridgerbowl.com/mountain/getting-here/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Bridger Bowl lots",
+          "group": "free",
+          "price": "Free",
+          "when": "First come, first served. Shuttles on weekends and holidays. Overnight camping or trailers need prior authorization.",
+          "carpool": "Lot A is reserved for vehicles with 3+ occupants, ski-school youth-program participants, and skiers with a disability."
+        }
+      ],
+      "tz": "America/Denver",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "banff-sunshine": {
+      "headline": "Free parking; reserved VIP pass optional",
+      "today": [
+        {
+          "status": "reservation_optional",
+          "label": "free day parking at the gondola base; optional reserved VIP pass"
+        }
+      ],
+      "infoUrl": "https://www.skibanff.com/plan/getting-here/parking",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.skibanff.com/plan/getting-here/parking"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Gondola-base day lots",
+          "group": "free",
+          "price": "Free",
+          "when": "Free day parking at the gondola base. A Parks Canada pass is required to enter Banff National Park (a park-entry fee, not a resort lot fee). A free town shuttle is also described."
+        },
+        {
+          "name": "Reserved VIP parking pass",
+          "group": "reservation",
+          "price": "Price not listed",
+          "when": "Optional reserved parking in the VIP lot, guaranteed until 11 AM, valid all winter. The official page does not list a dollar amount."
+        }
+      ],
+      "tz": "America/Edmonton",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "lake-louise": {
+      "headline": "Free parking",
+      "today": [
+        {
+          "status": "free",
+          "label": "free parking, no reservation needed"
+        }
+      ],
+      "infoUrl": "https://www.skilouise.com/getting-here/by-car/free-parking/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.skilouise.com/getting-here/by-car/free-parking/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Ski-area lots near the day lodge",
+          "group": "free",
+          "price": "Free",
+          "when": "The official page says parking is guaranteed free for a car or RV, in large lots near the day lodge. No overnight parking, camping, or picnicking. A Parks Canada pass is required to enter Banff National Park (a park-entry fee, not a ski-area lot fee). These are not the paid Parks Canada lakeshore lots."
+        }
+      ],
+      "tz": "America/Edmonton",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "norquay": {
+      "headline": "Free parking",
+      "today": [
+        {
+          "status": "free",
+          "label": "free parking, no reservation needed"
+        }
+      ],
+      "infoUrl": "https://banffnorquay.com/getting-here/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://banffnorquay.com/getting-here/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Base-area lots",
+          "group": "free",
+          "price": "Free",
+          "when": "The official getting-here page says there is ample free parking at the base area. A Parks Canada pass is required to enter Banff National Park (a park-entry fee, not a resort lot fee)."
+        }
+      ],
+      "tz": "America/Edmonton",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "revelstoke": {
+      "headline": "Free parking; main lot is HOV (2+)",
+      "today": [
+        {
+          "status": "free",
+          "label": "free parking; main paved lot is reserved for vehicles with 2+ people"
+        }
+      ],
+      "infoUrl": "https://www.revelstokemountainresort.com/discover/getting-here/resort-parking/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.revelstokemountainresort.com/discover/getting-here/resort-parking/"
+        },
+        {
+          "url": "https://www.revelstokemountainresort.com/whats-happening/news/parking-shuttle-guide-at-revelstoke-mountain-resort/",
+          "tag": "Resort news, Jan 2026",
+          "mark": "*"
+        }
+      ],
+      "lots": [
+        {
+          "name": "On-site lots",
+          "group": "free",
+          "price": "Free",
+          "when": "The official resort-parking page says on-site parking is free. An official Jan 15, 2026 parking-and-shuttle guide says HOV is in effect: the main paved lot is reserved for vehicles with 2+ people, and solo drivers use alternate parking areas. The resort shuttle is $2 per ride.",
+          "carpool": "Main paved lot: 2+ occupants, according to the official Jan 15, 2026 guide.*"
+        }
+      ],
+      "tz": "America/Vancouver",
+      "checked": "2026-12-01",
+      "notes": [
+        "The HOV (2+) rule comes from the resort’s Jan 15, 2026 parking-and-shuttle guide; the current parking page states only that on-site parking is free."
+      ]
+    },
+    "red-mountain": {
+      "headline": "Free parking (overnight RV also free with a permit)",
+      "today": [
+        {
+          "status": "free",
+          "label": "free parking, no reservation needed"
+        }
+      ],
+      "infoUrl": "https://www.redresort.com/getting-here/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.redresort.com/getting-here/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "RED Mountain lots",
+          "group": "free",
+          "price": "Free",
+          "when": "The official getting-here page describes winter overnight RV parking in the lower lot at no charge (self-contained, no hookups, 7 days a week, maximum of two 7-day stays, permit from 3 PM onward). It does not list a day-lot fee or a reservation program for day skiers."
+        }
+      ],
+      "tz": "America/Vancouver",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "panorama": {
+      "headline": "Parking details not fully published",
+      "today": [
+        {
+          "status": "free",
+          "label": "day skiers generally park in lots 2 or 3; see the official page"
+        }
+      ],
+      "infoUrl": "https://www.panoramaresort.com/planning/getting-here",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.panoramaresort.com/planning/getting-here"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Lots 2 and 3 (Village Gondola)",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "The official getting-here page says day skiers generally park in lots 2 or 3 and ride the free Village Gondola. Overnight lodging guests have access to special lots, some of which are indoors. The page does not explicitly list a day-lot price."
+        }
+      ],
+      "tz": "America/Edmonton",
+      "checked": "2026-12-01",
+      "notes": [
+        "A day-lot dollar rate was not stated on the official getting-here page."
+      ]
+    },
+    "sun-peaks": {
+      "headline": "Free parking",
+      "today": [
+        {
+          "status": "free",
+          "label": "free parking, no reservation needed"
+        }
+      ],
+      "infoUrl": "https://www.sunpeaksresort.com/explore/getting-here-around/parking",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.sunpeaksresort.com/explore/getting-here-around/parking"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Day lots P1, P2, P3, P5, and P6",
+          "group": "free",
+          "price": "Free",
+          "when": "Day parking is free in P1, P2, P3, P5, and P6. Street parking is not allowed Nov 1–Apr 30 in the municipality. Overnight parking is offered in P5 (reservations for RVs)."
+        }
+      ],
+      "tz": "America/Vancouver",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "silverstar": {
+      "headline": "Parking details not published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official page for current parking details"
+        }
+      ],
+      "infoUrl": "https://www.skisilverstar.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.skisilverstar.com/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "SilverStar parking",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "An official parking policy with prices or a reservation program was not confirmed on Dec 1, 2026."
+        }
+      ],
+      "tz": "America/Vancouver",
+      "checked": "2026-12-01",
+      "notes": [
+        "An official parking page with a published day-lot policy was not confirmed."
+      ]
+    },
+    "cypress": {
+      "headline": "Paid and free lots, no reservation needed",
+      "today": [
+        {
+          "status": "paid",
+          "label": "paid lots except Lot 3B and the Nordic access road; some passholders park free"
+        }
+      ],
+      "infoUrl": "https://www.cypressmountain.com/parking-faqs",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.cypressmountain.com/parking-faqs"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Lot 1A",
+          "group": "paid",
+          "price": "CAD $15 / day",
+          "when": "Pay parking in all lots except Lot 3B and the Nordic access road to the BC Parks kiosk. Pay by QR code, pay stations in lots 1 and 4, or Guest Services. Winter 26/27 season passholders and 3/4/5-day Sky Cards (not 4-Night) get free parking except in the premium lot, via SecurePark plate registration. Lift tickets do not include parking."
+        },
+        {
+          "name": "Lots 1B, 2, 3A, and Lot 4 Nordic",
+          "group": "paid",
+          "price": "CAD $10 / day",
+          "when": "Same pay methods and passholder rules as Lot 1A."
+        },
+        {
+          "name": "Lot 3B (overnight)",
+          "group": "free",
+          "price": "Free",
+          "when": "Overnight parking is allowed only in Lot 3B, at no cost."
+        },
+        {
+          "name": "Nordic access road to the BC Parks kiosk",
+          "group": "free",
+          "price": "Free",
+          "when": "Excepted from pay parking on the official FAQ."
+        }
+      ],
+      "tz": "America/Vancouver",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "tremblant": {
+      "headline": "Parking details not published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official page for current parking details"
+        }
+      ],
+      "infoUrl": "https://www.tremblant.ca/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.tremblant.ca/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Tremblant parking",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "An official winter parking policy with prices or a reservation program was not confirmed on Dec 1, 2026."
+        }
+      ],
+      "tz": "America/Toronto",
+      "checked": "2026-12-01",
+      "notes": [
+        "Third-party figures were not used. An official winter rate was not confirmed."
+      ]
+    },
+    "blue-mountain-on": {
+      "headline": "Paid Village Base lot; other lots available, no reservation needed",
+      "today": [
+        {
+          "status": "paid",
+          "label": "P2 Village Base is a paid lot; other listed lots are open to day guests"
+        }
+      ],
+      "infoUrl": "https://www.bluemountain.ca/discover-blue/getting-here",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.bluemountain.ca/discover-blue/getting-here"
+        }
+      ],
+      "lots": [
+        {
+          "name": "P2 Village Base",
+          "group": "paid",
+          "price": "Free first 60 minutes; CAD $15 for 1–12 hours; CAD $30 for 12–24 hours",
+          "when": "Paid lot (the official page notes this rate structure took effect Dec 20, 2024). No reservation program is described."
+        },
+        {
+          "name": "P1, P3, P4, P5, and P6",
+          "group": "free",
+          "price": "Free",
+          "when": "The official getting-here page describes these lots as open to day guests and only calls out P2 as a paid lot. P2A is noted as not owned by Blue Mountain."
+        }
+      ],
+      "tz": "America/Toronto",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "whistler": {
+      "headline": "Free resort-lot reservation required 6–10:30 AM on weekends and festive dates; municipal lots are paid",
+      "today": [
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2026-11-21",
+          "to": "2026-11-22"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2026-11-28",
+          "to": "2026-11-29"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2026-12-05",
+          "to": "2026-12-06"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2026-12-12",
+          "to": "2026-12-13"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2026-12-19",
+          "to": "2026-12-20"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2026-12-25",
+          "to": "2026-12-31"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2027-01-01",
+          "to": "2027-01-03"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2027-01-09",
+          "to": "2027-01-10"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2027-01-16",
+          "to": "2027-01-17"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2027-01-23",
+          "to": "2027-01-24"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2027-01-30",
+          "to": "2027-01-31"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2027-02-06",
+          "to": "2027-02-07"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2027-02-13",
+          "to": "2027-02-15"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2027-02-20",
+          "to": "2027-02-21"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2027-02-27",
+          "to": "2027-02-28"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2027-03-06",
+          "to": "2027-03-07"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2027-03-13",
+          "to": "2027-03-14"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2027-03-20",
+          "to": "2027-03-21"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2027-03-27",
+          "to": "2027-03-28"
+        },
+        {
+          "status": "reservation_required",
+          "until": "10:30",
+          "label": "reservation required 6 AM–10:30 AM in reserved resort lots",
+          "from": "2027-04-03",
+          "to": "2027-04-04"
+        },
+        {
+          "status": "paid",
+          "label": "no resort-lot reservation needed after 10:30 AM or on non-listed days; municipal Lots 1–5 are paid"
+        }
+      ],
+      "infoUrl": "https://www.whistlerblackcombparking.com/reserve-n-ski-parking",
+      "bookingUrl": "https://www.whistlerblackcombparking.com/reserve-n-ski-parking",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.whistlerblackcombparking.com/reserve-n-ski-parking"
+        },
+        {
+          "url": "https://www.whistler.ca/transportation/parking/where-to-park-in-whistler/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Reserved resort lots (including Upper Lot 7)",
+          "group": "reservation",
+          "price": "Free reservation",
+          "when": "Free Reserve ’N Ski reservations are required 6:00 AM–10:30 AM on weekends, holiday Mondays, and listed festive dates from opening day 2026 through the first weekend in April 2027. Arrive at the reserved lot by 10:30 AM. After 10:30 AM, lots open to all with no reservation. Maximum two active reservations. Cancel by 8 AM or a CAD $50 fee and a booking ban may apply.",
+          "bookingUrl": "https://www.whistlerblackcombparking.com/reserve-n-ski-parking"
+        },
+        {
+          "name": "Upper Lot 6",
+          "group": "reservation",
+          "price": "Free reservation, carpool only",
+          "when": "New for 2026/27: carpool-only reserved lot, same 6:00–10:30 AM window on listed dates.",
+          "carpool": "Carpool only (occupancy rule as posted at booking)."
+        },
+        {
+          "name": "Upper Lot 8, Creekside Surface Overheight, Creekside P3, and Creekside P4",
+          "group": "free",
+          "price": "Free",
+          "when": "First come, first served, no reservation required."
+        },
+        {
+          "name": "Municipal Day Lots 1–3 (Resort Municipality of Whistler)",
+          "group": "paid",
+          "price": "CAD $4 / hour or CAD $21 / day (8 AM–5 PM)",
+          "when": "Pay 8 AM–5 PM. No parking 3 AM–6 AM, Nov 1–Mar 31. Maximum 24 hours. Pay via the municipal system (PayByPhone is listed on the town page)."
+        },
+        {
+          "name": "Municipal Lots 4–5 (Resort Municipality of Whistler)",
+          "group": "paid",
+          "price": "CAD $3.50 / hour or CAD $13 / day",
+          "when": "Same hours and overnight restriction as Lots 1–3."
+        }
+      ],
+      "tz": "America/Vancouver",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "fernie": {
+      "headline": "Parking details not published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official page for current parking details"
+        }
+      ],
+      "infoUrl": "https://www.skifernie.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.skifernie.com/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Fernie parking",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "An official parking policy with prices or a reservation program was not confirmed on Dec 1, 2026."
+        }
+      ],
+      "tz": "America/Edmonton",
+      "checked": "2026-12-01",
+      "notes": [
+        "An official parking page with a published day-lot policy was not confirmed."
+      ]
+    },
+    "kicking-horse": {
+      "headline": "Parking details not published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official page for current parking details"
+        }
+      ],
+      "infoUrl": "https://www.kickinghorseresort.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.kickinghorseresort.com/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Kicking Horse parking",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "An official parking policy with prices or a reservation program was not confirmed on Dec 1, 2026."
+        }
+      ],
+      "tz": "America/Edmonton",
+      "checked": "2026-12-01",
+      "notes": [
+        "An official parking page with a published day-lot policy was not confirmed."
+      ]
+    },
+    "killington": {
+      "headline": "Free lots; premium paid options at K-1 and Snowshed",
+      "today": [
+        {
+          "status": "reservation_optional",
+          "label": "free parking at all five base lodges; premium paid options also offered"
+        }
+      ],
+      "infoUrl": "https://killington.com/transportation-parking-and-shuttles",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://killington.com/transportation-parking-and-shuttles"
+        }
+      ],
+      "lots": [
+        {
+          "name": "All five base-lodge lots",
+          "group": "free",
+          "price": "Free",
+          "when": "Free parking at all five base lodges. Vale Lot is overflow parking on Route 4. Car camping is allowed in the Skyeship lot only, for a maximum of two overnights per week."
+        },
+        {
+          "name": "K-1 Preferred Parking and Snowshed Valet",
+          "group": "reservation",
+          "price": "Price not listed for 2026/27",
+          "when": "Optional premium parking close to the lifts, booked through Killington’s online store or the ParkWhiz app. Vehicles may check in starting at 8:00 AM; reservations are valid during resort operating hours; max vehicle length 24 feet; exit by 5:00 PM. The official page says updated pricing and dates for the 2026/27 winter season are coming soon, and that 2025/26 Preferred Parking daily spots were no longer available. A 2026/27 K-1 Preferred Parking Season Pass (Dec 5, 2026–Mar 28, 2027, plus peak days Dec 26–Jan 1 and Feb 15–19; reserved in Bay 1 or 2 until 12:00 PM) is listed as sold out."
+        }
+      ],
+      "tz": "America/New_York",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "sugarbush": {
+      "headline": "Parking details not published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official page for current parking details"
+        }
+      ],
+      "infoUrl": "https://www.sugarbush.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.sugarbush.com/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Sugarbush parking",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "An official parking policy with prices or a reservation program was not confirmed on Dec 1, 2026."
+        }
+      ],
+      "tz": "America/New_York",
+      "checked": "2026-12-01",
+      "notes": [
+        "The official getting-here URL did not return a published parking policy on Dec 1, 2026."
+      ]
+    },
+    "stratton": {
+      "headline": "Free parking",
+      "today": [
+        {
+          "status": "free",
+          "label": "free parking, no reservation needed"
+        }
+      ],
+      "infoUrl": "https://www.stratton.com/plan-your-trip/getting-here/resort-parking",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.stratton.com/plan-your-trip/getting-here/resort-parking"
+        }
+      ],
+      "lots": [
+        {
+          "name": "General lots (Lot 1, Lot 2, Sun Bowl, and the garage)",
+          "group": "free",
+          "price": "Free",
+          "when": "The official page says all general parking lots at Stratton are free. Permit parking is held about 7 AM–1 PM in the Main Base and Sun Bowl lots for permit holders; after 1 PM those areas open to the general public. Lot 2 is described for weekends and holidays."
+        }
+      ],
+      "tz": "America/New_York",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "sunday-river": {
+      "headline": "Parking details not published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official page for current parking details"
+        }
+      ],
+      "infoUrl": "https://www.sundayriver.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.sundayriver.com/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Sunday River parking",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "An official parking policy with prices or a reservation program was not confirmed on Dec 1, 2026."
+        }
+      ],
+      "tz": "America/New_York",
+      "checked": "2026-12-01",
+      "notes": [
+        "An official parking page with a published day-lot policy was not confirmed. Third-party preferred-parking rates were not used."
+      ]
+    },
+    "sugarloaf": {
+      "headline": "Free parking",
+      "today": [
+        {
+          "status": "free",
+          "label": "free parking, no reservation needed"
+        }
+      ],
+      "infoUrl": "https://www.sugarloaf.com/parking-and-shuttles",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.sugarloaf.com/parking-and-shuttles"
+        }
+      ],
+      "lots": [
+        {
+          "name": "All Sugarloaf lots",
+          "group": "free",
+          "price": "Free",
+          "when": "The official page says parking in all Sugarloaf lots is free at all times. No tow-behinds or trailers. Overnight winter parking is in Lot E only."
+        }
+      ],
+      "tz": "America/New_York",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "loon": {
+      "headline": "Free parking",
+      "today": [
+        {
+          "status": "free",
+          "label": "free parking, no reservation needed"
+        }
+      ],
+      "infoUrl": "https://www.loonmtn.com/visitors-guide/getting-here",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.loonmtn.com/visitors-guide/getting-here"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Loon lots",
+          "group": "free",
+          "price": "Free",
+          "when": "The official page says parking is free and open to day guests. Lots fill on weekends, holidays, event days, and powder days. 13 EV charging stations are available. No tents, open flames, alcohol, or overnight parking. No oversized-vehicle parking in winter (November through the operating season, as posted)."
+        }
+      ],
+      "tz": "America/New_York",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "stowe": {
+      "headline": "Parking details not published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official page for current parking details"
+        }
+      ],
+      "infoUrl": "https://www.stowe.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.stowe.com/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Stowe parking",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "An official parking policy with prices or a reservation program was not confirmed on Dec 1, 2026. The usual Vail Resorts getting-here page did not return usable content."
+        }
+      ],
+      "tz": "America/New_York",
+      "checked": "2026-12-01",
+      "notes": [
+        "The official getting-here page was blocked or empty when checked. Third-party rates were not used."
+      ]
+    },
+    "okemo": {
+      "headline": "Parking details not published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official page for current parking details"
+        }
+      ],
+      "infoUrl": "https://www.okemo.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.okemo.com/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Okemo parking",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "An official parking policy with prices or a reservation program was not confirmed on Dec 1, 2026. The usual Vail Resorts getting-here page did not return usable content."
+        }
+      ],
+      "tz": "America/New_York",
+      "checked": "2026-12-01",
+      "notes": [
+        "The official getting-here page was blocked or empty when checked. Third-party rates were not used."
+      ]
+    },
+    "mount-snow": {
+      "headline": "Free lots available; preferred paid parking also offered",
+      "today": [
+        {
+          "status": "reservation_optional",
+          "label": "free daily lots; preferred paid parking is also offered (rate not listed)"
+        }
+      ],
+      "infoUrl": "https://www.mountsnow.com/explore-the-resort/about-the-resort/getting-here.aspx",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.mountsnow.com/explore-the-resort/about-the-resort/getting-here.aspx"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Lot D, the Tiered Lots, and Lot E overflow",
+          "group": "free",
+          "price": "Free",
+          "when": "Free daily parking, according to the official getting-here page."
+        },
+        {
+          "name": "Preferred paid parking (closest to the slopes)",
+          "group": "paid",
+          "price": "Price not listed",
+          "when": "The official page mentions preferred paid parking closest to the slopes, but the fetched section did not list a dollar rate."
+        }
+      ],
+      "tz": "America/New_York",
+      "checked": "2026-12-01",
+      "notes": []
+    },
+    "hunter": {
+      "headline": "Parking details not published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official page for current parking details"
+        }
+      ],
+      "infoUrl": "https://www.huntermtn.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.huntermtn.com/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Hunter parking",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "An official parking policy with prices or a reservation program was not confirmed on Dec 1, 2026. The usual Vail Resorts getting-here page did not return usable content."
+        }
+      ],
+      "tz": "America/New_York",
+      "checked": "2026-12-01",
+      "notes": [
+        "The official getting-here page was blocked or empty when checked. Third-party rates were not used."
+      ]
+    },
+    "jay-peak": {
+      "headline": "Parking details not published",
+      "today": [
+        {
+          "status": "free",
+          "label": "see the official page for current parking details"
+        }
+      ],
+      "infoUrl": "https://www.jaypeakresort.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.jaypeakresort.com/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Jay Peak parking",
+          "group": "free",
+          "price": "Price not listed",
+          "when": "An official parking policy with prices or a reservation program was not confirmed on Dec 1, 2026."
+        }
+      ],
+      "tz": "America/New_York",
+      "checked": "2026-12-01",
+      "notes": [
+        "An official parking page with a published day-lot policy was not confirmed."
+      ]
+    },
+    "whiteface": {
+      "headline": "Free lots; optional Premier Lot $25 / day",
+      "today": [
+        {
+          "status": "reservation_optional",
+          "label": "free daily lots; optional Premier Lot is $25 / day"
+        }
+      ],
+      "infoUrl": "https://whiteface.com/mountain/free-parking-shuttle/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://whiteface.com/mountain/free-parking-shuttle/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "River, Lake Placid, Wilmington, and both Bear Den lots",
+          "group": "free",
+          "price": "Free",
+          "when": "Free daily parking, first come, first served."
+        },
+        {
+          "name": "Premier Lot",
+          "group": "paid",
+          "price": "$25 / day",
+          "when": "Optional paid lot, first come, first served. The current official overview lists $25 per day. An older table still on the same page refers to 2025/26 season passes and a $30 on-site daily rate; the $25 figure from the current overview is used here."
+        }
+      ],
+      "tz": "America/New_York",
+      "checked": "2026-12-01",
+      "notes": []
     }
   }
 }
