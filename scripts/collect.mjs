@@ -14,10 +14,35 @@ import { openMeteoUrl, splitOpenMeteo, carsUrl, slimEvents, EVENT_CLASSES, nwsUr
   nmEventsUrl, NM_EVENT_TYPES, slimNmEvents,
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts,
   tripcheckUrl, slimOrRoads,
-  alaskaWinterUrl, alaskaEventUrl, slimAkKeyed, alaskaMapIconsUrl, slimAkMapIcons } from '../js/core.js';
+  alaskaWinterUrl, alaskaEventUrl, slimAkKeyed, alaskaMapIconsUrl, slimAkMapIcons,
+  driveBcEventsUrl, slimBcEvents,
+  albertaWinterUrl, albertaEventUrl, slimAbKeyed, albertaMapIconsUrl, slimAbMapIcons,
+  ontarioWinterUrl, ontarioEventUrl, slimOnKeyed, ontarioMapIconsUrl, slimOnMapIcons,
+  qcWfsUrl, slimQcRoads } from '../js/core.js';
 
 export const UA = 'SkiDay ski dashboard (https://followthepowder.com/)';
-export const SOURCES = ['weather', 'roads', 'alerts', 'cameras', 'intel', 'utah-roads', 'ca-roads', 'ne-roads', 'ny-roads', 'ma-roads', 'wy-roads', 'mt-roads', 'id-roads', 'nm-roads', 'wa-roads', 'or-roads', 'ak-roads'];
+export const SOURCES = ['weather', 'roads', 'alerts', 'cameras', 'intel', 'utah-roads', 'ca-roads', 'ne-roads', 'ny-roads', 'ma-roads', 'wy-roads', 'mt-roads', 'id-roads', 'nm-roads', 'wa-roads', 'or-roads', 'ak-roads', 'bc-roads', 'ab-roads', 'qc-roads', 'on-roads'];
+
+// KV write gate — the Workers Free plan allows 1,000 KV writes/day (reset 00:00 UTC)
+// and this worker needs ~2,100/day at full 15-min cadence, so a put is skipped
+// unless the data actually changed or the last write is stale. Change-writes are
+// rate-limited per key so a flapping source cannot drain the budget.
+export function fpOf(data) {
+  let s;
+  try { s = typeof data === 'string' ? data : JSON.stringify(data ?? null); }
+  catch { return `err-${Date.now()}`; } // unhashable: force a write rather than break the tick
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(36);
+}
+export function shouldPutKV(prev, fp, nowMs, minGapMs = 3600000, maxAgeMs = 7200000) {
+  if (!prev?.fetchedAt) return true;
+  const age = nowMs - Date.parse(prev.fetchedAt);
+  if (!Number.isFinite(age) || age < 0) return true;
+  if (age >= maxAgeMs) return true; // heartbeat: refresh the timestamp
+  if (age < minGapMs) return false; // rate-limit change-writes
+  return fp !== prev.fp; // write only if the data actually changed
+}
 const now = () => new Date().toISOString();
 
 export function makeHttp({ tries = 3, timeoutMs = 25000 } = {}) {
@@ -59,13 +84,29 @@ export const collectors = {
     for (const cls of EVENT_CLASSES) events.push(...slimEvents(cfg, cls, await http.getJson(carsUrl(cfg, cls))));
     return { events };
   },
-  async alerts(cfg, http) {
-    const out = {}; const errs = [];
-    for (const r of cfg.resorts) {
+  /**
+   * NWS alerts, one fetch per resort (63) — too many for one Worker invocation on the
+   * free plan (50 external subrequests), so the Worker fans alerts out in two halves
+   * (keys.alertGroup 0/1 = even/odd resort index, alternate 15-min ticks, so each
+   * resort refreshes every 30 min). Each half-run merges into the previous record:
+   * a resort whose fetch fails keeps its last good alerts, and resorts outside this
+   * half are untouched — a failed fetch never wipes another resort's alerts, and a
+   * half that fails outright throws so the caller keeps the whole previous record.
+   * The Node backup passes no group and fetches all resorts in one run, as before.
+   */
+  async alerts(cfg, http, keys = {}) {
+    const g = keys.alertGroup;
+    const list = (g === 0 || g === 1) ? cfg.resorts.filter((_, i) => i % 2 === g) : cfg.resorts;
+    const keep = new Set(cfg.resorts.map(r => r.id));
+    const out = {};
+    for (const [id, v] of Object.entries(keys.alertsPrev || {})) if (keep.has(id)) out[id] = v;
+    const errs = [];
+    for (const r of list) {
       try { out[r.id] = slimAlerts(await http.getJson(nwsUrl(cfg, r))); } catch (e) { errs.push(`${r.id}: ${e.message || e}`); }
     }
-    // Partial is fine (a resort without a fresh answer shows 'alerts unavailable'); all failing is an outage.
-    if (errs.length === cfg.resorts.length) throw new Error(`alerts: ${errs.join('; ')}`);
+    // Partial is fine (a resort without a fresh answer keeps its last good alerts);
+    // all failing is an outage.
+    if (errs.length === list.length) throw new Error(`alerts: ${errs.join('; ')}`);
     if (errs.length) console.warn?.(`[ski] alerts partial: ${errs.join('; ')}`);
     return out;
   },
@@ -321,6 +362,93 @@ export const collectors = {
     return { events: [...slimAkMapIcons(cfg, closures, 'Closures').events,
       ...slimAkMapIcons(cfg, incidents, 'Incidents').events,
       ...slimAkMapIcons(cfg, construction, 'Construction').events] };
+  },
+  /**
+   * BC roads: DriveBC Open511 events (keyless, 1 GET/tick, ~975 KB, 273 events at wire-up).
+   * Route matching by roads[].name ("Highway 99" -> BC-99) + geometry vs segment bbox.
+   * No chain-up feed exists (only 4 of 1,072 DriveBC webcams carry chain info) — chains
+   * stay "Not reported" and the standing seasonal notice covers winter tires/chains.
+   */
+  async 'bc-roads'(cfg, http) {
+    return slimBcEvents(cfg, await http.getJson(driveBcEventsUrl()));
+  },
+  /**
+   * Alberta roads: keyed Developer API when a key is set (winterroads v3 + event v2, 2 calls/tick,
+   * under the 10 calls / 60 s throttle), keyless fallback (mapIcons Closures/Incidents/
+   * Construction points) otherwise. Any keyed failure falls back to keyless, never to nothing.
+   * No key exists yet — Jie must obtain one (free registration at 511.alberta.ca/my511/register)
+   * and set it as the ALBERTA_511_API_KEY Worker secret. Keyed payload shapes are inferred
+   * from the identical Idaho/Alaska docs and are UNVERIFIED until the first keyed response.
+   * No chain law in Alberta (winter tires recommended only) — chains stay "Not reported".
+   */
+  async 'ab-roads'(cfg, http, keys = {}) {
+    const key = keys.albertaApiKey;
+    if (key) {
+      const keyHttp = makeHttp({ tries: 1, timeoutMs: 20000 });
+      let winter = null, evs = null; const kerrs = [];
+      try { winter = await keyHttp.getJson(albertaWinterUrl(key)); } catch (e) { kerrs.push(`winterroads: ${e.message || e}`); }
+      try { evs = await keyHttp.getJson(albertaEventUrl(key)); } catch (e) { kerrs.push(`event: ${e.message || e}`); }
+      if (winter != null || evs != null) {
+        if (kerrs.length) console.warn?.(`[ski] ab keyed partial: ${kerrs.join('; ')}`);
+        return slimAbKeyed(cfg, winter ?? [], evs ?? []);
+      }
+      console.warn?.(`[ski] ab keyed API failed (${kerrs.join('; ')}), falling back to keyless`);
+    }
+    const [closures, incidents, construction] = await Promise.all([
+      http.getJson(albertaMapIconsUrl('Closures')),
+      http.getJson(albertaMapIconsUrl('Incidents')),
+      http.getJson(albertaMapIconsUrl('Construction'))
+    ]);
+    return { events: [...slimAbMapIcons(cfg, closures, 'Closures').events,
+      ...slimAbMapIcons(cfg, incidents, 'Incidents').events,
+      ...slimAbMapIcons(cfg, construction, 'Construction').events] };
+  },
+  /**
+   * Quebec roads: MTMD open-data WFS (keyless, 3 GETs/tick, ~1.99 MB): winter road conditions
+   * (CRH surface codes) + roadworks (chantiers) + warnings (evenements). All three must succeed
+   * or the source throws (last good kept). The whole province is fetched — the bbox param
+   * returns 0 features. Evenements are fetched but NOT emitted for v1 (French-only text).
+   * quebec511.info is never fetched (Cloudflare-403). Winter tires mandatory Dec 1–Mar 15;
+   * no chain mandate — chains stay "Not reported".
+   */
+  async 'qc-roads'(cfg, http) {
+    const [crh, chantiers, evenements] = await Promise.all([
+      http.getJson(qcWfsUrl('conditions_routieres')),
+      http.getJson(qcWfsUrl('chantiers_mtmdet')),
+      http.getJson(qcWfsUrl('evenements'))
+    ]);
+    return slimQcRoads(cfg, { crh, chantiers, evenements });
+  },
+  /**
+   * Ontario roads: keyed Developer API when a key is set (winterroads v3 + event v2, 2 calls/tick,
+   * under the 10 calls / 60 s throttle), keyless fallback (mapIcons Closures/Incidents/
+   * ConstructionClosures points) otherwise. Any keyed failure falls back to keyless, never
+   * to nothing. No key exists yet — Jie must obtain one (free registration at
+   * 511on.ca/my511/register) and set it as the ONTARIO_511_API_KEY Worker secret. Keyed
+   * payload shapes are inferred from the identical Idaho/Alaska docs and are UNVERIFIED
+   * until the first keyed response. WZDx returns 0 features — not fetched.
+   */
+  async 'on-roads'(cfg, http, keys = {}) {
+    const key = keys.ontarioApiKey;
+    if (key) {
+      const keyHttp = makeHttp({ tries: 1, timeoutMs: 20000 });
+      let winter = null, evs = null; const kerrs = [];
+      try { winter = await keyHttp.getJson(ontarioWinterUrl(key)); } catch (e) { kerrs.push(`winterroads: ${e.message || e}`); }
+      try { evs = await keyHttp.getJson(ontarioEventUrl(key)); } catch (e) { kerrs.push(`event: ${e.message || e}`); }
+      if (winter != null || evs != null) {
+        if (kerrs.length) console.warn?.(`[ski] on keyed partial: ${kerrs.join('; ')}`);
+        return slimOnKeyed(cfg, winter ?? [], evs ?? []);
+      }
+      console.warn?.(`[ski] on keyed API failed (${kerrs.join('; ')}), falling back to keyless`);
+    }
+    const [closures, incidents, construction] = await Promise.all([
+      http.getJson(ontarioMapIconsUrl('Closures')),
+      http.getJson(ontarioMapIconsUrl('Incidents')),
+      http.getJson(ontarioMapIconsUrl('ConstructionClosures'))
+    ]);
+    return { events: [...slimOnMapIcons(cfg, closures, 'Closures').events,
+      ...slimOnMapIcons(cfg, incidents, 'Incidents').events,
+      ...slimOnMapIcons(cfg, construction, 'ConstructionClosures').events] };
   }
 };
 
@@ -352,16 +480,18 @@ const meta = r => r ? { ok: !!r.ok, status: r.status, fetchedAt: r.fetchedAt, at
 
 /** Records -> the latest.json shape the page reads. */
 export function toLatest(rec, servedBy) {
-  const times = ['weather', 'roads', 'alerts', 'cameras', 'utah-roads', 'ca-roads', 'ne-roads', 'ny-roads', 'ma-roads', 'wy-roads', 'mt-roads', 'id-roads', 'nm-roads', 'wa-roads', 'or-roads', 'ak-roads'].map(k => rec[k]?.fetchedAt).filter(Boolean).sort();
+  const times = ['weather', 'roads', 'alerts', 'cameras', 'utah-roads', 'ca-roads', 'ne-roads', 'ny-roads', 'ma-roads', 'wy-roads', 'mt-roads', 'id-roads', 'nm-roads', 'wa-roads', 'or-roads', 'ak-roads', 'bc-roads', 'ab-roads', 'qc-roads', 'on-roads'].map(k => rec[k]?.fetchedAt).filter(Boolean).sort();
   return {
     generatedAt: times[times.length - 1] || null, servedBy,
-    sources: { weather: meta(rec.weather), roads: meta(rec.roads), alerts: meta(rec.alerts), cameras: meta(rec.cameras), 'utah-roads': meta(rec['utah-roads']), 'ca-roads': meta(rec['ca-roads']), 'ne-roads': meta(rec['ne-roads']), 'ny-roads': meta(rec['ny-roads']), 'ma-roads': meta(rec['ma-roads']), 'wy-roads': meta(rec['wy-roads']), 'mt-roads': meta(rec['mt-roads']), 'id-roads': meta(rec['id-roads']), 'nm-roads': meta(rec['nm-roads']), 'wa-roads': meta(rec['wa-roads']), 'or-roads': meta(rec['or-roads']), 'ak-roads': meta(rec['ak-roads']) },
+    sources: { weather: meta(rec.weather), roads: meta(rec.roads), alerts: meta(rec.alerts), cameras: meta(rec.cameras), 'utah-roads': meta(rec['utah-roads']), 'ca-roads': meta(rec['ca-roads']), 'ne-roads': meta(rec['ne-roads']), 'ny-roads': meta(rec['ny-roads']), 'ma-roads': meta(rec['ma-roads']), 'wy-roads': meta(rec['wy-roads']), 'mt-roads': meta(rec['mt-roads']), 'id-roads': meta(rec['id-roads']), 'nm-roads': meta(rec['nm-roads']), 'wa-roads': meta(rec['wa-roads']), 'or-roads': meta(rec['or-roads']), 'ak-roads': meta(rec['ak-roads']), 'bc-roads': meta(rec['bc-roads']), 'ab-roads': meta(rec['ab-roads']), 'qc-roads': meta(rec['qc-roads']), 'on-roads': meta(rec['on-roads']) },
     weather: rec.weather?.data || null, roads: rec.roads?.data || null, alerts: rec.alerts?.data || {}, cameras: rec.cameras?.data || null,
     'utah-roads': rec['utah-roads']?.data || null, 'ca-roads': rec['ca-roads']?.data || null,
     'ne-roads': rec['ne-roads']?.data || null, 'ny-roads': rec['ny-roads']?.data || null, 'ma-roads': rec['ma-roads']?.data || null,
     'wy-roads': rec['wy-roads']?.data || null, 'mt-roads': rec['mt-roads']?.data || null,
     'id-roads': rec['id-roads']?.data || null, 'nm-roads': rec['nm-roads']?.data || null,
-    'wa-roads': rec['wa-roads']?.data || null, 'or-roads': rec['or-roads']?.data || null, 'ak-roads': rec['ak-roads']?.data || null
+    'wa-roads': rec['wa-roads']?.data || null, 'or-roads': rec['or-roads']?.data || null, 'ak-roads': rec['ak-roads']?.data || null,
+    'bc-roads': rec['bc-roads']?.data || null, 'ab-roads': rec['ab-roads']?.data || null,
+    'qc-roads': rec['qc-roads']?.data || null, 'on-roads': rec['on-roads']?.data || null
   };
 }
 export const toIntel = (r, servedBy) => ({ generatedAt: r?.fetchedAt || null, attemptAt: r?.attemptAt || null, status: r?.status || 'failed', error: r?.error || null, servedBy, resorts: r?.data || {} });
@@ -370,7 +500,7 @@ export const toCameras = (r, cfg, servedBy) => ({ generatedAt: r?.fetchedAt || n
 /** latest.json (+ intel.json, cameras.json) on disk -> records, so the Node backup can merge too. */
 export function fromFiles(latest, intel, cams) {
   const rec = {};
-  for (const k of ['weather', 'roads', 'alerts', 'cameras', 'utah-roads', 'ca-roads', 'ne-roads', 'ny-roads', 'ma-roads', 'wy-roads', 'mt-roads', 'id-roads', 'nm-roads', 'wa-roads', 'or-roads', 'ak-roads']) {
+  for (const k of ['weather', 'roads', 'alerts', 'cameras', 'utah-roads', 'ca-roads', 'ne-roads', 'ny-roads', 'ma-roads', 'wy-roads', 'mt-roads', 'id-roads', 'nm-roads', 'wa-roads', 'or-roads', 'ak-roads', 'bc-roads', 'ab-roads', 'qc-roads', 'on-roads']) {
     const s = latest?.sources?.[k]; const d = latest?.[k];
     const has = d != null && s?.ok !== false && !(k === 'alerts' && !Object.values(d).some(v => v));
     rec[k] = has ? { status: s?.status || 'ok', ok: true, fetchedAt: s?.fetchedAt || latest.generatedAt, attemptAt: s?.attemptAt || null, error: s?.error || null, data: d } : null;

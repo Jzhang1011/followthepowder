@@ -1,10 +1,10 @@
 // Resort discovery (default home) + basic resort view for catalog resorts without a full dashboard.
 // Data: data/catalog.json (static, verified) + api/catalog-conditions.json (Open-Meteo model, refreshed hourly by
 // the ski-data Worker; resort-published base depth / terrain open / lifts / 24 h snow where Follow the Powder reads a public feed) + api/forecast.json?r=<id> (basic view).
-import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel } from './core.js?v=f348f0b1f6';
-import { STR } from './i18n.js?v=f348f0b1f6';
-import { getRoute, getTable } from './start.js?v=f348f0b1f6';
-import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=f348f0b1f6';
+import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode } from './core.js?v=c9123ccf69';
+import { STR } from './i18n.js?v=c9123ccf69';
+import { getRoute, getTable } from './start.js?v=c9123ccf69';
+import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=c9123ccf69';
 
 const S = {
   en: {
@@ -786,7 +786,7 @@ export function renderBasic() {
   if (p) mtn.push({ level: 'info', text: seasonTxt(r), src: repSrc });
   const rc = co && rt ? X.roadCheck(r, rt) : null;
   const road = !co ? [{ level: 'unknown', text: tr('b_noroads') }]
-    : rc ? rc.reasons.map(x => ({ level: x.level, text: x.text, src: T('src_cdot'), det: [x.segLabel ? `<b>${esc(x.segLabel)}</b>` : '', x.ev?.detail ? esc(x.ev.detail) : ''].filter(Boolean).join('<br>') }))
+    : rc ? rc.reasons.map(x => ({ level: x.level, text: x.text, src: T('src_cdot'), det: [x.segLabel ? `<b>${esc(x.segLabel)}</b>` : '', x.ev?.detail ? esc(wyHtmlDecode(x.ev.detail)) : ''].filter(Boolean).join('<br>') }))
     : [{ level: 'unknown', text: B.routeErr ? tr('b_route_fail') : !X.state.roads?.data && rt ? T('g_roads_na') : tr('b_wait_route') }];
   const wx = basicWeather(B.fc);
   const weather = wx || [{ level: 'unknown', text: B.fcErr ? tr('b_fc_fail') : tr('b_wx_wait') }];

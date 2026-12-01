@@ -920,11 +920,15 @@ export function slimWyEvents(cfg, decoded) {
 export function wyoroadTextUrl(town = 'Jackson') {
   return `https://www.wyoroad.info/pls/Browse/WRR.TownResults?SelectedTown=${encodeURIComponent(town)}`;
 }
-function wyHtmlDecode(s) {
-  return String(s || '').replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d) => String.fromCharCode(+d))
-    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
+// Named HTML entities feeds actually emit (WSDOT pass text carries &nbsp; &deg; &amp; …).
+// Decoded before esc() at render time, so road details show ° / & / spaces instead of the
+// literal entity text. &amp; goes first so double-encoded "&amp;deg;" still resolves.
+const HTML_ENTITIES = { amp: '&', nbsp: ' ', deg: '°', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', hellip: '…', middot: '·', bull: '•', copy: '©', reg: '®', trade: '™', times: '×', divide: '÷', plusmn: '±', frac12: '½', frac14: '¼', frac34: '¾', sup2: '²', sup3: '³', laquo: '«', raquo: '»', sect: '§', para: '¶', dagger: '†', Dagger: '‡', prime: '′', Prime: '″', ensp: ' ', emsp: ' ', thinsp: ' ', lt: '<', gt: '>', quot: '"', apos: "'", eacute: 'é', egrave: 'è', agrave: 'à', aacute: 'á', uuml: 'ü', ouml: 'ö', szlig: 'ß' };
+export function wyHtmlDecode(s) {
+  return String(s || '').replace(/&amp;/g, '&')
+    .replace(/&([a-zA-Z][a-zA-Z0-9]*);/g, (m, n) => (n in HTML_ENTITIES ? HTML_ENTITIES[n] : m))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCharCode(+d));
 }
 /** "Nov 24, 2026, 12:53 PM" in America/Denver (the page carries no zone marker) -> epoch ms. */
 function wyReportEpoch(s) {
@@ -1625,6 +1629,209 @@ export function slimAkMapIcons(cfg, json, layer = 'points') {
   const r = slimIdMapIcons(cfg, json, layer);
   return { events: r.events.map(e => ({ ...e, src: 'ak', id: e.id.replace(/^id-icons-/, 'ak-icons-'),
     title: e.title.replace(/Idaho 511/g, 'Alaska 511') })) };
+}
+
+/* ---------- Canada roads — DriveBC Open511 (BC), 511 Alberta (AB), MTMD WFS (QC), Ontario 511 (ON) ---------- */
+// Four provincial feeds, no single source covers Canada. Every slim below returns {events} in the
+// same shape slimCaEvents/slimNeEvents return ({id, cls, segs, route, geo, title, tooltip, detail,
+// eventType, priority, icon, updated, start, src}), matched to segments by route name + bbox the
+// same way utahSegIds does it. A non-200/empty upstream response means "unknown", never "clear" —
+// the collectors throw in that case so mergeSource keeps the last good copy.
+// No province publishes a live chain level, so no event from Canada ever carries cls 'chainLaws'
+// — the chain display reads "Not reported" there.
+
+/** DriveBC Open511 events (keyless, Open Government Licence – BC): all ACTIVE events province-wide, ~975 KB/tick, 1 GET. */
+export function driveBcEventsUrl() { return 'https://api.open511.gov.bc.ca/events?status=ACTIVE&limit=500'; }
+/** Open511 road name -> BC route tokens: "Highway 99" carries its "BC-99" twin (segments list both spellings). */
+const bcRoadTokens = name => {
+  const t = String(name || '').trim().replace(/\s+/g, ' ');
+  if (!t) return [];
+  const m = t.match(/^Highway (\d+[A-Z]?)$/i);
+  return m ? [t, `BC-${m[1].toUpperCase()}`] : [t];
+};
+/**
+ * DriveBC Open511 events -> {events}. Severity map (research §1.5): closure wording or an
+ * ALMOST_IMPASSABLE subtype -> roadClosures; ROAD_CONDITION / HAZARD "Slippery sections" ->
+ * winterDriving; everything else -> roadReports (MINOR construction routine, so the verdict
+ * treats it as minor, same as CA/NE/ID roadwork). Geometry is Point or LineString; events match
+ * by road name + bbox. Key on the DriveBC id + updated — long-lived construction notices recur
+ * across ticks; never treat every event as new.
+ */
+export function slimBcEvents(cfg, json) {
+  const out = [];
+  for (const e of (json?.events || [])) {
+    const tokens = [...new Set((e.roads || []).flatMap(r => bcRoadTokens(r.name)))];
+    const g = e.geography || {};
+    let pts = [];
+    if (g.type === 'Point' && Array.isArray(g.coordinates)) pts = [[+g.coordinates[0].toFixed(4), +g.coordinates[1].toFixed(4)]];
+    else if (g.type === 'LineString' && Array.isArray(g.coordinates)) pts = g.coordinates.map(p => [+p[0].toFixed(4), +p[1].toFixed(4)]);
+    if (!pts.length) continue;
+    const geo = sampleGeo(pts);
+    const bbox = (() => { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; })();
+    const pt = g.type === 'Point' ? pts[0] : null;
+    const segs = utahSegIds(cfg, tokens, pt ? pt[0] : null, pt ? pt[1] : null, bbox);
+    if (!segs.length && !geo.length) continue;
+    const route = matchedRoute(cfg, tokens) || tokens[0] || '';
+    const desc = String(e.description || '');
+    const subs = Array.isArray(e.event_subtypes) ? e.event_subtypes : [];
+    const closed = /closed|closure/i.test(desc) || subs.includes('ALMOST_IMPASSABLE');
+    const hazard = e.event_type === 'ROAD_CONDITION' || subs.includes('HAZARD');
+    const title = firstLine(desc) || e.headline || `DriveBC event — ${route}`;
+    const base = { segs, route, geo, updated: parseIsoTs(e.updated), start: null,
+      eventType: (e.event_type === 'CONSTRUCTION' && e.severity !== 'MAJOR') ? 'routine' : null, priority: null, icon: null, src: 'bc' };
+    if (closed) {
+      out.push({ ...base, id: `bc-${e.id}-closed`, cls: 'roadClosures',
+        title: /closed|closure/i.test(title) ? title : `Road closed — ${route}`, tooltip: '', detail: desc.slice(0, 600) });
+    } else if (hazard) {
+      out.push({ ...base, id: `bc-${e.id}-cond`, cls: 'winterDriving',
+        title: `${title} — ${route}`, tooltip: '', detail: desc.slice(0, 600) });
+    } else {
+      out.push({ ...base, id: `bc-${e.id}`, cls: 'roadReports',
+        title: title.slice(0, 200), tooltip: e.event_type || '', detail: desc.slice(0, 600) });
+    }
+  }
+  return { events: out };
+}
+
+/** 511 Alberta Developer API (keyed; 10 calls / 60 s). Payload shapes are UNVERIFIED — no key
+ *  exists yet — and are parsed defensively from the identical Idaho/Alaska 511 docs; verify against
+ *  the first keyed response before trusting the parser. A 400/401 means the key is missing,
+ *  not "no events". */
+export function albertaWinterUrl(key) { return `https://511.alberta.ca/api/v3/get/winterroads?key=${encodeURIComponent(key)}`; }
+export function albertaEventUrl(key) { return `https://511.alberta.ca/api/v2/get/event?key=${encodeURIComponent(key)}`; }
+/** 511 Alberta mapIcons points layer (keyless) — same shape as Idaho's/Alaska's mapIcons. */
+export function albertaMapIconsUrl(layer) { return `https://511.alberta.ca/map/mapIcons/${layer}`; }
+/**
+ * 511 Alberta keyed Developer API -> {events}. Thin wrapper over the Idaho parser — same Iteris
+ * platform, same field names in the docs — with the source, ids and titles rewritten to Alberta.
+ */
+export function slimAbKeyed(cfg, winter, events) {
+  const r = slimIdKeyed(cfg, winter, events);
+  return { events: r.events.map(e => ({ ...e, src: 'ab', id: e.id.replace(/^id-/, 'ab-'),
+    title: e.title.replace(/Idaho 511/g, '511 Alberta') })) };
+}
+/** 511 Alberta mapIcons points -> {events}. Wrapper over the Idaho parser with the source, ids
+ *  and titles rewritten to Alberta. */
+export function slimAbMapIcons(cfg, json, layer = 'points') {
+  const r = slimIdMapIcons(cfg, json, layer);
+  return { events: r.events.map(e => ({ ...e, src: 'ab', id: e.id.replace(/^id-icons-/, 'ab-icons-'),
+    title: e.title.replace(/Idaho 511/g, '511 Alberta') })) };
+}
+
+/** Ontario 511 Developer API (keyed; 10 calls / 60 s). Payload shapes are UNVERIFIED — no key
+ *  exists yet — same Iteris-platform caveat as Alberta/Alaska. A 400/401 means the key is
+ *  missing, not "no events". */
+export function ontarioWinterUrl(key) { return `https://511on.ca/api/v3/get/winterroads?key=${encodeURIComponent(key)}`; }
+export function ontarioEventUrl(key) { return `https://511on.ca/api/v2/get/event?key=${encodeURIComponent(key)}`; }
+/** Ontario 511 mapIcons points layer (keyless) — same shape as Idaho's/Alaska's mapIcons. */
+export function ontarioMapIconsUrl(layer) { return `https://511on.ca/map/mapIcons/${layer}`; }
+/**
+ * Ontario 511 keyed Developer API -> {events}. Thin wrapper over the Idaho parser — same Iteris
+ * platform, same field names in the docs — with the source, ids and titles rewritten to Ontario.
+ */
+export function slimOnKeyed(cfg, winter, events) {
+  const r = slimIdKeyed(cfg, winter, events);
+  return { events: r.events.map(e => ({ ...e, src: 'on', id: e.id.replace(/^id-/, 'on-'),
+    title: e.title.replace(/Idaho 511/g, 'Ontario 511') })) };
+}
+/** Ontario 511 mapIcons points -> {events}. Wrapper over the Idaho parser with the source, ids
+ *  and titles rewritten to Ontario. */
+export function slimOnMapIcons(cfg, json, layer = 'points') {
+  const r = slimIdMapIcons(cfg, json, layer);
+  return { events: r.events.map(e => ({ ...e, src: 'on', id: e.id.replace(/^id-icons-/, 'on-icons-'),
+    title: e.title.replace(/Idaho 511/g, 'Ontario 511') })) };
+}
+
+/** Québec MTMD open-data WFS (keyless, CC BY 4.0): winter road conditions + road works +
+ *  warnings, whole province per layer (~1.99 MB/tick). Bbox filtering returns 0 features, so the
+ *  whole-province files are fetched and filtered client-side by route number / bbox. Do NOT fetch
+ *  quebec511.info — it is Cloudflare-403 to automated clients. */
+export function qcWfsUrl(layer) {
+  const outfile = layer === 'conditions_routieres' ? '&outfile=CondRoutHiver_Continu' : layer === 'chantiers_mtmdet' ? '&outfile=TravauxRoutiers' : '';
+  return `https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:${layer}${outfile}&srsname=EPSG:4326&outputformat=geojson`;
+}
+/** "2026/11/27 23:00:00" or "2026-11-27T04:59:49" in Québec (Eastern) time, no zone marker -> epoch ms. */
+function qcEpoch(s) {
+  const m = String(s || '').match(/^(\d{4})[/-](\d{2})[/-](\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/);
+  if (!m) return null;
+  const guess = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6] || 0);
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const parts = Object.fromEntries(fmt.formatToParts(new Date(guess)).map(p => [p.type, p.value]));
+  const asUTC = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+  return guess - (asUTC - guess);
+}
+const QC_WINTER_BAD = new Set(['PE', 'E', 'PCND', 'CND', 'PG', 'G']); // Partly/Snow/Ice Covered
+const QC_SURFACE_EN = { Ds: 'Bare and Dry', Dm: 'Bare and Wet', PE: 'Partly Snow Covered', E: 'Snow Covered', PCND: 'Partly Snow Packed', CND: 'Snow Packed', PG: 'Partly Ice Covered', G: 'Ice Covered' };
+/**
+ * MTMD WFS layers -> {events}. CRH winter conditions: PE/E/PCND/CND/PG/G surface codes ->
+ * winterDriving (the ministry's English words verbatim); Ds/Dm (bare) -> no event; reduced
+ * visibility (CodeVisibilite 'R') -> winterDriving. Chantiers: an entrave containing
+ * "fermée"/"fermé" -> roadClosures, else roadReports routine (bilingual description kept
+ * verbatim; the period is surfaced, never hourly applicability inferred). Evenements
+ * (warnings) are French-only — fetched for v1 but NOT emitted as display events (decision:
+ * hold back until an English rendering exists). `route` is the bare CRH number ("15", "117"):
+ * normRef("A-15") is "A-15", which does not match the OSRM ref set {"15"} in matchEvents.
+ * Montée Ryan (municipal) is not in any MTMD layer — the last leg has no coverage by design.
+ */
+export function slimQcRoads(cfg, { crh = {}, chantiers = {}, evenements = {} } = {}) {
+  const out = [];
+  const linePts = geom => {
+    const pts = [];
+    const walk = c => { if (typeof c[0] === 'number') pts.push([+c[0].toFixed(4), +c[1].toFixed(4)]); else c.forEach(walk); };
+    if (geom?.coordinates) walk(geom.coordinates);
+    return pts;
+  };
+  const bboxOf = pts => { const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+  for (const f of (crh.features || [])) {
+    const p = f.properties || {};
+    const route = String(p.NumeroRoute ?? '');
+    if (!route) continue;
+    const pts = linePts(f.geometry);
+    if (!pts.length) continue;
+    const geo = sampleGeo(pts);
+    const segs = utahSegIds(cfg, [route], null, null, bboxOf(pts));
+    if (!segs.length && !geo.length) continue;
+    const surf = String(p.CodeEtatChaussee || '');
+    const surfEn = p.DescriptionEtatChausseeEN || QC_SURFACE_EN[surf] || '';
+    const visBad = String(p.CodeVisibilite || '') === 'R';
+    const where = [p.LocalisationDebutEN, p.LocalisationFinEN].filter(Boolean).join(' → ');
+    const base = { segs, route, geo, updated: qcEpoch(p.EnVigueurDepuis), start: null, eventType: null, priority: null, icon: null, src: 'qc' };
+    if (QC_WINTER_BAD.has(surf)) {
+      out.push({ ...base, id: `qc-crh-${p.NumeroSegment}-cond`, cls: 'winterDriving',
+        title: `${surfEn || 'Winter conditions'} — ${route}`, tooltip: where,
+        detail: [where, surfEn, p.DescriptionVisibiliteEN].filter(Boolean).join(' · ').slice(0, 600) });
+    } else if (visBad) {
+      out.push({ ...base, id: `qc-crh-${p.NumeroSegment}-vis`, cls: 'winterDriving',
+        title: `Visibility reduced — ${route}`, tooltip: where,
+        detail: [where, p.DescriptionVisibiliteEN || 'Visibility reduced'].filter(Boolean).join(' · ').slice(0, 600) });
+    }
+  }
+  for (const f of (chantiers.features || [])) {
+    const p = f.properties || {};
+    const route = String(p.routeAutoroute || '');
+    const pts = linePts(f.geometry);
+    if (!pts.length) continue;
+    const geo = sampleGeo(pts);
+    const segs = route ? utahSegIds(cfg, [route], null, null, bboxOf(pts)) : utahSegIds(cfg, [], null, null, bboxOf(pts));
+    if (!segs.length && !geo.length) continue;
+    const rt = route ? matchedRoute(cfg, [route]) || route : '';
+    const entrave = String(p.entrave || '');
+    const closed = /ferm[ée]e/i.test(entrave);
+    const title = String(p.identificationDesTravaux || entrave || `Road work — ${rt}`).trim();
+    const detail = [p.descriptionAnglais || p.descriptionFrancais || '', p.localisation || '', p.debut && p.fin ? `${p.debut} – ${p.fin}` : ''].filter(Boolean).join(' · ').slice(0, 600);
+    const base = { segs, route: rt, geo, updated: qcEpoch(p.miseAJour), start: qcEpoch(p.debut), end: qcEpoch(p.fin),
+      eventType: closed ? null : 'routine', priority: null, icon: null, src: 'qc' };
+    if (closed) {
+      out.push({ ...base, id: `qc-ch-${p.identifiant}-closed`, cls: 'roadClosures',
+        title: /ferm[ée]e/i.test(title) ? title : `Road closed — ${rt}`, tooltip: '', detail });
+    } else {
+      out.push({ ...base, id: `qc-ch-${p.identifiant}`, cls: 'roadReports',
+        title: title.slice(0, 200), tooltip: p.direction || '', detail });
+    }
+  }
+  // evenements (warnings): fetched, not emitted for v1 — French-only, no English fields exist.
+  void evenements;
+  return { events: out };
 }
 
 /* ---------------- NWS alerts ---------------- */

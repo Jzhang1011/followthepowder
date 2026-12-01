@@ -6,7 +6,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import bundledCfg from '../../../data/resorts.json';
 import STATS_HTML from './stats.html';
-import { SOURCES, runSources, toLatest, toIntel, toCameras } from '../../../scripts/collect.mjs';
+import { SOURCES, runSources, toLatest, toIntel, toCameras, fpOf, shouldPutKV } from '../../../scripts/collect.mjs';
 import { wxGroupCount } from '../../../js/core.js';
 import { fetchReport } from './reports.js';
 import { BATCHES, refreshCatalogBatch, serveCatalogConditions, fetchForecast, catalogIds } from './catalog.js';
@@ -15,16 +15,38 @@ const CFG_URL = 'https://raw.githubusercontent.com/Jzhang1011/followthepowder/ma
 // Weather group 0 is src:weather (served in latest.json); groups 1.. are src:weather:g<N> (api/weather.json?g=N).
 const WXG = Math.max(4, wxGroupCount(bundledCfg)); // key space; the live cfg decides how many groups are refreshed
 const wxKey = g => g > 0 ? `weather:g${g}` : 'weather';
-const KEYS = ['weather', ...Array.from({ length: WXG - 1 }, (_, i) => wxKey(i + 1)), 'roads', 'alerts', 'cameras', 'camsall', 'intel', 'cotrip', 'utah-roads', 'ca-roads', 'ne-roads', 'ny-roads', 'ma-roads', 'wy-roads', 'mt-roads', 'id-roads', 'nm-roads', 'wa-roads', 'or-roads', 'ak-roads'];
-/** What a cron tick (every 15 min, UTC) refreshes. */
+const KEYS = ['weather', ...Array.from({ length: WXG - 1 }, (_, i) => wxKey(i + 1)), 'roads', 'alerts', 'cameras', 'camsall', 'intel', 'cotrip', 'utah-roads', 'ca-roads', 'ne-roads', 'ny-roads', 'ma-roads', 'wy-roads', 'mt-roads', 'id-roads', 'nm-roads', 'wa-roads', 'or-roads', 'ak-roads', 'bc-roads', 'ab-roads', 'qc-roads', 'on-roads'];
+/** Cron dispatch. The free plan allows 50 external subrequests per invocation, and one
+ *  tick used to do ~110 (all road sources + 63 NWS alerts + cameras + weather + intel
+ *  + catalog batch) — every source after the budget ran out went stale, and alerts
+ *  silently degraded to a single resort. So the cron no longer collects anything
+ *  itself: it fans the work out to small self-POSTs (the weather-group pattern),
+ *  each its own invocation with its own 50-budget. Every bundle below stays well
+ *  under 50 even with retries; the dispatcher itself makes at most ~23 POSTs.
+ *  Cadence: both road halves every tick; alerts halves alternate ticks (each resort
+ *  every 30 min, merged per resort so a half-run never drops the other half);
+ *  weather + intel hourly; one catalog slice per tick (each resort hourly).
+ *  Order inside each road half puts the retry-heaviest source last (ca-roads:
+ *  8 files; nm-roads: 13-type fallback), so a pathological retry cascade can only
+ *  cost that source, never the ones before it. */
+const ROADS_A = ['roads', 'utah-roads', 'ne-roads', 'ny-roads', 'ma-roads', 'cameras', 'ca-roads'];
+const ROADS_B = ['wy-roads', 'mt-roads', 'id-roads', 'wa-roads', 'or-roads', 'ak-roads', 'nm-roads'];
+const ROADS_C = ['bc-roads', 'ab-roads', 'qc-roads', 'on-roads']; // Canada: BC 1 GET, AB 2 keyed / 3 keyless, QC 3 GETs, ON 2 keyed / 3 keyless
 function plan(d) {
   const h = d.getUTCHours(), q = Math.floor(d.getUTCMinutes() / 15);
-  if (h === 12 && q === 2) return SOURCES;                     // 12:30 UTC = 5:30 AM MST: everything
-  const out = ['roads', 'utah-roads', 'ca-roads', 'ne-roads', 'ny-roads', 'ma-roads', 'wy-roads', 'mt-roads', 'id-roads', 'nm-roads', 'wa-roads', 'or-roads', 'ak-roads', 'alerts', 'cameras'];    // every 15 min
-  if (q === 0) { out.push('weather'); if (h >= 12 && h <= 23) out.push('intel'); } // hourly; intel 5 AM–4 PM MST
-  return out;
+  const bundles = [
+    { sources: ROADS_A }, { sources: ROADS_B }, { sources: ROADS_C },
+    { sources: ['alerts'], agroup: q % 2 },
+    { sources: ['catalog'], batch: q }
+  ];
+  if (q === 0) bundles.push({ sources: h >= 12 && h <= 23 ? ['weather', 'intel'] : ['weather'] });
+  return bundles;
 }
-const PLAN = { cron: '*/15 * * * *', every15min: ['roads', 'utah-roads', 'ca-roads', 'ne-roads', 'ny-roads', 'ma-roads', 'wy-roads', 'mt-roads', 'id-roads', 'nm-roads', 'wa-roads', 'or-roads', 'ak-roads', 'alerts', 'cameras', 'catalog (1 of 4 slices: Open-Meteo + resort lift/terrain/snow feeds; each resort hourly)'], hourly: ['weather (group 0 here; groups 1.. fanned out, one self-request each)'], hourly_12_23_utc: ['intel'], daily_12_30_utc: SOURCES };
+const PLAN = { cron: '*/15 * * * *',
+  every15min: ['roads-A (roads, utah, ne, ny, ma, cameras, ca)', 'roads-B (wy, mt, id, wa, or, ak, nm)', 'roads-C (bc, ab, qc, on)', 'alerts (one half per tick, alternate; each resort every 30 min)', 'catalog (1 of 4 slices: Open-Meteo + resort lift/terrain/snow feeds; each resort hourly)'],
+  hourly: ['weather (group 0 here; groups 1.. fanned out, one self-request each)'],
+  hourly_12_23_utc: ['intel'],
+  note: 'Cron dispatches bundles via self-POST (each its own invocation, own 50-subrequest budget). The 12:30 UTC full run is retired — every bundle already runs at its cadence.' };
 const TTL = 60; // seconds: browsers and the edge re-check every minute; data itself changes every 15–60 min
 
 async function loadCfg() {
@@ -52,31 +74,68 @@ async function collectCotrip(env) {
   return out;
 }
 
-async function refresh(env, names, { wxGroup = 0 } = {}) {
+async function refresh(env, names, { wxGroup = 0, alertGroup = null } = {}) {
   const started = Date.now();
   const cfg = await loadCfg();
   if (wxGroup > 0) { // fan-out invocation: one weather group only, stored under its own key
     const k = wxKey(wxGroup);
     const prev = await env.SKI_DATA.get(`src:${k}`, 'json');
     const { rec, failures } = await runSources(['weather'], cfg, { weather: prev }, { openMeteoKey: env.OPEN_METEO_KEY, wxGroup });
-    await env.SKI_DATA.put(`src:${k}`, JSON.stringify(rec.weather));
-    const summary = { ms: Date.now() - started, sources: { [k]: { status: rec.weather.status, fetchedAt: rec.weather.fetchedAt, error: rec.weather.error || null } }, failures };
+    // KV write gate (Free plan: 1,000 writes/day): weather groups change slowly, so
+    // write at most every 2 h per group (12/day each) instead of every hour.
+    const wfp = fpOf(rec.weather?.data);
+    const wput = shouldPutKV(prev, wfp, Date.now(), 7200000, 7200000);
+    if (wput) { rec.weather.fp = wfp; await env.SKI_DATA.put(`src:${k}`, JSON.stringify(rec.weather)); }
+    const wshown = wput ? rec.weather : (prev || rec.weather);
+    const summary = { ms: Date.now() - started, sources: { [k]: { status: wshown.status, fetchedAt: wshown.fetchedAt, error: wshown.error || null, skipped: !wput } }, failures };
     (failures.length ? console.error : console.log)('[ski-data] weather group', wxGroup, JSON.stringify(summary));
     return summary;
   }
   const want = names.filter(n => n !== 'cotrip');
   const prev = await readAll(env, [...new Set([...want, ...(want.includes('cameras') ? ['camsall'] : [])])]);
-  const { rec, failures } = await runSources(want, cfg, prev, { openMeteoKey: env.OPEN_METEO_KEY, udotApiKey: env.UDOT_API_KEY, idahoApiKey: env.IDAHO_511_API_KEY, alaskaApiKey: env.ALASKA_511_API_KEY });
+  const { rec, failures } = await runSources(want, cfg, prev, { openMeteoKey: env.OPEN_METEO_KEY, udotApiKey: env.UDOT_API_KEY, idahoApiKey: env.IDAHO_511_API_KEY, alaskaApiKey: env.ALASKA_511_API_KEY, albertaApiKey: env.ALBERTA_511_API_KEY, ontarioApiKey: env.ONTARIO_511_API_KEY, alertGroup, alertsPrev: prev.alerts?.data || null });
   if (env.COTRIP_API_KEY && (names.includes('cotrip') || names.includes('roads'))) {
     const p = await env.SKI_DATA.get('src:cotrip', 'json');
     try { rec.cotrip = { status: 'ok', ok: true, fetchedAt: new Date().toISOString(), attemptAt: new Date().toISOString(), error: null, data: await collectCotrip(env) }; }
     catch (e) { const error = String(e.message || e); failures.push(error); rec.cotrip = { ...(p || {}), status: p?.data ? 'stale' : 'failed', attemptAt: new Date().toISOString(), error }; }
   }
-  await Promise.all(Object.entries(rec).map(([k, v]) => env.SKI_DATA.put(`src:${k}`, JSON.stringify(v))));
-  const summary = { ms: Date.now() - started, sources: Object.fromEntries(Object.entries(rec).map(([k, v]) => [k, { status: v.status, fetchedAt: v.fetchedAt, error: v.error || null }])), failures };
+  // KV write gate (Free plan: 1,000 writes/day): only persist a source when its data
+  // actually changed or its last write is > 2 h old; change-writes are rate-limited
+  // to 1/hour per key so a flapping source cannot drain the budget.
+  const nowMs = Date.now();
+  const skipped = new Set();
+  const puts = [];
+  for (const [k, v] of Object.entries(rec)) {
+    const fp = fpOf(v?.data);
+    if (shouldPutKV(prev[k], fp, nowMs, 3600000, 7200000)) { v.fp = fp; puts.push(env.SKI_DATA.put(`src:${k}`, JSON.stringify(v))); }
+    else skipped.add(k);
+  }
+  await Promise.all(puts);
+  const summary = { ms: Date.now() - started, sources: Object.fromEntries(Object.entries(rec).map(([k, v]) => {
+    const shown = skipped.has(k) ? (prev[k] || v) : v;
+    return [k, { status: shown.status, fetchedAt: shown.fetchedAt, error: shown.error || null, skipped: skipped.has(k) }];
+  })), failures };
   if (failures.length) console.error('[ski-data] refresh failures', JSON.stringify(summary));
   else console.log('[ski-data] refresh ok', JSON.stringify(summary));
   return summary;
+}
+
+/** Fan the tick's bundles out to self-POSTs (same pattern as fanWeather): each bundle
+ *  runs in its own invocation with its own subrequest budget; the dispatcher only
+ *  spends one POST per bundle. A bundle POST failing only skips that bundle for the
+ *  tick — the next tick retries it, and KV keeps the last good copy meanwhile. */
+async function dispatch(env, bundles) {
+  if (!env.REFRESH_TOKEN) { console.error('[ski-data] dispatch: REFRESH_TOKEN missing, tick skipped'); return; }
+  const self = env.SELF_RUN_URL || 'https://ski-data.wealthlanding001.workers.dev/api/run';
+  await Promise.all(bundles.map(b => {
+    const u = new URL(self);
+    u.searchParams.set('sources', b.sources.join(','));
+    if (b.agroup != null) u.searchParams.set('agroup', String(b.agroup));
+    if (b.batch != null) u.searchParams.set('batch', String(b.batch));
+    return fetch(u, { method: 'POST', headers: { Authorization: `Bearer ${env.REFRESH_TOKEN}` } })
+      .then(r => r.body?.cancel())
+      .catch(e => console.error('[ski-data] dispatch failed', b.sources.join(','), String(e.message || e)));
+  }));
 }
 
 /** Hourly: each extra weather group in its own invocation (own CPU budget), like the catalog report fan-out. */
@@ -101,7 +160,7 @@ const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(bod
 
 async function serve(name, env, opt = {}) {
   if (name === 'latest') {
-    const rec = await readAll(env, ['weather', 'roads', 'alerts', 'cameras', 'utah-roads', 'ca-roads', 'ne-roads', 'ny-roads', 'ma-roads', 'wy-roads', 'mt-roads', 'id-roads', 'nm-roads', 'wa-roads', 'or-roads', 'ak-roads']);
+    const rec = await readAll(env, ['weather', 'roads', 'alerts', 'cameras', 'utah-roads', 'ca-roads', 'ne-roads', 'ny-roads', 'ma-roads', 'wy-roads', 'mt-roads', 'id-roads', 'nm-roads', 'wa-roads', 'or-roads', 'ak-roads', 'bc-roads', 'ab-roads', 'qc-roads', 'on-roads']);
     if (!Object.values(rec).some(Boolean)) return json({ error: 'no data yet' }, 503);
     return json(toLatest(rec, 'ski-data-worker'));
   }
@@ -121,8 +180,9 @@ async function serve(name, env, opt = {}) {
   }
   if (name === 'status') {
     const rec = await readAll(env);
+    const diag = await env.SKI_DATA.get('src:diag', 'json').catch(() => null);
     const sources = Object.fromEntries(Object.entries(rec).filter(([, v]) => v).map(([k, v]) => [k, { status: v.status, fetchedAt: v.fetchedAt, attemptAt: v.attemptAt, error: v.error || null }]));
-    return json({ now: new Date().toISOString(), schedule: PLAN, keys: { openMeteo: !!env.OPEN_METEO_KEY, cotrip: !!env.COTRIP_API_KEY, udot: !!env.UDOT_API_KEY, idaho: !!env.IDAHO_511_API_KEY, alaska: !!env.ALASKA_511_API_KEY }, sources });
+    return json({ now: new Date().toISOString(), schedule: PLAN, keys: { openMeteo: !!env.OPEN_METEO_KEY, cotrip: !!env.COTRIP_API_KEY, udot: !!env.UDOT_API_KEY, idaho: !!env.IDAHO_511_API_KEY, alaska: !!env.ALASKA_511_API_KEY, alberta: !!env.ALBERTA_511_API_KEY, ontario: !!env.ONTARIO_511_API_KEY }, sources, diag: diag || null });
   }
   return json({ error: 'not found' }, 404);
 }
@@ -223,23 +283,30 @@ export default {
       if (request.method !== 'POST') return json({ error: 'POST only' }, 405);
       const auth = request.headers.get('Authorization') || '';
       if (!env.REFRESH_TOKEN || auth !== `Bearer ${env.REFRESH_TOKEN}`) return json({ error: 'unauthorized' }, 401);
-      const want = (url.searchParams.get('sources') || SOURCES.join(',')).split(',');
-      const out = {};
-      if (want.includes('catalog')) {
-        const only = url.searchParams.get('batch');
-        const bs = only != null && /^\d$/.test(only) && +only < BATCHES ? [+only] : [...Array(BATCHES).keys()];
-        out.catalog = []; for (const b of bs) out.catalog.push(await refreshCatalogBatch(env, b));
+      try {
+        const want = (url.searchParams.get('sources') || SOURCES.join(',')).split(',');
+        const out = {};
+        if (want.includes('catalog')) {
+          const only = url.searchParams.get('batch');
+          const bs = only != null && /^\d$/.test(only) && +only < BATCHES ? [+only] : [...Array(BATCHES).keys()];
+          out.catalog = []; for (const b of bs) out.catalog.push(await refreshCatalogBatch(env, b));
+        }
+        if (want.includes('reports')) { // fan-out worker: fetch the posted resorts' reports in this invocation (own CPU budget), no KV writes
+          const body = await request.json().catch(() => null);
+          const list = Array.isArray(body?.resorts) ? body.resorts.slice(0, 8) : [];
+          return json({ reports: await Promise.all(list.map(async r => [r.id, await fetchReport(r, null)])) }, 200, { 'Cache-Control': 'no-store' });
+        }
+        const grp = parseInt(url.searchParams.get('group') || '0', 10) || 0;
+        if (grp > 0 && grp < WXG && want.includes('weather')) return json(await refresh(env, ['weather'], { wxGroup: grp }), 200, { 'Cache-Control': 'no-store' });
+        const ag = parseInt(url.searchParams.get('agroup') || '', 10);
+        const alertGroup = ag === 0 || ag === 1 ? ag : null;
+        const names = want.filter(n => SOURCES.includes(n) || n === 'cotrip');
+        if (names.length) Object.assign(out, await refresh(env, names, { alertGroup }));
+        return json(out, 200, { 'Cache-Control': 'no-store' });
+      } catch (e) {
+        // No KV write here: a failed put must not consume another write from the daily budget.
+        return json({ error: String(e && e.message || e) }, 500);
       }
-      if (want.includes('reports')) { // fan-out worker: fetch the posted resorts' reports in this invocation (own CPU budget), no KV writes
-        const body = await request.json().catch(() => null);
-        const list = Array.isArray(body?.resorts) ? body.resorts.slice(0, 8) : [];
-        return json({ reports: await Promise.all(list.map(async r => [r.id, await fetchReport(r, null)])) }, 200, { 'Cache-Control': 'no-store' });
-      }
-      const grp = parseInt(url.searchParams.get('group') || '0', 10) || 0;
-      if (grp > 0 && grp < WXG && want.includes('weather')) return json(await refresh(env, ['weather'], { wxGroup: grp }), 200, { 'Cache-Control': 'no-store' });
-      const names = want.filter(n => SOURCES.includes(n) || n === 'cotrip');
-      if (names.length) Object.assign(out, await refresh(env, names));
-      return json(out, 200, { 'Cache-Control': 'no-store' });
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'GET only' }, 405);
     // Edge cache (per data centre) so KV is read at most once a minute per location.
@@ -271,10 +338,7 @@ export default {
   },
   async scheduled(event, env, ctx) {
     const d = new Date(event.scheduledTime);
-    const names = plan(d);
-    ctx.waitUntil(refresh(env, names));
-    if (names.includes('weather')) ctx.waitUntil(fanWeather(env)); // hourly, incl. the 12:30 UTC full run
-    // Catalog conditions: one slice per quarter-hour -> every resort hourly, small requests.
-    ctx.waitUntil(refreshCatalogBatch(env, Math.floor(d.getUTCMinutes() / 15) % BATCHES));
+    ctx.waitUntil(dispatch(env, plan(d)));
+    if (Math.floor(d.getUTCMinutes() / 15) === 0) ctx.waitUntil(fanWeather(env)); // hourly
   }
 };

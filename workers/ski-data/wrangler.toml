@@ -7,11 +7,12 @@ workers_dev = true
 # (workers/site) forwards /api/* here through a service binding (madeformykids-landing does the same for
 # old madeformykids.com/ski/api/* links). MST = UTC-7.
 [triggers]
-# One cron (the free plan allows 5 per account); src/index.js picks the work per tick (UTC):
-#   every tick (:00 :15 :30 :45)  roads (CDOT), NWS alerts, CDOT camera list + image timestamps
-#   first tick of each hour        weather (Open-Meteo)
+# One cron (the free plan allows 5 per account); src/index.js dispatches the tick's bundles
+# as self-POSTs, one invocation per bundle (free plan: 50 external subrequests/invocation —
+# one tick doing everything blew the budget and starved the later sources):
+#   every tick (:00 :15 :30 :45)  roads-A, roads-B, roads-C (BC/AB/QC/ON), one alerts half (alternate), one catalog slice
+#   first tick of each hour        weather (Open-Meteo group 0) + weather-group fan-out
 #   first tick, 12:00–23:00 UTC    resort intel, hourly 5 AM–4 PM MST
-#   12:30 UTC tick                 full refresh of everything (5:30 AM MST)
 crons = ["*/15 * * * *"]
 
 [[kv_namespaces]]
@@ -25,6 +26,10 @@ enabled = true
 #   REFRESH_TOKEN    bearer token for POST /api/run (manual refresh)
 #   OPEN_METEO_KEY   commercial Open-Meteo key -> customer-api.open-meteo.com
 #   COTRIP_API_KEY   CDOT data-sharing key from manage-api.cotrip.org (stored, see README)
+#   IDAHO_511_API_KEY    Idaho 511 Developer API key (511.idaho.gov/my511/register)
+#   ALASKA_511_API_KEY   Alaska 511 Developer API key (511.alaska.gov/my511/register)
+#   ALBERTA_511_API_KEY  511 Alberta Developer API key (511.alberta.ca/my511/register) — keyless mapIcons fallback until set
+#   ONTARIO_511_API_KEY  Ontario 511 Developer API key (511on.ca/my511/register) — keyless mapIcons fallback until set
 
 # Anonymous usage counters (POST /api/event, GET /api/stats). SQLite-backed Durable Object:
 # available on Workers Free, and avoids KV's 1,000 writes/day free limit. Stores only

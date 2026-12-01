@@ -1649,7 +1649,8 @@
    "region": "canada",
    "range": "Canadian Rockies",
    "passes": [
-    "ikon"
+    "ikon",
+    "mountain-collective"
    ],
    "lat": 51.07861,
    "lon": -115.78222,
@@ -1657,7 +1658,7 @@
    "summitElevM": 2730,
    "tz": "America/Edmonton",
    "url": "https://www.skibanff.com/",
-   "detail": "basic",
+   "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Banff_Sunshine",
    "photo": {
     "src": "img/cat/banff-sunshine.jpg",
@@ -1679,7 +1680,8 @@
    "region": "canada",
    "range": "Canadian Rockies",
    "passes": [
-    "ikon"
+    "ikon",
+    "mountain-collective"
    ],
    "lat": 51.44194,
    "lon": -116.16056,
@@ -1687,8 +1689,14 @@
    "summitElevM": 2637,
    "tz": "America/Edmonton",
    "url": "https://www.skilouise.com/",
-   "detail": "basic",
-   "src": "https://en.wikipedia.org/wiki/Lake_Louise_Ski_Resort"
+   "detail": "full",
+   "src": "https://en.wikipedia.org/wiki/Lake_Louise_Ski_Resort",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Lake_Louise_area_from_Ski_Louise.jpg/960px-Lake_Louise_area_from_Ski_Louise.jpg",
+    "credit": "BrettA343",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Louise_area_from_Ski_Louise.jpg"
+   }
   },
   {
    "id": "norquay",
@@ -1712,7 +1720,7 @@
    "summitElevM": 2133,
    "tz": "America/Edmonton",
    "url": "https://www.banffnorquay.com/",
-   "detail": "basic",
+   "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Mount_Norquay",
    "photo": {
     "src": "img/cat/norquay.jpg",
@@ -1731,7 +1739,8 @@
    "region": "canada",
    "range": "Selkirk Mountains",
    "passes": [
-    "ikon"
+    "ikon",
+    "mountain-collective"
    ],
    "lat": 50.95417,
    "lon": -118.15417,
@@ -1739,7 +1748,7 @@
    "summitElevM": 2225,
    "tz": "America/Vancouver",
    "url": "https://www.revelstokemountainresort.com/",
-   "detail": "basic",
+   "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Revelstoke_Mountain_Resort",
    "photo": {
     "src": "img/cat/revelstoke.jpg",
@@ -1768,8 +1777,14 @@
    "summitElevM": 2072,
    "tz": "America/Vancouver",
    "url": "https://www.redresort.com/",
-   "detail": "basic",
+   "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Red_Mountain_Resort",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/A_short_visit_to_Rossland_BC%2C_and_the_Red_Mountain_Ski_Resort_-_the_upper_bowl_of_Granite_Mountain_-_%2819078704613%29.jpg/640px-A_short_visit_to_Rossland_BC%2C_and_the_Red_Mountain_Ski_Resort_-_the_upper_bowl_of_Granite_Mountain_-_%2819078704613%29.jpg",
+    "credit": "Murray Foubister",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_short_visit_to_Rossland_BC,_and_the_Red_Mountain_Ski_Resort_-_the_upper_bowl_of_Granite_Mountain_-_(19078704613).jpg"
+   },
    "report": {
     "p": "red",
     "url": "https://api.redresort.com/report/full"
@@ -1785,7 +1800,8 @@
    "region": "canada",
    "range": "Purcell Mountains",
    "passes": [
-    "ikon"
+    "ikon",
+    "mountain-collective"
    ],
    "lat": 50.46028,
    "lon": -116.23833,
@@ -1793,8 +1809,14 @@
    "summitElevM": 2450,
    "tz": "America/Edmonton",
    "url": "https://www.panoramaresort.com/",
-   "detail": "basic",
-   "src": "https://en.wikipedia.org/wiki/Panorama_Mountain_Resort"
+   "detail": "full",
+   "src": "https://en.wikipedia.org/wiki/Panorama_Mountain_Resort",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Panorama_mountain_village_summit.jpg/640px-Panorama_mountain_village_summit.jpg",
+    "credit": "Alan Silvester",
+    "license": "CC BY-SA 2.0 ca",
+    "page": "https://commons.wikimedia.org/wiki/File:Panorama_mountain_village_summit.jpg"
+   }
   },
   {
    "id": "sun-peaks",
@@ -1806,15 +1828,16 @@
    "region": "canada",
    "range": "Shuswap Highland",
    "passes": [
-    "ikon"
+    "ikon",
+    "mountain-collective"
    ],
    "lat": 50.89389,
    "lon": -119.89306,
    "baseElevM": 1198,
-   "summitElevM": 2152,
+   "summitElevM": 2080,
    "tz": "America/Vancouver",
    "url": "https://www.sunpeaksresort.com/",
-   "detail": "basic",
+   "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Sun_Peaks_Resort",
    "photo": {
     "src": "img/cat/sun-peaks.jpg",
@@ -1841,8 +1864,14 @@
    "summitElevM": 1915,
    "tz": "America/Vancouver",
    "url": "https://www.skisilverstar.com/",
-   "detail": "basic",
+   "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Silver_Star_Mountain_Resort",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/SilverStarMountainResort.jpg/640px-SilverStarMountainResort.jpg",
+    "credit": "Klauskk",
+    "license": "CC BY-SA 2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:SilverStarMountainResort.jpg"
+   },
    "report": {
     "p": "powdr",
     "api": "https://api.skisilverstar.com/api/v1",
@@ -1867,8 +1896,14 @@
    "summitElevM": 1440,
    "tz": "America/Vancouver",
    "url": "https://www.cypressmountain.com/",
-   "detail": "basic",
+   "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Cypress_Mountain_Ski_Area",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Cypress_mtn.jpg/640px-Cypress_mtn.jpg",
+    "credit": "Shaund",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cypress_mtn.jpg"
+   },
    "report": {
     "p": "reportpal",
     "host": "www.cypressmountain.com",
@@ -1896,7 +1931,7 @@
    "summitElevM": 875,
    "tz": "America/Toronto",
    "url": "https://www.tremblant.ca/",
-   "detail": "basic",
+   "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Mont_Tremblant_Resort",
    "photo": {
     "src": "img/cat/tremblant.jpg",
@@ -1931,13 +1966,13 @@
    "summitElevM": 450,
    "tz": "America/Toronto",
    "url": "https://www.bluemountain.ca/",
-   "detail": "basic",
+   "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Blue_Mountain_(ski_resort)",
    "photo": {
-    "src": "img/cat/blue-mountain-on.jpg",
-    "credit": "Andrew Skujins",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/BlueMntVillageSki.jpg/960px-BlueMntVillageSki.jpg",
+    "credit": "Niels Elgaard Larsen",
     "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Blue_Mountain_Resort_-_Summer_view.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:BlueMntVillageSki.jpg"
    },
    "report": {
     "p": "mtnpowder",
@@ -1967,8 +2002,14 @@
    "summitElevM": 2182,
    "tz": "America/Vancouver",
    "url": "https://www.whistlerblackcomb.com/",
-   "detail": "basic",
+   "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Whistler_Blackcomb",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/2010-4_Whistler-Blackcomb_day_trip_%2815965850118%29.jpg/640px-2010-4_Whistler-Blackcomb_day_trip_%2815965850118%29.jpg",
+    "credit": "Murray Foubister",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2010-4_Whistler-Blackcomb_day_trip_(15965850118).jpg"
+   },
    "report": {
     "p": "vail",
     "host": "www.whistlerblackcomb.com",
@@ -1994,8 +2035,19 @@
    "summitElevM": 2149,
    "tz": "America/Edmonton",
    "url": "https://www.skifernie.com/",
-   "detail": "basic",
-   "src": "https://en.wikipedia.org/wiki/Fernie_Alpine_Resort"
+   "detail": "full",
+   "src": "https://en.wikipedia.org/wiki/Fernie_Alpine_Resort",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Timber_bowl_%28341413117%29.jpg/640px-Timber_bowl_%28341413117%29.jpg",
+    "credit": "John Johnston",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Timber_bowl_(341413117).jpg"
+   },
+   "report": {
+    "p": "rcr",
+    "snow": "https://skifernie.com/wp-content/themes/kallyas-child/reportData/snowReport.json",
+    "lifts": "https://skifernie.com/wp-content/themes/kallyas-child/reportData/liftReport.json"
+   }
   },
   {
    "id": "kicking-horse",
@@ -2015,8 +2067,19 @@
    "summitElevM": 2505,
    "tz": "America/Edmonton",
    "url": "https://www.kickinghorseresort.com/",
-   "detail": "basic",
-   "src": "https://en.wikipedia.org/wiki/Kicking_Horse_Resort"
+   "detail": "full",
+   "src": "https://en.wikipedia.org/wiki/Kicking_Horse_Resort",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Kicking_horse_mountain_resort_itsaten.jpg/640px-Kicking_horse_mountain_resort_itsaten.jpg",
+    "credit": "CrazyCanuck",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kicking_horse_mountain_resort_itsaten.jpg"
+   },
+   "report": {
+    "p": "rcr",
+    "snow": "https://kickinghorseresort.com/wp-content/themes/kallyas-child/reportData/snowReport.json",
+    "lifts": "https://kickinghorseresort.com/wp-content/themes/kallyas-child/reportData/liftReport.json"
+   }
   },
   {
    "id": "killington",

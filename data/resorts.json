@@ -294,6 +294,83 @@
     },
     "lat": 61.17417,
     "lon": -149.99833
+   },
+   {
+    "id": "YVR",
+    "airport": true,
+    "region": "CAN",
+    "name": {
+     "en": "Vancouver International Airport",
+     "zh": "Vancouver International Airport"
+    },
+    "lat": 49.19472,
+    "lon": -123.1825
+   },
+   {
+    "id": "YLW",
+    "airport": true,
+    "region": "CAN",
+    "name": {
+     "en": "Kelowna International Airport",
+     "zh": "Kelowna International Airport"
+    },
+    "lat": 49.95611,
+    "lon": -119.37778
+   },
+   {
+    "id": "YKA",
+    "airport": true,
+    "region": "CAN",
+    "name": {
+     "en": "Kamloops Airport",
+     "zh": "Kamloops Airport"
+    },
+    "lat": 50.7025,
+    "lon": -120.44861
+   },
+   {
+    "id": "YXC",
+    "airport": true,
+    "region": "CAN",
+    "name": {
+     "en": "Canadian Rockies International Airport",
+     "zh": "Canadian Rockies International Airport"
+    },
+    "lat": 49.61222,
+    "lon": -115.78194
+   },
+   {
+    "id": "YYC",
+    "airport": true,
+    "region": "CAN",
+    "name": {
+     "en": "Calgary International Airport",
+     "zh": "Calgary International Airport"
+    },
+    "lat": 51.11389,
+    "lon": -114.02028
+   },
+   {
+    "id": "YUL",
+    "airport": true,
+    "region": "CAN",
+    "name": {
+     "en": "Montréal–Trudeau International Airport",
+     "zh": "Montréal–Trudeau International Airport"
+    },
+    "lat": 45.47056,
+    "lon": -73.74083
+   },
+   {
+    "id": "YYZ",
+    "airport": true,
+    "region": "CAN",
+    "name": {
+     "en": "Toronto Pearson International Airport",
+     "zh": "Toronto Pearson International Airport"
+    },
+    "lat": 43.67611,
+    "lon": -79.63056
    }
   ]
  },
@@ -334,6 +411,1151 @@
   ]
  },
  "segments": {
+  "bc99-downtown-lionsgate": {
+   "name": {
+    "en": "BC-99 (Vancouver, downtown → Lions Gate Bridge)",
+    "zh": "BC-99 (Vancouver, downtown → Lions Gate Bridge)"
+   },
+   "routes": [
+    "BC-99",
+    "Highway 99",
+    "Sea-to-Sky Highway"
+   ],
+   "bbox": [
+    -123.21331,
+    49.27408,
+    -123.11057,
+    49.36193
+   ]
+  },
+  "tch1-lionsgate-horseshoe": {
+   "name": {
+    "en": "TCH-1 (Lions Gate Bridge → Horseshoe Bay)",
+    "zh": "TCH-1 (Lions Gate Bridge → Horseshoe Bay)"
+   },
+   "routes": [
+    "TCH-1",
+    "BC-1",
+    "Highway 1",
+    "Trans-Canada Highway"
+   ],
+   "bbox": [
+    -123.27395,
+    49.32808,
+    -123.12634,
+    49.37207
+   ]
+  },
+  "bc99-seatosky": {
+   "name": {
+    "en": "BC-99 (Sea-to-Sky Highway, Horseshoe Bay → Whistler)",
+    "zh": "BC-99 (Sea-to-Sky Highway, Horseshoe Bay → Whistler)"
+   },
+   "routes": [
+    "BC-99",
+    "Highway 99",
+    "Sea-to-Sky Highway"
+   ],
+   "bbox": [
+    -123.284,
+    49.35111,
+    -122.93247,
+    50.12619
+   ]
+  },
+  "cypress-bowl-road": {
+   "name": {
+    "en": "Cypress Bowl Road",
+    "zh": "Cypress Bowl Road"
+   },
+   "routes": [
+    "Cypress Bowl Road",
+    "Chippendale Road",
+    "Chairlift Road"
+   ],
+   "bbox": [
+    -123.22298,
+    49.34257,
+    -123.16715,
+    49.40551
+   ]
+  },
+  "bc97-kelowna-vernon": {
+   "name": {
+    "en": "BC-97 (Kelowna → Vernon)",
+    "zh": "BC-97 (Kelowna → Vernon)"
+   },
+   "routes": [
+    "BC-97",
+    "Highway 97",
+    "Okanagan Highway",
+    "27 Street",
+    "32 Street",
+    "48 Avenue",
+    "25 Avenue",
+    "BC-6"
+   ],
+   "bbox": [
+    -119.42206,
+    49.94652,
+    -119.23112,
+    50.34634
+   ]
+  },
+  "silverstar-road": {
+   "name": {
+    "en": "Silver Star Road",
+    "zh": "Silver Star Road"
+   },
+   "routes": [
+    "Silver Star Road",
+    "Shorts Road"
+   ],
+   "bbox": [
+    -119.26297,
+    50.27193,
+    -119.04744,
+    50.36926
+   ]
+  },
+  "ord-road-kamloops": {
+   "name": {
+    "en": "Ord Road (Kamloops)",
+    "zh": "Ord Road (Kamloops)"
+   },
+   "routes": [
+    "Ord Road"
+   ],
+   "bbox": [
+    -120.45713,
+    50.69506,
+    -120.3703,
+    50.72343
+   ]
+  },
+  "yh5-kamloops-heffley": {
+   "name": {
+    "en": "YH-5 (Kamloops → Heffley Creek)",
+    "zh": "YH-5 (Kamloops → Heffley Creek)"
+   },
+   "routes": [
+    "YH-5",
+    "BC-5",
+    "Highway 5",
+    "Yellowhead Highway"
+   ],
+   "bbox": [
+    -120.38874,
+    50.69872,
+    -120.25463,
+    50.87183
+   ]
+  },
+  "heffley-louis-creek": {
+   "name": {
+    "en": "Heffley-Louis Creek Road",
+    "zh": "Heffley-Louis Creek Road"
+   },
+   "routes": [
+    "Heffley-Louis Creek Road"
+   ],
+   "bbox": [
+    -120.27106,
+    50.82363,
+    -119.96376,
+    50.88083
+   ]
+  },
+  "sun-peaks-road": {
+   "name": {
+    "en": "Sun Peaks Road",
+    "zh": "Sun Peaks Road"
+   },
+   "routes": [
+    "Sun Peaks Road",
+    "Tod Mountain Road",
+    "5 Mile Road"
+   ],
+   "bbox": [
+    -119.9837,
+    50.84811,
+    -119.88104,
+    50.90408
+   ]
+  },
+  "tranquille-road": {
+   "name": {
+    "en": "Tranquille Road (Kamloops)",
+    "zh": "Tranquille Road (Kamloops)"
+   },
+   "routes": [
+    "Tranquille Road"
+   ],
+   "bbox": [
+    -120.45713,
+    50.66237,
+    -120.28092,
+    50.71872
+   ]
+  },
+  "tch1-kamloops-revelstoke": {
+   "name": {
+    "en": "TCH-1 (Kamloops → Revelstoke)",
+    "zh": "TCH-1 (Kamloops → Revelstoke)"
+   },
+   "routes": [
+    "TCH-1",
+    "BC-1",
+    "Highway 1",
+    "Trans-Canada Highway"
+   ],
+   "bbox": [
+    -120.3012,
+    50.63428,
+    -118.15607,
+    51.01892
+   ]
+  },
+  "bc97a-vernon-sicamous": {
+   "name": {
+    "en": "BC-97A (Vernon → Sicamous)",
+    "zh": "BC-97A (Vernon → Sicamous)"
+   },
+   "routes": [
+    "BC-97A",
+    "Highway 97A",
+    "Vernon-Sicamous Highway"
+   ],
+   "bbox": [
+    -119.25622,
+    50.32726,
+    -118.961,
+    50.84768
+   ]
+  },
+  "tch1-sicamous-revelstoke": {
+   "name": {
+    "en": "TCH-1 (Sicamous → Revelstoke)",
+    "zh": "TCH-1 (Sicamous → Revelstoke)"
+   },
+   "routes": [
+    "TCH-1",
+    "BC-1",
+    "Highway 1",
+    "Trans-Canada Highway"
+   ],
+   "bbox": [
+    -118.98545,
+    50.82783,
+    -118.15607,
+    51.01892
+   ]
+  },
+  "mountain-road-revelstoke": {
+   "name": {
+    "en": "Mountain Road (Revelstoke)",
+    "zh": "Mountain Road (Revelstoke)"
+   },
+   "routes": [
+    "Mountain Road",
+    "Camozzi Road"
+   ],
+   "bbox": [
+    -118.17399,
+    50.94439,
+    -118.14003,
+    50.97813
+   ]
+  },
+  "bc95a-cranbrook": {
+   "name": {
+    "en": "BC-95A (Cranbrook → Hwy 3/95 junction)",
+    "zh": "BC-95A (Cranbrook → Hwy 3/95 junction)"
+   },
+   "routes": [
+    "BC-95A",
+    "Highway 95A",
+    "Kimberley Highway"
+   ],
+   "bbox": [
+    -115.82057,
+    49.52753,
+    -115.7277,
+    49.62485
+   ]
+  },
+  "cn3-cranbrook-fernie": {
+   "name": {
+    "en": "CN-3 (Crowsnest Hwy, Cranbrook → Fernie)",
+    "zh": "CN-3 (Crowsnest Hwy, Cranbrook → Fernie)"
+   },
+   "routes": [
+    "CN-3",
+    "BC-3",
+    "Highway 3",
+    "Crowsnest Highway",
+    "Fernie Ski Hill Road"
+   ],
+   "bbox": [
+    -115.74904,
+    49.2803,
+    -114.68249,
+    49.74333
+   ]
+  },
+  "cn3-cranbrook-creston": {
+   "name": {
+    "en": "CN-3 (Crowsnest Hwy, Cranbrook → Creston)",
+    "zh": "CN-3 (Crowsnest Hwy, Cranbrook → Creston)"
+   },
+   "routes": [
+    "CN-3",
+    "BC-3",
+    "Highway 3",
+    "Crowsnest Highway"
+   ],
+   "bbox": [
+    -116.47531,
+    49.06517,
+    -115.74101,
+    49.55836
+   ]
+  },
+  "erickson-road": {
+   "name": {
+    "en": "Erickson Road (Creston)",
+    "zh": "Erickson Road (Creston)"
+   },
+   "routes": [
+    "Erickson Road"
+   ],
+   "bbox": [
+    -116.53195,
+    49.07776,
+    -116.45655,
+    49.09999
+   ]
+  },
+  "cn3-creston-rossland": {
+   "name": {
+    "en": "CN-3 (Crowsnest Hwy, Creston → Rossland)",
+    "zh": "CN-3 (Crowsnest Hwy, Creston → Rossland)"
+   },
+   "routes": [
+    "CN-3",
+    "BC-3",
+    "Highway 3",
+    "Crowsnest Highway"
+   ],
+   "bbox": [
+    -117.42906,
+    49.00501,
+    -116.51211,
+    49.20422
+   ]
+  },
+  "bc3b-rossland-red": {
+   "name": {
+    "en": "BC-3B (Rossland → RED Mountain)",
+    "zh": "BC-3B (Rossland → RED Mountain)"
+   },
+   "routes": [
+    "BC-3B",
+    "Highway 3B",
+    "Red Mountain Road",
+    "Columbia Avenue"
+   ],
+   "bbox": [
+    -117.8342,
+    49.061,
+    -117.41093,
+    49.19781
+   ]
+  },
+  "bc95-cranbrook-radium": {
+   "name": {
+    "en": "BC-95 (Kootenay–Columbia Hwy, Cranbrook → Radium)",
+    "zh": "BC-95 (Kootenay–Columbia Hwy, Cranbrook → Radium)"
+   },
+   "routes": [
+    "BC-95",
+    "Highway 95",
+    "Kootenay-Columbia Highway",
+    "95"
+   ],
+   "bbox": [
+    -116.08146,
+    49.56104,
+    -115.61609,
+    50.63152
+   ]
+  },
+  "bc95-radium-golden": {
+   "name": {
+    "en": "BC-95 (Kootenay–Columbia Hwy, Radium → Golden)",
+    "zh": "BC-95 (Kootenay–Columbia Hwy, Radium → Golden)"
+   },
+   "routes": [
+    "BC-95",
+    "Highway 95",
+    "Kootenay-Columbia Highway"
+   ],
+   "bbox": [
+    -117.00729,
+    50.61242,
+    -116.06161,
+    51.32268
+   ]
+  },
+  "toby-creek-road": {
+   "name": {
+    "en": "Toby Creek Road (Panorama)",
+    "zh": "Toby Creek Road (Panorama)"
+   },
+   "routes": [
+    "Toby Creek Road",
+    "Panorama Drive"
+   ],
+   "bbox": [
+    -116.2499,
+    50.45028,
+    -116.02849,
+    50.53113
+   ]
+  },
+  "kicking-horse-trail": {
+   "name": {
+    "en": "Kicking Horse Trail (Golden)",
+    "zh": "Kicking Horse Trail (Golden)"
+   },
+   "routes": [
+    "Kicking Horse Trail",
+    "Kicking Horse Drive",
+    "Whitetooth Trail"
+   ],
+   "bbox": [
+    -117.07246,
+    51.26658,
+    -116.98897,
+    51.32913
+   ]
+  },
+  "bc93-banff-windermere": {
+   "name": {
+    "en": "BC-93 (Banff–Windermere Hwy)",
+    "zh": "BC-93 (Banff–Windermere Hwy)"
+   },
+   "routes": [
+    "BC-93",
+    "Highway 93",
+    "Banff-Windermere Highway",
+    "93"
+   ],
+   "bbox": [
+    -116.1647,
+    50.50191,
+    -115.87814,
+    51.27524
+   ]
+  },
+  "tch1-lake-louise-golden": {
+   "name": {
+    "en": "TCH-1 (Lake Louise → Golden, via Kicking Horse Pass)",
+    "zh": "TCH-1 (Lake Louise → Golden, via Kicking Horse Pass)"
+   },
+   "routes": [
+    "TCH-1",
+    "1",
+    "BC-1",
+    "Highway 1",
+    "Trans-Canada Highway"
+   ],
+   "bbox": [
+    -117.00729,
+    51.20692,
+    -116.11877,
+    51.46834
+   ]
+  },
+  "i90-spokane": {
+   "name": {
+    "en": "I-90 (Spokane)",
+    "zh": "I-90 (Spokane)"
+   },
+   "routes": [
+    "I-90",
+    "US-395"
+   ],
+   "bbox": [
+    -117.53899,
+    47.60875,
+    -117.40731,
+    47.66262
+   ]
+  },
+  "us2-spokane-north": {
+   "name": {
+    "en": "US-2 (Spokane)",
+    "zh": "US-2 (Spokane)"
+   },
+   "routes": [
+    "US-2",
+    "US-395"
+   ],
+   "bbox": [
+    -117.42566,
+    47.64225,
+    -117.39952,
+    47.74924
+   ]
+  },
+  "us395-spokane-kettle": {
+   "name": {
+    "en": "US-395 (Spokane → Kettle Falls)",
+    "zh": "US-395 (Spokane → Kettle Falls)"
+   },
+   "routes": [
+    "US-395"
+   ],
+   "bbox": [
+    -117.94651,
+    47.73065,
+    -117.39188,
+    48.57679
+   ]
+  },
+  "williams-lake-road": {
+   "name": {
+    "en": "Williams Lake Road",
+    "zh": "Williams Lake Road"
+   },
+   "routes": [
+    "Williams Lake Road"
+   ],
+   "bbox": [
+    -117.94691,
+    48.55889,
+    -117.92059,
+    48.65814
+   ]
+  },
+  "clugston-onion-creek": {
+   "name": {
+    "en": "Clugston Onion Creek Road",
+    "zh": "Clugston Onion Creek Road"
+   },
+   "routes": [
+    "Clugston Onion Creek Road"
+   ],
+   "bbox": [
+    -117.93942,
+    48.63816,
+    -117.79984,
+    48.86353
+   ]
+  },
+  "sr25-northport": {
+   "name": {
+    "en": "SR-25 (Northport)",
+    "zh": "SR-25 (Northport)"
+   },
+   "routes": [
+    "SR-25"
+   ],
+   "bbox": [
+    -117.89256,
+    48.8431,
+    -117.76189,
+    49.00997
+   ]
+  },
+  "bc22-paterson": {
+   "name": {
+    "en": "BC-22 (Paterson border → Rossland)",
+    "zh": "BC-22 (Paterson border → Rossland)"
+   },
+   "routes": [
+    "BC-22",
+    "Highway 22",
+    "Rossland Paterson Highway",
+    "Rossland-Paterson Highway"
+   ],
+   "bbox": [
+    -117.85977,
+    48.99083,
+    -117.80621,
+    49.08881
+   ]
+  },
+  "yvr-airport-grant": {
+   "name": {
+    "en": "Grant McConachie Way (YVR airport exit)",
+    "zh": "Grant McConachie Way (YVR airport exit)"
+   },
+   "routes": [
+    "Grant McConachie Way"
+   ],
+   "bbox": [
+    -123.1906,
+    49.18178,
+    -123.12108,
+    49.21432
+   ]
+  },
+  "cambie-st-vancouver": {
+   "name": {
+    "en": "Cambie Street (Vancouver)",
+    "zh": "Cambie Street (Vancouver)"
+   },
+   "routes": [
+    "Cambie Street"
+   ],
+   "bbox": [
+    -123.13934,
+    49.195,
+    -123.10464,
+    49.29331
+   ]
+  },
+  "cn3-junction-hwy95": {
+   "name": {
+    "en": "CN-3 (Cranbrook → Hwy 95 junction)",
+    "zh": "CN-3 (Cranbrook → Hwy 95 junction)"
+   },
+   "routes": [
+    "CN-3",
+    "BC-3",
+    "Highway 3",
+    "Crowsnest Highway"
+   ],
+   "bbox": [
+    -115.7482,
+    49.52962,
+    -115.67677,
+    49.57981
+   ]
+  }
+,
+  "yyc-airport-stoney": {
+   "name": {
+    "en": "YYC Airport → Stoney Trail (Aero Dr / Beddington Trail)",
+    "zh": "YYC Airport → Stoney Trail (Aero Dr / Beddington Trail)"
+   },
+   "routes": [
+    "Beddington Trail",
+    "Beddington Trail NE",
+    "Beddington Trail NW",
+    "Aero Drive",
+    "Aero Drive NE",
+    "Aero Gate NE",
+    "11 Street NE"
+   ],
+   "bbox": [
+    -114.12629,
+    51.10316,
+    -114.01556,
+    51.16698
+   ]
+  },
+  "stoney-trail-nw": {
+   "name": {
+    "en": "Stoney Trail (Hwy 201), Beddington → Hwy 1",
+    "zh": "Stoney Trail (Hwy 201), Beddington → Hwy 1"
+   },
+   "routes": [
+    "Hwy 201",
+    "201",
+    "Stoney Trail",
+    "Stoney Trail NW"
+   ],
+   "bbox": [
+    -114.2438,
+    51.08557,
+    -114.10569,
+    51.16836
+   ]
+  },
+  "hwy1-calgary-banff": {
+   "name": {
+    "en": "Hwy 1 / Trans-Canada, Calgary → Banff",
+    "zh": "Hwy 1 / Trans-Canada, Calgary → Banff"
+   },
+   "routes": [
+    "Hwy 1",
+    "Hwy-1",
+    "Highway 1",
+    "Trans-Canada Highway",
+    "1",
+    "16 Avenue NW"
+   ],
+   "bbox": [
+    -115.41487,
+    51.02863,
+    -114.2238,
+    51.17231
+   ]
+  },
+  "hwy1-banff-norquay": {
+   "name": {
+    "en": "Hwy 1 / Trans-Canada, Banff → Mt Norquay Rd",
+    "zh": "Hwy 1 / Trans-Canada, Banff → Mt Norquay Rd"
+   },
+   "routes": [
+    "Hwy 1",
+    "Hwy-1",
+    "Highway 1",
+    "Trans-Canada Highway",
+    "1"
+   ],
+   "bbox": [
+    -115.59348,
+    51.1229,
+    -115.39487,
+    51.21921
+   ]
+  },
+  "hwy1-banff-sunshine": {
+   "name": {
+    "en": "Hwy 1 / Trans-Canada, Banff → Sunshine Rd",
+    "zh": "Hwy 1 / Trans-Canada, Banff → Sunshine Rd"
+   },
+   "routes": [
+    "Hwy 1",
+    "Hwy-1",
+    "Highway 1",
+    "Trans-Canada Highway",
+    "1"
+   ],
+   "bbox": [
+    -115.69491,
+    51.1229,
+    -115.39487,
+    51.21921
+   ]
+  },
+  "hwy1-banff-louise": {
+   "name": {
+    "en": "Hwy 1 / Trans-Canada, Banff → Lake Louise",
+    "zh": "Hwy 1 / Trans-Canada, Banff → Lake Louise"
+   },
+   "routes": [
+    "Hwy 1",
+    "Hwy-1",
+    "Highway 1",
+    "Trans-Canada Highway",
+    "1"
+   ],
+   "bbox": [
+    -116.14147,
+    51.1229,
+    -115.39487,
+    51.40016
+   ]
+  },
+  "norquay-road": {
+   "name": {
+    "en": "Mount Norquay Road → Mt. Norquay",
+    "zh": "Mount Norquay Road → Mt. Norquay"
+   },
+   "routes": [
+    "Mount Norquay Road"
+   ],
+   "bbox": [
+    -115.61095,
+    51.17841,
+    -115.57348,
+    51.21461
+   ]
+  },
+  "sunshine-road": {
+   "name": {
+    "en": "Sunshine Road → Banff Sunshine",
+    "zh": "Sunshine Road → Banff Sunshine"
+   },
+   "routes": [
+    "Sunshine Road"
+   ],
+   "bbox": [
+    -115.7793,
+    51.1047,
+    -115.67444,
+    51.16929
+   ]
+  },
+  "hwy1-louise-interchange": {
+   "name": {
+    "en": "Hwy 1 / Hwy 93, Banff → Lake Louise interchange",
+    "zh": "Hwy 1 / Hwy 93, Banff → Lake Louise interchange"
+   },
+   "routes": [
+    "Hwy 1",
+    "Hwy 93",
+    "Hwy-1",
+    "Hwy-93",
+    "Highway 1",
+    "Trans-Canada Highway",
+    "1",
+    "93"
+   ],
+   "bbox": [
+    -116.18209,
+    51.38016,
+    -116.12147,
+    51.43171
+   ]
+  },
+  "whitehorn-road": {
+   "name": {
+    "en": "Whitehorn Road → Lake Louise",
+    "zh": "Whitehorn Road → Lake Louise"
+   },
+   "routes": [
+    "Whitehorn Road",
+    "Bow Valley Parkway",
+    "Hwy 1A",
+    "1A"
+   ],
+   "bbox": [
+    -116.18015,
+    51.41506,
+    -116.14991,
+    51.44911
+   ]
+  },
+  "yyc-airport-exit-fernie": {
+   "name": {
+    "en": "Airport Trail (YYC → Hwy 2)",
+    "zh": "Airport Trail (YYC → Hwy 2)"
+   },
+   "routes": [
+    "Airport Trail"
+   ],
+   "bbox": [
+    -114.04697,
+    51.12071,
+    -113.99003,
+    51.15154
+   ]
+  },
+  "yyc-airport-exit-west": {
+   "name": {
+    "en": "Airport Trail (YYC → Stoney Trail)",
+    "zh": "Airport Trail (YYC → Stoney Trail)"
+   },
+   "routes": [
+    "Airport Trail"
+   ],
+   "bbox": [
+    -114.1546,
+    51.12071,
+    -113.99003,
+    51.16414
+   ]
+  },
+  "hwy2-calgary-south": {
+   "name": {
+    "en": "Hwy 2 (Calgary → south)",
+    "zh": "Hwy 2 (Calgary → south)"
+   },
+   "routes": [
+    "2",
+    "Hwy 2",
+    "Highway 2"
+   ],
+   "bbox": [
+    -114.05732,
+    50.32918,
+    -113.77189,
+    51.15157
+   ]
+  },
+  "hwy533": {
+   "name": {
+    "en": "Hwy 533",
+    "zh": "Hwy 533"
+   },
+   "routes": [
+    "533",
+    "Hwy 533",
+    "Highway 533"
+   ],
+   "bbox": [
+    -114.19186,
+    50.1909,
+    -113.77355,
+    50.34909
+   ]
+  },
+  "hwy22-cowboy-trail": {
+   "name": {
+    "en": "Hwy 22 (Cowboy Trail)",
+    "zh": "Hwy 22 (Cowboy Trail)"
+   },
+   "routes": [
+    "22",
+    "Hwy 22",
+    "Highway 22",
+    "Cowboy Trail"
+   ],
+   "bbox": [
+    -114.20672,
+    49.58087,
+    -114.11292,
+    50.21072
+   ]
+  },
+  "hwy3-crowsnest-west": {
+   "name": {
+    "en": "Hwy 3 (Crowsnest, west)",
+    "zh": "Hwy 3 (Crowsnest, west)"
+   },
+   "routes": [
+    "3",
+    "Hwy 3",
+    "Highway 3",
+    "CN-3",
+    "BC-3",
+    "Crowsnest Highway"
+   ],
+   "bbox": [
+    -114.70164,
+    49.54567,
+    -114.20092,
+    49.64757
+   ]
+  },
+  "hwy1-banff-castle": {
+   "name": {
+    "en": "TCH-1 (Banff → Castle Junction)",
+    "zh": "TCH-1 (Banff → Castle Junction)"
+   },
+   "routes": [
+    "Hwy 1",
+    "Hwy-1",
+    "Highway 1",
+    "Trans-Canada Highway",
+    "1"
+   ],
+   "bbox": [
+    -115.94098,
+    51.12321,
+    -115.39507,
+    51.27477
+   ]
+  },
+  "a40-yul-a13": {
+   "name": {
+    "en": "A-40 YUL Airport → A-13",
+    "zh": "A-40 YUL Airport → A-13"
+   },
+   "routes": [
+    "40",
+    "A-40",
+    "Autoroute 40"
+   ],
+   "bbox": [
+    -73.7497,
+    45.46059,
+    -73.70367,
+    45.49983
+   ]
+  },
+  "a13-yul-a15": {
+   "name": {
+    "en": "A-13 A-40 → A-15",
+    "zh": "A-13 A-40 → A-15"
+   },
+   "routes": [
+    "13",
+    "A-13",
+    "Autoroute 13"
+   ],
+   "bbox": [
+    -73.87044,
+    45.47984,
+    -73.71752,
+    45.63364
+   ]
+  },
+  "a15-mtl-st-agathe": {
+   "name": {
+    "en": "A-15 A-13 → Sainte-Agathe-des-Monts",
+    "zh": "A-15 A-13 → Sainte-Agathe-des-Monts"
+   },
+   "routes": [
+    "15",
+    "A-15",
+    "Autoroute 15"
+   ],
+   "bbox": [
+    -74.30757,
+    45.61364,
+    -73.82658,
+    46.07334
+   ]
+  },
+  "r117-st-agathe-tremblant": {
+   "name": {
+    "en": "R-117 Sainte-Agathe-des-Monts → Mont-Tremblant (Montée Ryan)",
+    "zh": "R-117 Sainte-Agathe-des-Monts → Mont-Tremblant (Montée Ryan)"
+   },
+   "routes": [
+    "117",
+    "R-117",
+    "Route 117"
+   ],
+   "bbox": [
+    -74.62266,
+    46.05327,
+    -74.28757,
+    46.14253
+   ]
+  },
+  "montee-ryan": {
+   "name": {
+    "en": "Montée Ryan → Tremblant (Place Saint-Bernard)",
+    "zh": "Montée Ryan → Tremblant (Place Saint-Bernard)"
+   },
+   "routes": [
+    "Montée Ryan",
+    "Montee Ryan"
+   ],
+   "bbox": [
+    -74.6237,
+    46.12253,
+    -74.57565,
+    46.22455
+   ]
+  },
+  "yyz-airport-courtneypark": {
+   "name": {
+    "en": "Courtneypark Drive E, YYZ → Hwy 410",
+    "zh": "Courtneypark Drive E, YYZ → Hwy 410"
+   },
+   "routes": [
+    "Courtneypark Drive East",
+    "Britannia Road East"
+   ],
+   "bbox": [
+    -79.68542,
+    43.64289,
+    -79.61346,
+    43.68589
+   ]
+  },
+  "hwy410-yyz-mayfield": {
+   "name": {
+    "en": "Hwy 410, YYZ → Mayfield Rd",
+    "zh": "Hwy 410, YYZ → Mayfield Rd"
+   },
+   "routes": [
+    "410",
+    "Hwy 410",
+    "HWY 410",
+    "Highway 410"
+   ],
+   "bbox": [
+    -79.80712,
+    43.64145,
+    -79.66495,
+    43.77238
+   ]
+  },
+  "peel4-dixie-mayfield": {
+   "name": {
+    "en": "Peel Rd 4 (Dixie Rd), Mayfield Rd → Olde Baseline Rd",
+    "zh": "Peel Rd 4 (Dixie Rd), Mayfield Rd → Olde Baseline Rd"
+   },
+   "routes": [
+    "4",
+    "Peel Rd 4",
+    "Dixie Road"
+   ],
+   "bbox": [
+    -79.89289,
+    43.75238,
+    -79.78233,
+    43.83975
+   ]
+  },
+  "peel12-olde-baseline": {
+   "name": {
+    "en": "Peel Rd 12 (Olde Baseline Rd) → Airport Rd",
+    "zh": "Peel Rd 12 (Olde Baseline Rd) → Airport Rd"
+   },
+   "routes": [
+    "12",
+    "Peel Rd 12",
+    "Olde Baseline Road"
+   ],
+   "bbox": [
+    -79.89289,
+    43.81975,
+    -79.84114,
+    43.86831
+   ]
+  },
+  "airport-rd-caledon-hwy26": {
+   "name": {
+    "en": "Airport Road (Hwy 7), Caledon → Hwy 26",
+    "zh": "Airport Road (Hwy 7), Caledon → Hwy 26"
+   },
+   "routes": [
+    "7",
+    "Hwy 7",
+    "HWY 7",
+    "Highway 7",
+    "Airport Road",
+    "Peel Rd 7"
+   ],
+   "bbox": [
+    -80.10598,
+    43.84831,
+    -79.84114,
+    44.42833
+   ]
+  },
+  "hwy26-stayner-blue-mtn": {
+   "name": {
+    "en": "Hwy 26, Stayner → Blue Mountain",
+    "zh": "Hwy 26, Stayner → Blue Mountain"
+   },
+   "routes": [
+    "26",
+    "Hwy 26",
+    "HWY 26",
+    "Highway 26"
+   ],
+   "bbox": [
+    -80.18359,
+    44.40833,
+    -80.08598,
+    44.49703
+   ]
+  },
+  "grey19-blue-mtn": {
+   "name": {
+    "en": "Grey Rd 32 / Grey Rd 19 → Blue Mountain (Gord Canning Dr)",
+    "zh": "Grey Rd 32 / Grey Rd 19 → Blue Mountain (Gord Canning Dr)"
+   },
+   "routes": [
+    "CR-32",
+    "CR 32",
+    "Grey Rd 19",
+    "CR-19",
+    "CR 19",
+    "Poplar Sideroad",
+    "Concession 10 Nottawasaga Road N",
+    "Sixth Street",
+    "Gord Canning Drive"
+   ],
+   "bbox": [
+    -80.32247,
+    44.46235,
+    -80.16348,
+    44.51242
+   ]
+  },
   "den-metro": {
    "name": {
     "en": "DEN → Golden (Peña Blvd / E-470 / I-70)",
@@ -9004,6 +10226,1392 @@
    "summitSource": "Summit 2,750 ft / 838 m (Alyeska Resort, lift-served top)",
    "baseSource": "Base 250 ft / 76 m (Alyeska Resort)",
    "wxGroup": 21
+  },
+  {
+   "id": "banff-sunshine",
+   "name": {
+    "en": "Banff Sunshine",
+    "zh": "Banff Sunshine"
+   },
+   "short": "Sunshine",
+   "passes": [
+    "ikon",
+    "mountain-collective"
+   ],
+   "region": "CAN",
+   "tz": "America/Edmonton",
+   "lat": 51.07861,
+   "lon": -115.78222,
+   "baseElevM": 1660,
+   "summitElevM": 2730,
+   "driveMin": 126,
+   "driveSource": "OSRM route from YYC airport, no traffic (computed 2026-11-27)",
+   "gateway": "YYC",
+   "routeNote": {
+    "en": "YYC → Beddington Trail NW → Stoney Trail (Hwy 201) SW → Hwy 1 W → Trans-Canada Highway W → Sunshine Road SW to Banff Sunshine.",
+    "zh": "YYC → Beddington Trail NW → Stoney Trail (Hwy 201) SW → Hwy 1 W → Trans-Canada Highway W → Sunshine Road SW to Banff Sunshine."
+   },
+   "route": [
+    {
+     "seg": "yyc-airport-stoney",
+     "closure": "caution"
+    },
+    {
+     "seg": "stoney-trail-nw",
+     "closure": "caution"
+    },
+    {
+     "seg": "hwy1-calgary-banff",
+     "closure": "caution"
+    },
+    {
+     "seg": "hwy1-banff-sunshine",
+     "closure": "caution"
+    },
+    {
+     "seg": "sunshine-road",
+     "closure": "nogo"
+    }
+   ],
+   "links": {
+    "site": "https://www.skibanff.com/",
+    "webcams": "https://www.skibanff.com/the-mountain/mountain-report/webcams",
+    "report": "https://www.skibanff.com/the-mountain/mountain-report/current-conditions"
+   },
+   "webcams": [
+    {
+     "name": {
+      "en": "Aurora Cam",
+      "zh": "Aurora Cam"
+     },
+     "image": "https://cameras.skibanff.com/dynamic/10m"
+    },
+    {
+     "name": {
+      "en": "Strawberry Express Unload",
+      "zh": "Strawberry Express Unload"
+     },
+     "image": "https://cameras.skibanff.com/dynamic/14m"
+    },
+    {
+     "name": {
+      "en": "Standish Express Unload",
+      "zh": "Standish Express Unload"
+     },
+     "image": "https://cameras.skibanff.com/dynamic/15m"
+    },
+    {
+     "name": {
+      "en": "Mount Assiniboine",
+      "zh": "Mount Assiniboine"
+     },
+     "image": "https://cameras.skibanff.com/dynamic/17m"
+    },
+    {
+     "name": {
+      "en": "Sunshine Mountain Lodge and Village",
+      "zh": "Sunshine Mountain Lodge and Village"
+     },
+     "image": "https://cameras.skibanff.com/dynamic/131m"
+    },
+    {
+     "name": {
+      "en": "Strawberry Express Load and Standish Express Load",
+      "zh": "Strawberry Express Load and Standish Express Load"
+     },
+     "image": "https://cameras.skibanff.com/dynamic/136m"
+    }
+   ],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "img/cat/banff-sunshine.jpg",
+    "credit": "5of7",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunshine_Village_06.jpg"
+   },
+   "parking": {
+    "lat": 51.07861,
+    "lon": -115.78222
+   },
+   "summitSource": "Summit 8,957 ft / 2,730 m (Banff Sunshine)",
+   "baseSource": "Base 5,446 ft / 1,660 m (Banff Sunshine)",
+   "wxGroup": 23
+  },
+  {
+   "id": "lake-louise",
+   "name": {
+    "en": "Lake Louise",
+    "zh": "Lake Louise"
+   },
+   "short": "Lake Louise",
+   "passes": [
+    "ikon",
+    "mountain-collective"
+   ],
+   "region": "CAN",
+   "tz": "America/Edmonton",
+   "lat": 51.44194,
+   "lon": -116.16056,
+   "baseElevM": 1646,
+   "summitElevM": 2637,
+   "driveMin": 157,
+   "driveSource": "OSRM route from YYC airport, no traffic (computed 2026-11-27)",
+   "gateway": "YYC",
+   "routeNote": {
+    "en": "YYC → Beddington Trail NW → Stoney Trail (Hwy 201) SW → Hwy 1 W → Trans-Canada Highway NW → Hwy 1 N → Whitehorn Road to Lake Louise.",
+    "zh": "YYC → Beddington Trail NW → Stoney Trail (Hwy 201) SW → Hwy 1 W → Trans-Canada Highway NW → Hwy 1 N → Whitehorn Road to Lake Louise."
+   },
+   "route": [
+    {
+     "seg": "yyc-airport-stoney",
+     "closure": "caution"
+    },
+    {
+     "seg": "stoney-trail-nw",
+     "closure": "caution"
+    },
+    {
+     "seg": "hwy1-calgary-banff",
+     "closure": "caution"
+    },
+    {
+     "seg": "hwy1-banff-louise",
+     "closure": "caution"
+    },
+    {
+     "seg": "hwy1-louise-interchange",
+     "closure": "caution"
+    },
+    {
+     "seg": "whitehorn-road",
+     "closure": "nogo"
+    }
+   ],
+   "links": {
+    "site": "https://www.skilouise.com/",
+    "webcams": "https://www.skilouise.com/mountain-cam/",
+    "report": "https://www.skilouise.com/snow-conditions/"
+   },
+   "webcams": [
+    {
+     "name": {
+      "en": "Base Area",
+      "zh": "Base Area"
+     },
+     "image": "https://player.brownrice.com/snapshot/lakelouisebasearea"
+    },
+    {
+     "name": {
+      "en": "Pipestone Top",
+      "zh": "Pipestone Top"
+     },
+     "image": "https://player.brownrice.com/snapshot/lakelouisepipestonetop"
+    },
+    {
+     "name": {
+      "en": "Ptarmigan Backside",
+      "zh": "Ptarmigan Backside"
+     },
+     "image": "https://player.brownrice.com/snapshot/ptarmiganbackside"
+    }
+   ],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Lake_Louise_area_from_Ski_Louise.jpg/960px-Lake_Louise_area_from_Ski_Louise.jpg",
+    "credit": "BrettA343",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Louise_area_from_Ski_Louise.jpg"
+   },
+   "parking": {
+    "lat": 51.44194,
+    "lon": -116.16056
+   },
+   "summitSource": "Summit 8,652 ft / 2,637 m (Lake Louise)",
+   "baseSource": "Base 5,400 ft / 1,646 m (Lake Louise)",
+   "wxGroup": 23
+  },
+  {
+   "id": "norquay",
+   "name": {
+    "en": "Mt. Norquay",
+    "zh": "Mt. Norquay"
+   },
+   "short": "Norquay",
+   "passes": [
+    "ikon"
+   ],
+   "region": "CAN",
+   "tz": "America/Edmonton",
+   "lat": 51.204,
+   "lon": -115.599,
+   "baseElevM": 1630,
+   "summitElevM": 2133,
+   "driveMin": 120,
+   "driveSource": "OSRM route from YYC airport, no traffic (computed 2026-11-27)",
+   "gateway": "YYC",
+   "routeNote": {
+    "en": "YYC → Beddington Trail NW → Stoney Trail (Hwy 201) SW → Hwy 1 W → Trans-Canada Highway NW → Mount Norquay Road NW to Mt. Norquay.",
+    "zh": "YYC → Beddington Trail NW → Stoney Trail (Hwy 201) SW → Hwy 1 W → Trans-Canada Highway NW → Mount Norquay Road NW to Mt. Norquay."
+   },
+   "route": [
+    {
+     "seg": "yyc-airport-stoney",
+     "closure": "caution"
+    },
+    {
+     "seg": "stoney-trail-nw",
+     "closure": "caution"
+    },
+    {
+     "seg": "hwy1-calgary-banff",
+     "closure": "caution"
+    },
+    {
+     "seg": "hwy1-banff-norquay",
+     "closure": "caution"
+    },
+    {
+     "seg": "norquay-road",
+     "closure": "nogo"
+    }
+   ],
+   "links": {
+    "site": "https://www.banffnorquay.com/",
+    "webcams": "https://banffnorquay.com/webcam/",
+    "report": "https://banffnorquay.com/conditions/"
+   },
+   "webcams": [
+    {
+     "name": {
+      "en": "Cascade",
+      "zh": "Cascade"
+     },
+     "image": "https://banffnorquay.com/webcam-images/winter/CascadeCam/cascade.jpg"
+    },
+    {
+     "name": {
+      "en": "Cascade Top",
+      "zh": "Cascade Top"
+     },
+     "image": "https://banffnorquay.com/webcam-images/winter/cascadetop/cascadetop.jpg"
+    },
+    {
+     "name": {
+      "en": "Mystic Top",
+      "zh": "Mystic Top"
+     },
+     "image": "https://banffnorquay.com/webcam-images/winter/mystictop/mystictop.jpg"
+    },
+    {
+     "name": {
+      "en": "Tube Park Top",
+      "zh": "Tube Park Top"
+     },
+     "image": "https://banffnorquay.com/webcam-images/winter/tubeparktop/tubeparktop.jpg"
+    }
+   ],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "img/cat/norquay.jpg",
+    "credit": "Qyd (talk · contribs)",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "page": "https://commons.wikimedia.org/wiki/File:Norquay2.JPG"
+   },
+   "parking": {
+    "lat": 51.204,
+    "lon": -115.599
+   },
+   "summitSource": "Summit 6,998 ft / 2,133 m (Mt. Norquay)",
+   "baseSource": "Base 5,348 ft / 1,630 m (Mt. Norquay)",
+   "wxGroup": 23
+  },
+  {
+   "id": "revelstoke",
+   "name": {
+    "en": "Revelstoke",
+    "zh": "Revelstoke"
+   },
+   "short": "Revelstoke",
+   "passes": [
+    "ikon",
+    "mountain-collective"
+   ],
+   "region": "CAN",
+   "tz": "America/Vancouver",
+   "lat": 50.95417,
+   "lon": -118.15417,
+   "baseElevM": 512,
+   "summitElevM": 2225,
+   "driveMin": 182,
+   "driveSource": "OSRM route from YLW airport, no traffic (computed 2026-11-27)",
+   "gateway": "YLW",
+   "altGateway": "YKA",
+   "routeNote": {
+    "en": "YLW → BC-97 N → BC-97A N (Vernon–Sicamous Highway) → TCH-1 E (Trans-Canada Highway) → Mountain Road SE to Revelstoke Mountain Resort.",
+    "zh": "YLW → BC-97 N → BC-97A N (Vernon–Sicamous Highway) → TCH-1 E (Trans-Canada Highway) → Mountain Road SE to Revelstoke Mountain Resort."
+   },
+   "route": [
+    {
+     "seg": "bc97-kelowna-vernon",
+     "closure": "caution"
+    },
+    {
+     "seg": "bc97a-vernon-sicamous",
+     "closure": "caution"
+    },
+    {
+     "seg": "tch1-sicamous-revelstoke",
+     "closure": "caution"
+    },
+    {
+     "seg": "mountain-road-revelstoke",
+     "closure": "nogo"
+    }
+   ],
+   "links": {
+    "site": "https://www.revelstokemountainresort.com/",
+    "webcams": "https://www.revelstokemountainresort.com/the-mountain/webcams/",
+    "report": "https://www.revelstokemountainresort.com/the-mountain/snow-report/"
+   },
+   "webcams": [
+    {
+     "name": {
+      "en": "Village",
+      "zh": "Village"
+     },
+     "image": "https://relay.ozolio.com/pub.api?cmd=image&oid=EMB_PVWK000010B0"
+    },
+    {
+     "name": {
+      "en": "Top of Stoke Chair",
+      "zh": "Top of Stoke Chair"
+     },
+     "image": "https://relay.ozolio.com/pub.api?cmd=image&oid=EMB_KPMC000010BF"
+    },
+    {
+     "name": {
+      "en": "Top of Upper Gondola",
+      "zh": "Top of Upper Gondola"
+     },
+     "image": "https://relay.ozolio.com/pub.api?cmd=image&oid=EMB_NDZZ000010B5"
+    },
+    {
+     "name": {
+      "en": "Snow Stake",
+      "zh": "Snow Stake"
+     },
+     "image": "https://relay.ozolio.com/pub.api?cmd=image&oid=EMB_NJJN000010BA"
+    },
+    {
+     "name": {
+      "en": "Top of Stellar Chair",
+      "zh": "Top of Stellar Chair"
+     },
+     "image": "https://relay.ozolio.com/pub.api?cmd=image&oid=EMB_SWUG000010C4"
+    }
+   ],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "img/cat/revelstoke.jpg",
+    "credit": "Murray Foubister",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:A_day%27s_skiing_at_spedtacular_Mt_Revelstoke_-_Noth_Americas_biggest_vertical_drop_at_1713m_(5620_ft)_-_the_mid_mountain_day_lodge_-_(28620313540).jpg"
+   },
+   "parking": {
+    "lat": 50.95417,
+    "lon": -118.15417
+   },
+   "summitSource": "Summit 7,300 ft / 2,225 m (Revelstoke Mountain Resort)",
+   "baseSource": "Base 1,680 ft / 512 m (Revelstoke Mountain Resort)",
+   "wxGroup": 22
+  },
+  {
+   "id": "red-mountain",
+   "name": {
+    "en": "RED Mountain",
+    "zh": "RED Mountain"
+   },
+   "short": "RED",
+   "passes": [
+    "ikon"
+   ],
+   "region": "CAN",
+   "tz": "America/Vancouver",
+   "lat": 49.10278,
+   "lon": -117.82028,
+   "baseElevM": 1185,
+   "summitElevM": 2072,
+   "driveMin": 225,
+   "driveSource": "OSRM route from YXC airport, no traffic (computed 2026-11-27)",
+   "gateway": "YXC",
+   "altGateway": "GEG",
+   "routeNote": {
+    "en": "YXC → BC-95A S → CN-3 SW (Crowsnest Highway) via Creston → CN-3 W → BC-3B W to RED Mountain.",
+    "zh": "YXC → BC-95A S → CN-3 SW (Crowsnest Highway) via Creston → CN-3 W → BC-3B W to RED Mountain."
+   },
+   "route": [
+    {
+     "seg": "bc95a-cranbrook",
+     "closure": "caution"
+    },
+    {
+     "seg": "cn3-cranbrook-creston",
+     "closure": "caution"
+    },
+    {
+     "seg": "erickson-road",
+     "closure": "caution"
+    },
+    {
+     "seg": "cn3-creston-rossland",
+     "closure": "caution"
+    },
+    {
+     "seg": "bc3b-rossland-red",
+     "closure": "caution"
+    }
+   ],
+   "links": {
+    "site": "https://www.redresort.com/",
+    "webcams": "https://www.redresort.com/report?cams",
+    "report": "https://www.redresort.com/report/"
+   },
+   "webcams": [
+    {
+     "name": {
+      "en": "Rosario",
+      "zh": "Rosario"
+     },
+     "image": "https://weather-redresort-com.b-cdn.net/cams/pubsnow.jpg"
+    },
+    {
+     "name": {
+      "en": "Granite Mtn",
+      "zh": "Granite Mtn"
+     },
+     "image": "https://weather-redresort-com.b-cdn.net/cams/granitecam.jpg"
+    },
+    {
+     "name": {
+      "en": "Base Lodge",
+      "zh": "Base Lodge"
+     },
+     "image": "https://weather-redresort-com.b-cdn.net/cams/redbasecam.jpg"
+    },
+    {
+     "name": {
+      "en": "Red Mountain",
+      "zh": "Red Mountain"
+     },
+     "image": "https://weather-redresort-com.b-cdn.net/cams/redcam.jpg"
+    },
+    {
+     "name": {
+      "en": "Granite Mtn (Buffalo Ridge & Grey Mtn)",
+      "zh": "Granite Mtn (Buffalo Ridge & Grey Mtn)"
+     },
+     "image": "https://weather-redresort-com.b-cdn.net/cams/greycam.jpg"
+    },
+    {
+     "name": {
+      "en": "Paradise Chair",
+      "zh": "Paradise Chair"
+     },
+     "image": "https://weather-redresort-com.b-cdn.net/cams/paradisecam.jpg"
+    },
+    {
+     "name": {
+      "en": "Paradise Lodge Deck",
+      "zh": "Paradise Lodge Deck"
+     },
+     "image": "https://weather-redresort-com.b-cdn.net/cams/pldeck.jpg"
+    },
+    {
+     "name": {
+      "en": "Constella Cabins",
+      "zh": "Constella Cabins"
+     },
+     "image": "https://weather-redresort-com.b-cdn.net/cams/cleast.jpg"
+    },
+    {
+     "name": {
+      "en": "Topping Creek Chair",
+      "zh": "Topping Creek Chair"
+     },
+     "image": "https://weather-redresort-com.b-cdn.net/cams/topping.jpg"
+    },
+    {
+     "name": {
+      "en": "Terrain Park",
+      "zh": "Terrain Park"
+     },
+     "image": "http://wxdata.redresort.com/cams/tbarbottom.jpg"
+    },
+    {
+     "name": {
+      "en": "Grey Mtn",
+      "zh": "Grey Mtn"
+     },
+     "image": "http://wxdata.redresort.com/cams/greyline.jpg"
+    }
+   ],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/A_short_visit_to_Rossland_BC%2C_and_the_Red_Mountain_Ski_Resort_-_the_upper_bowl_of_Granite_Mountain_-_%2819078704613%29.jpg/640px-A_short_visit_to_Rossland_BC%2C_and_the_Red_Mountain_Ski_Resort_-_the_upper_bowl_of_Granite_Mountain_-_%2819078704613%29.jpg",
+    "credit": "Murray Foubister",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:A_short_visit_to_Rossland_BC,_and_the_Red_Mountain_Ski_Resort_-_the_upper_bowl_of_Granite_Mountain_-_(19078704613).jpg"
+   },
+   "parking": {
+    "lat": 49.10278,
+    "lon": -117.82028
+   },
+   "summitSource": "Summit 6,798 ft / 2,072 m (RED Mountain)",
+   "baseSource": "Base 3,888 ft / 1,185 m (RED Mountain)",
+   "wxGroup": 22
+  },
+  {
+   "id": "panorama",
+   "name": {
+    "en": "Panorama",
+    "zh": "Panorama"
+   },
+   "short": "Panorama",
+   "passes": [
+    "ikon",
+    "mountain-collective"
+   ],
+   "region": "CAN",
+   "tz": "America/Edmonton",
+   "lat": 50.46028,
+   "lon": -116.23833,
+   "baseElevM": 1150,
+   "summitElevM": 2450,
+   "driveMin": 143,
+   "driveSource": "OSRM route from YXC airport, no traffic (computed 2026-11-27)",
+   "gateway": "YXC",
+   "altGateway": "YYC",
+   "routeNote": {
+    "en": "YXC → BC-95A S → CN-3 NE → Hwy 95 N (Kootenay–Columbia Highway) → Toby Creek Road SW → Panorama Drive to Panorama Mountain Resort.",
+    "zh": "YXC → BC-95A S → CN-3 NE → Hwy 95 N (Kootenay–Columbia Highway) → Toby Creek Road SW → Panorama Drive to Panorama Mountain Resort."
+   },
+   "route": [
+    {
+     "seg": "bc95a-cranbrook",
+     "closure": "caution"
+    },
+    {
+     "seg": "cn3-junction-hwy95",
+     "closure": "caution"
+    },
+    {
+     "seg": "bc95-cranbrook-radium",
+     "closure": "caution"
+    },
+    {
+     "seg": "toby-creek-road",
+     "closure": "nogo"
+    }
+   ],
+   "links": {
+    "site": "https://www.panoramaresort.com/",
+    "webcams": "https://www.panoramaresort.com/panorama-today/mountain-webcams/",
+    "report": "https://www.panoramaresort.com/panorama-today/snow-report/"
+   },
+   "webcams": [
+    {
+     "name": {
+      "en": "Summit Cam",
+      "zh": "Summit Cam"
+     },
+     "image": "https://www.panoramaresort.com/webcam-api/latest/10"
+    },
+    {
+     "name": {
+      "en": "Champagne Express Cam",
+      "zh": "Champagne Express Cam"
+     },
+     "image": "https://www.panoramaresort.com/webcam-api/latest/13"
+    },
+    {
+     "name": {
+      "en": "Mile 1 Express Cam",
+      "zh": "Mile 1 Express Cam"
+     },
+     "image": "https://www.panoramaresort.com/webcam-api/latest/14"
+    },
+    {
+     "name": {
+      "en": "Goldie plateau E",
+      "zh": "Goldie plateau E"
+     },
+     "image": "https://www.panoramaresort.com/webcam-api/latest/17"
+    },
+    {
+     "name": {
+      "en": "Goldie plateau W",
+      "zh": "Goldie plateau W"
+     },
+     "image": "https://www.panoramaresort.com/webcam-api/latest/18"
+    },
+    {
+     "name": {
+      "en": "Goldie plateau S",
+      "zh": "Goldie plateau S"
+     },
+     "image": "https://www.panoramaresort.com/webcam-api/latest/19"
+    },
+    {
+     "name": {
+      "en": "Village",
+      "zh": "Village"
+     },
+     "image": "https://www.panoramaresort.com/webcam-api/latest/20"
+    },
+    {
+     "name": {
+      "en": "Showoff",
+      "zh": "Showoff"
+     },
+     "image": "https://www.panoramaresort.com/webcam-api/latest/21"
+    }
+   ],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Panorama_mountain_village_summit.jpg/640px-Panorama_mountain_village_summit.jpg",
+    "credit": "Alan Silvester",
+    "license": "CC BY-SA 2.0 ca",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/ca/",
+    "page": "https://commons.wikimedia.org/wiki/File:Panorama_mountain_village_summit.jpg"
+   },
+   "parking": {
+    "lat": 50.46028,
+    "lon": -116.23833
+   },
+   "summitSource": "Summit 8,038 ft / 2,450 m (Panorama Mountain Resort)",
+   "baseSource": "Base 3,773 ft / 1,150 m (Panorama Mountain Resort)",
+   "wxGroup": 22
+  },
+  {
+   "id": "sun-peaks",
+   "name": {
+    "en": "Sun Peaks",
+    "zh": "Sun Peaks"
+   },
+   "short": "Sun Peaks",
+   "passes": [
+    "ikon",
+    "mountain-collective"
+   ],
+   "region": "CAN",
+   "tz": "America/Vancouver",
+   "lat": 50.89389,
+   "lon": -119.89306,
+   "baseElevM": 1198,
+   "summitElevM": 2080,
+   "driveMin": 91,
+   "driveSource": "OSRM route from YKA airport, no traffic (computed 2026-11-27)",
+   "gateway": "YKA",
+   "routeNote": {
+    "en": "YKA → Ord Road E → YH-5 NE (Yellowhead Highway) → Heffley-Louis Creek Road E → Sun Peaks Road NE to Sun Peaks.",
+    "zh": "YKA → Ord Road E → YH-5 NE (Yellowhead Highway) → Heffley-Louis Creek Road E → Sun Peaks Road NE to Sun Peaks."
+   },
+   "route": [
+    {
+     "seg": "ord-road-kamloops",
+     "closure": "caution"
+    },
+    {
+     "seg": "yh5-kamloops-heffley",
+     "closure": "caution"
+    },
+    {
+     "seg": "heffley-louis-creek",
+     "closure": "caution"
+    },
+    {
+     "seg": "sun-peaks-road",
+     "closure": "nogo"
+    }
+   ],
+   "links": {
+    "site": "https://www.sunpeaksresort.com/",
+    "webcams": "https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/webcams",
+    "report": "https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/weather-snow-report"
+   },
+   "webcams": [
+    {
+     "name": {
+      "en": "Sundance",
+      "zh": "Sundance"
+     },
+     "image": "https://www.sunpeaksresort.com/sites/default/files/spr_website_data/webcams/sundance.jpg"
+    },
+    {
+     "name": {
+      "en": "Valley",
+      "zh": "Valley"
+     },
+     "image": "https://www.sunpeaksresort.com/sites/default/files/spr_website_data/webcams/Valley.jpg"
+    },
+    {
+     "name": {
+      "en": "Village Clock Tower",
+      "zh": "Village Clock Tower"
+     },
+     "image": "https://www.sunpeaksresort.com/sites/default/files/spr_website_data/webcams/Village%20Clock%20Tower.jpg"
+    },
+    {
+     "name": {
+      "en": "Village Day Lodge Slopeside",
+      "zh": "Village Day Lodge Slopeside"
+     },
+     "image": "https://www.sunpeaksresort.com/sites/default/files/spr_website_data/webcams/Village%20Day%20Lodge%20Slopeside.jpg"
+    },
+    {
+     "name": {
+      "en": "Wild flowers 1",
+      "zh": "Wild flowers 1"
+     },
+     "image": "https://www.sunpeaksresort.com/sites/default/files/spr_website_data/webcams/Wild%20flowers%201.jpg"
+    },
+    {
+     "name": {
+      "en": "Wild flowers 2",
+      "zh": "Wild flowers 2"
+     },
+     "image": "https://www.sunpeaksresort.com/sites/default/files/spr_website_data/webcams/Wild%20flowers%202.jpg"
+    },
+    {
+     "name": {
+      "en": "ele_view_of_OSV",
+      "zh": "ele_view_of_OSV"
+     },
+     "image": "https://www.sunpeaksresort.com/sites/default/files/spr_website_data/webcams/ele_view_of_OSV.jpg"
+    },
+    {
+     "name": {
+      "en": "ele_view_of_morrisey",
+      "zh": "ele_view_of_morrisey"
+     },
+     "image": "https://www.sunpeaksresort.com/sites/default/files/spr_website_data/webcams/ele_view_of_morrisey.jpg"
+    },
+    {
+     "name": {
+      "en": "view of mt todd",
+      "zh": "view of mt todd"
+     },
+     "image": "https://www.sunpeaksresort.com/sites/default/files/spr_website_data/webcams/view%20of%20mt%20todd.jpg"
+    }
+   ],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "img/cat/sun-peaks.jpg",
+    "credit": "Sun Peaks",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Feb_7_full_moon.jpg_(1).jpg"
+   },
+   "parking": {
+    "lat": 50.89389,
+    "lon": -119.89306
+   },
+   "summitSource": "Summit 6,824 ft / 2,080 m (Sun Peaks)",
+   "baseSource": "Base 3,930 ft / 1,198 m (Sun Peaks)",
+   "wxGroup": 22
+  }
+,
+  {
+   "id": "silverstar",
+   "name": {
+    "en": "SilverStar",
+    "zh": "SilverStar"
+   },
+   "short": "SilverStar",
+   "passes": [
+    "ikon"
+   ],
+   "region": "CAN",
+   "tz": "America/Vancouver",
+   "lat": 50.35972,
+   "lon": -119.05806,
+   "baseElevM": 1155,
+   "summitElevM": 1915,
+   "driveMin": 64,
+   "driveSource": "OSRM route from YLW airport, no traffic (computed 2026-11-27)",
+   "gateway": "YLW",
+   "routeNote": {
+    "en": "YLW → BC-97 N (Okanagan Highway) through Vernon → Silver Star Road NE to SilverStar.",
+    "zh": "YLW → BC-97 N (Okanagan Highway) through Vernon → Silver Star Road NE to SilverStar."
+   },
+   "route": [
+    {
+     "seg": "bc97-kelowna-vernon",
+     "closure": "caution"
+    },
+    {
+     "seg": "silverstar-road",
+     "closure": "nogo"
+    }
+   ],
+   "links": {
+    "site": "https://www.skisilverstar.com/",
+    "webcams": "https://www.skisilverstar.com/the-mountain/webcams/",
+    "report": "https://www.skisilverstar.com/"
+   },
+   "webcams": [
+    {
+     "name": {
+      "en": "Village Cam",
+      "zh": "Village Cam"
+     },
+     "image": "https://s3-us-west-2.amazonaws.com/skisilverstar.webcams/webcams/webcam.jpg"
+    },
+    {
+     "name": {
+      "en": "Snow Cam",
+      "zh": "Snow Cam"
+     },
+     "image": "https://s3-us-west-2.amazonaws.com/skisilverstar.webcams/webcams/SnowCam.jpg"
+    }
+   ],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/SilverStarMountainResort.jpg/640px-SilverStarMountainResort.jpg",
+    "credit": "Klauskk",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "page": "https://commons.wikimedia.org/wiki/File:SilverStarMountainResort.jpg"
+   },
+   "parking": {
+    "lat": 50.35972,
+    "lon": -119.05806
+   },
+   "summitSource": "Summit 6,283 ft / 1,915 m (SilverStar)",
+   "baseSource": "Base 3,789 ft / 1,155 m (SilverStar)",
+   "wxGroup": 22
+  },
+  {
+   "id": "cypress",
+   "name": {
+    "en": "Cypress Mountain",
+    "zh": "Cypress Mountain"
+   },
+   "short": "Cypress",
+   "passes": [
+    "ikon"
+   ],
+   "region": "CAN",
+   "tz": "America/Vancouver",
+   "lat": 49.39556,
+   "lon": -123.20333,
+   "baseElevM": 826,
+   "summitElevM": 1440,
+   "driveMin": 58,
+   "driveSource": "OSRM route from YVR airport, no traffic (computed 2026-11-27)",
+   "gateway": "YVR",
+   "routeNote": {
+    "en": "YVR → Grant McConachie Way E → Cambie Street N → BC-99 NW → Cypress Bowl Road N to Cypress Mountain.",
+    "zh": "YVR → Grant McConachie Way E → Cambie Street N → BC-99 NW → Cypress Bowl Road N to Cypress Mountain."
+   },
+   "route": [
+    {
+     "seg": "yvr-airport-grant",
+     "closure": "caution"
+    },
+    {
+     "seg": "cambie-st-vancouver",
+     "closure": "caution"
+    },
+    {
+     "seg": "bc99-downtown-lionsgate",
+     "closure": "caution"
+    },
+    {
+     "seg": "cypress-bowl-road",
+     "closure": "nogo"
+    }
+   ],
+   "links": {
+    "site": "https://www.cypressmountain.com/",
+    "webcams": "https://www.cypressmountain.com/webcams/",
+    "report": "https://www.cypressmountain.com/"
+   },
+   "webcams": [],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Cypress_mtn.jpg/640px-Cypress_mtn.jpg",
+    "credit": "Shaund",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Cypress_mtn.jpg"
+   },
+   "parking": {
+    "lat": 49.39556,
+    "lon": -123.20333
+   },
+   "summitSource": "Summit 4,724 ft / 1,440 m (Cypress Mountain)",
+   "baseSource": "Base 2,710 ft / 826 m (Cypress Mountain)",
+   "wxGroup": 22
+  },
+  {
+   "id": "whistler",
+   "name": {
+    "en": "Whistler Blackcomb",
+    "zh": "Whistler Blackcomb"
+   },
+   "short": "Whistler",
+   "passes": [
+    "epic"
+   ],
+   "region": "CAN",
+   "tz": "America/Vancouver",
+   "lat": 50.10833,
+   "lon": -122.9425,
+   "baseElevM": 675,
+   "summitElevM": 2182,
+   "driveMin": 148,
+   "driveSource": "OSRM route from YVR airport, no traffic (computed 2026-11-27)",
+   "gateway": "YVR",
+   "routeNote": {
+    "en": "YVR → Grant McConachie Way E → Cambie Street N → BC-99 N → TCH-1 W → BC-99 N (Sea-to-Sky Highway) to Whistler Village.",
+    "zh": "YVR → Grant McConachie Way E → Cambie Street N → BC-99 N → TCH-1 W → BC-99 N (Sea-to-Sky Highway) to Whistler Village."
+   },
+   "route": [
+    {
+     "seg": "yvr-airport-grant",
+     "closure": "caution"
+    },
+    {
+     "seg": "cambie-st-vancouver",
+     "closure": "caution"
+    },
+    {
+     "seg": "bc99-downtown-lionsgate",
+     "closure": "caution"
+    },
+    {
+     "seg": "tch1-lionsgate-horseshoe",
+     "closure": "caution"
+    },
+    {
+     "seg": "bc99-seatosky",
+     "closure": "caution"
+    }
+   ],
+   "links": {
+    "site": "https://www.whistlerblackcomb.com/",
+    "webcams": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx",
+    "report": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx"
+   },
+   "webcams": [
+    {
+     "name": {
+      "en": "Creekside",
+      "zh": "Creekside"
+     },
+     "image": "https://cache.snow.com/Mtncams/creek.jpg"
+    }
+   ],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/2010-4_Whistler-Blackcomb_day_trip_%2815965850118%29.jpg/640px-2010-4_Whistler-Blackcomb_day_trip_%2815965850118%29.jpg",
+    "credit": "Murray Foubister",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:2010-4_Whistler-Blackcomb_day_trip_(15965850118).jpg"
+   },
+   "parking": {
+    "lat": 50.10833,
+    "lon": -122.9425
+   },
+   "summitSource": "Summit 7,159 ft / 2,182 m (Whistler Blackcomb)",
+   "baseSource": "Base 2,215 ft / 675 m (Whistler Blackcomb)",
+   "wxGroup": 22
+  },
+  {
+   "id": "fernie",
+   "name": {
+    "en": "Fernie",
+    "zh": "Fernie"
+   },
+   "short": "Fernie",
+   "passes": [
+    "epic"
+   ],
+   "region": "CAN",
+   "tz": "America/Edmonton",
+   "lat": 49.4625,
+   "lon": -115.08694,
+   "baseElevM": 1068,
+   "summitElevM": 2149,
+   "driveMin": 81,
+   "driveSource": "OSRM route from YXC airport, no traffic (computed 2026-11-27)",
+   "gateway": "YXC",
+   "altGateway": "YYC",
+   "routeNote": {
+    "en": "YXC → BC-95A SE (Kimberley Highway) → CN-3 E (Crowsnest Highway) → Fernie Ski Hill Road to Fernie Alpine Resort.",
+    "zh": "YXC → BC-95A SE (Kimberley Highway) → CN-3 E (Crowsnest Highway) → Fernie Ski Hill Road to Fernie Alpine Resort."
+   },
+   "route": [
+    {
+     "seg": "bc95a-cranbrook",
+     "closure": "caution"
+    },
+    {
+     "seg": "cn3-cranbrook-fernie",
+     "closure": "caution"
+    }
+   ],
+   "links": {
+    "site": "https://www.skifernie.com/",
+    "report": "https://www.skifernie.com/"
+   },
+   "webcams": [
+    {
+     "name": {
+      "en": "Cedar Bowl",
+      "zh": "Cedar Bowl"
+     },
+     "image": "https://secure.skircr.com/cams/fecam1/image.jpg"
+    },
+    {
+     "name": {
+      "en": "Lizard Run",
+      "zh": "Lizard Run"
+     },
+     "image": "https://secure.skircr.com/cams/fecam2/image.jpg"
+    },
+    {
+     "name": {
+      "en": "Griz Cam",
+      "zh": "Griz Cam"
+     },
+     "image": "https://secure.skircr.com/cams/fecam6/image.jpg"
+    },
+    {
+     "name": {
+      "en": "Lizard Bowl",
+      "zh": "Lizard Bowl"
+     },
+     "image": "https://secure.skircr.com/cams/fecam8/image.jpg"
+    },
+    {
+     "name": {
+      "en": "White Pass Chair",
+      "zh": "White Pass Chair"
+     },
+     "image": "https://secure.skircr.com/cams2/fecam11/final.jpg"
+    }
+   ],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Timber_bowl_%28341413117%29.jpg/640px-Timber_bowl_%28341413117%29.jpg",
+    "credit": "John Johnston",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Timber_bowl_(341413117).jpg"
+   },
+   "parking": {
+    "lat": 49.4625,
+    "lon": -115.08694
+   },
+   "summitSource": "Summit 7,051 ft / 2,149 m (Fernie Alpine Resort)",
+   "baseSource": "Base 3,504 ft / 1,068 m (Fernie Alpine Resort)",
+   "wxGroup": 22
+  },
+  {
+   "id": "kicking-horse",
+   "name": {
+    "en": "Kicking Horse",
+    "zh": "Kicking Horse"
+   },
+   "short": "Kicking Horse",
+   "passes": [
+    "epic"
+   ],
+   "region": "CAN",
+   "tz": "America/Edmonton",
+   "lat": 51.28917,
+   "lon": -117.05861,
+   "baseElevM": 1190,
+   "summitElevM": 2505,
+   "driveMin": 256,
+   "driveSource": "OSRM route from YXC airport, no traffic (computed 2026-11-27)",
+   "gateway": "YXC",
+   "altGateway": "YYC",
+   "routeNote": {
+    "en": "YXC → BC-95A S → CN-3 NE → Hwy 95 N → BC-95 NW (Kootenay–Columbia Highway) → Kicking Horse Trail SW to Kicking Horse Mountain Resort.",
+    "zh": "YXC → BC-95A S → CN-3 NE → Hwy 95 N → BC-95 NW (Kootenay–Columbia Highway) → Kicking Horse Trail SW to Kicking Horse Mountain Resort."
+   },
+   "route": [
+    {
+     "seg": "bc95a-cranbrook",
+     "closure": "caution"
+    },
+    {
+     "seg": "cn3-junction-hwy95",
+     "closure": "caution"
+    },
+    {
+     "seg": "bc95-cranbrook-radium",
+     "closure": "caution"
+    },
+    {
+     "seg": "bc95-radium-golden",
+     "closure": "caution"
+    },
+    {
+     "seg": "kicking-horse-trail",
+     "closure": "nogo"
+    }
+   ],
+   "links": {
+    "site": "https://www.kickinghorseresort.com/",
+    "report": "https://www.kickinghorseresort.com/"
+   },
+   "webcams": [
+    {
+     "name": {
+      "en": "Catamount",
+      "zh": "Catamount"
+     },
+     "image": "https://secure.skircr.com/cams/khcam1/catamount.jpg"
+    },
+    {
+     "name": {
+      "en": "Base",
+      "zh": "Base"
+     },
+     "image": "https://secure.skircr.com/cams/khcam2/basecam.jpg"
+    },
+    {
+     "name": {
+      "en": "Eagle's Eye",
+      "zh": "Eagle's Eye"
+     },
+     "image": "https://secure.skircr.com/cams/khcam3/eagleeyecam.jpg"
+    },
+    {
+     "name": {
+      "en": "Stairway",
+      "zh": "Stairway"
+     },
+     "image": "https://secure.skircr.com/cams/khcam5/stairway.jpg"
+    },
+    {
+     "name": {
+      "en": "Terminator",
+      "zh": "Terminator"
+     },
+     "image": "https://secure.skircr.com/cams/khcam6/terminator.jpg"
+    },
+    {
+     "name": {
+      "en": "Crystal Bowl",
+      "zh": "Crystal Bowl"
+     },
+     "image": "https://secure.skircr.com/cams/KHCAM7/CrystalBowl.jpg"
+    }
+   ],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Kicking_horse_mountain_resort_itsaten.jpg/640px-Kicking_horse_mountain_resort_itsaten.jpg",
+    "credit": "CrazyCanuck",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Kicking_horse_mountain_resort_itsaten.jpg"
+   },
+   "parking": {
+    "lat": 51.28917,
+    "lon": -117.05861
+   },
+   "summitSource": "Summit 8,219 ft / 2,505 m (Kicking Horse Mountain Resort)",
+   "baseSource": "Base 3,904 ft / 1,190 m (Kicking Horse Mountain Resort)",
+   "wxGroup": 22
+  },
+  {
+   "id": "tremblant",
+   "name": {
+    "en": "Tremblant",
+    "zh": "Tremblant"
+   },
+   "short": "Tremblant",
+   "passes": [
+    "ikon"
+   ],
+   "region": "CAN",
+   "tz": "America/Toronto",
+   "lat": 46.21389,
+   "lon": -74.585,
+   "baseElevM": 230,
+   "summitElevM": 875,
+   "driveMin": 114,
+   "driveSource": "OSRM route from YUL airport, no traffic (computed 2026-11-27)",
+   "gateway": "YUL",
+   "routeNote": {
+    "en": "YUL → A-40 NE → A-13 NW → A-15 NW → R-117 W → Montée Ryan N to Tremblant (Place Saint-Bernard).",
+    "zh": "YUL → A-40 NE → A-13 NW → A-15 NW → R-117 W → Montée Ryan N to Tremblant (Place Saint-Bernard)."
+   },
+   "route": [
+    {
+     "seg": "a40-yul-a13",
+     "closure": "caution"
+    },
+    {
+     "seg": "a13-yul-a15",
+     "closure": "caution"
+    },
+    {
+     "seg": "a15-mtl-st-agathe",
+     "closure": "caution"
+    },
+    {
+     "seg": "r117-st-agathe-tremblant",
+     "closure": "caution"
+    },
+    {
+     "seg": "montee-ryan",
+     "closure": "caution"
+    }
+   ],
+   "links": {
+    "site": "https://www.tremblant.ca/",
+    "webcams": "https://www.tremblant.ca/mountain-village/webcams",
+    "report": "https://www.tremblant.ca/"
+   },
+   "webcams": [
+    {
+     "name": {
+      "en": "Nord Base",
+      "zh": "Nord Base"
+     },
+     "image": "https://webcam.io/webcams/9j72gP/latest.jpg"
+    },
+    {
+     "name": {
+      "en": "St. Bernard",
+      "zh": "St. Bernard"
+     },
+     "image": "https://webcam.io/webcams/9bqXmM/latest.jpg"
+    },
+    {
+     "name": {
+      "en": "Voyageurs",
+      "zh": "Voyageurs"
+     },
+     "image": "https://webcam.io/webcams/Pdk2A9/latest.jpg"
+    }
+   ],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "img/cat/tremblant.jpg",
+    "credit": "Kuiyan Xu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Fall_Colors_of_Mont_Tremblant.jpg"
+   },
+   "parking": {
+    "lat": 46.21389,
+    "lon": -74.585
+   },
+   "summitSource": "Summit 2,871 ft / 875 m (Tremblant)",
+   "baseSource": "Base 755 ft / 230 m (Tremblant)",
+   "wxGroup": 24
+  },
+  {
+   "id": "blue-mountain-on",
+   "name": {
+    "en": "Blue Mountain",
+    "zh": "Blue Mountain"
+   },
+   "short": "Blue Mountain",
+   "passes": [
+    "ikon"
+   ],
+   "region": "CAN",
+   "tz": "America/Toronto",
+   "lat": 44.50278,
+   "lon": -80.31194,
+   "baseElevM": 230,
+   "summitElevM": 450,
+   "driveMin": 135,
+   "driveSource": "OSRM route from YYZ airport, no traffic (computed 2026-11-27)",
+   "gateway": "YYZ",
+   "routeNote": {
+    "en": "YYZ → Courtneypark Drive E → Hwy 410 N → Peel Rd 4 (Dixie Rd) → Peel Rd 12 (Olde Baseline Rd) → Airport Road (Hwy 7) N → Hwy 26 W → Grey Rd 32/19 → Gord Canning Drive to Blue Mountain Village.",
+    "zh": "YYZ → Courtneypark Drive E → Hwy 410 N → Peel Rd 4 (Dixie Rd) → Peel Rd 12 (Olde Baseline Rd) → Airport Road (Hwy 7) N → Hwy 26 W → Grey Rd 32/19 → Gord Canning Drive to Blue Mountain Village."
+   },
+   "route": [
+    {
+     "seg": "yyz-airport-courtneypark",
+     "closure": "caution"
+    },
+    {
+     "seg": "hwy410-yyz-mayfield",
+     "closure": "caution"
+    },
+    {
+     "seg": "peel4-dixie-mayfield",
+     "closure": "caution"
+    },
+    {
+     "seg": "peel12-olde-baseline",
+     "closure": "caution"
+    },
+    {
+     "seg": "airport-rd-caledon-hwy26",
+     "closure": "caution"
+    },
+    {
+     "seg": "hwy26-stayner-blue-mtn",
+     "closure": "caution"
+    },
+    {
+     "seg": "grey19-blue-mtn",
+     "closure": "nogo"
+    }
+   ],
+   "links": {
+    "site": "https://www.bluemountain.ca/",
+    "webcams": "https://www.bluemountain.ca/mountain/webcams",
+    "report": "https://www.bluemountain.ca/mountain/mountain-report"
+   },
+   "webcams": [],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/BlueMntVillageSki.jpg/960px-BlueMntVillageSki.jpg",
+    "credit": "Niels Elgaard Larsen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:BlueMntVillageSki.jpg"
+   },
+   "parking": {
+    "lat": 44.50278,
+    "lon": -80.31194
+   },
+   "summitSource": "Summit 1,476 ft / 450 m (Blue Mountain)",
+   "baseSource": "Base 755 ft / 230 m (Blue Mountain)",
+   "wxGroup": 25
   }
  ],
  "cameras": [

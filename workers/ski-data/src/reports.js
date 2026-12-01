@@ -215,7 +215,30 @@ async function skihood(c) {
     'Mt. Hood Meadows snow report', c.api);
 }
 
-const PROVIDERS = { mtnpowder, vail, powdr, reportpal, zaneray, aspen, taos, sundance, red, mtnlive, skihood };
+/* ---- Resorts of the Canadian Rockies (Fernie / Kicking Horse): static JSON snow + lift reports ---- */
+/** Values arrive URL-encoded ("Opens+at+9%3A00am"); decode before parsing. saveDate carries a
+ *  parenthetical tz name ("(Mountain Daylight Time)") that Date.parse rejects, so strip it.
+ *  The snow report is authoritative over the lift report's open text; there is no total-runs
+ *  figure, so trails stays null. Depths arrive in CENTIMETER already. */
+const dec = v => { if (typeof v !== 'string') return v; try { return decodeURIComponent(v); } catch { return v; } };
+const rcrDate = v => { const s = dec(v); if (!s) return null; return iso(String(s).replace(/\s*\([^)]*\)\s*$/, '')); };
+const rcrClock = v => hhmm(String(dec(v) || '').replace(/^\s*(Opens|Closes)\s+at\s+/i, ''));
+async function rcr(c) {
+  const [s, l] = await Promise.all([get(c.snow), get(c.lifts)]);
+  const snow = s || {}, lift = l || {};
+  const names = Object.keys(lift).filter(k => /^liftStatus/.test(k)).map(k => k.slice('liftStatus'.length));
+  if (!names.length && num(dec(snow.newSnow24)) == null && num(dec(snow.snowPack)) == null) throw new Error('rcr: empty feed');
+  const L = names.map(n => ({ name: n, status: dec(lift[`liftStatus${n}`]), open: rcrClock(lift[`openTime${n}`]), close: rcrClock(lift[`closeTime${n}`]) }));
+  const open = L.filter(x => /open/i.test(x.status || '') && !/closed/i.test(x.status || ''));
+  const host = new URL(c.snow).host.replace(/^www\./, '');
+  return finish({ lifts: L.length ? { open: open.length, total: L.length } : null,
+    baseCm: num(dec(snow.snowPack)), s24Cm: num(dec(snow.newSnow24)), s48Cm: num(dec(snow.newSnow48)),
+    s7dCm: num(dec(snow.newSnow7days)), seasonCm: num(dec(snow.newSnowYTD)),
+    hours: hoursSpan(L, open, x => [x.open, x.close]),
+    at: rcrDate(snow.saveDate), snowAt: rcrDate(snow.saveDate) }, `${host} snow report`, `https://${host}/`);
+}
+
+const PROVIDERS = { mtnpowder, vail, powdr, reportpal, zaneray, aspen, taos, sundance, red, mtnlive, skihood, rcr };
 
 /** Fetch one resort's report; on failure keep the previous good one, marked stale. */
 export async function fetchReport(r, prev) {

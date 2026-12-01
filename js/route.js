@@ -27,6 +27,16 @@ export const inWA = ([lon, lat]) => lon >= WA_BOX.w && lon <= WA_BOX.e && lat >=
 export const inOR = ([lon, lat]) => lon >= OR_BOX.w && lon <= OR_BOX.e && lat >= OR_BOX.s && lat <= OR_BOX.n;
 export const inAK = ([lon, lat]) => lon >= AK_BOX.w && lon <= AK_BOX.e && lat >= AK_BOX.s && lat <= AK_BOX.n;
 export const inPNW = p => inWA(p) || inOR(p) || inAK(p);
+// Canada provinces (one box each — the region spans four provinces, so no single box fits).
+export const BC_BOX = { w: -139.1, e: -114.0, s: 48.3, n: 60.0 };
+export const AB_BOX = { w: -120.0, e: -110.0, s: 49.0, n: 60.0 };
+export const QC_BOX = { w: -79.8, e: -55.0, s: 45.0, n: 62.7 };
+export const ON_BOX = { w: -95.2, e: -74.3, s: 41.7, n: 56.9 };
+export const inBC = ([lon, lat]) => lon >= BC_BOX.w && lon <= BC_BOX.e && lat >= BC_BOX.s && lat <= BC_BOX.n;
+export const inAB = ([lon, lat]) => lon >= AB_BOX.w && lon <= AB_BOX.e && lat >= AB_BOX.s && lat <= AB_BOX.n;
+export const inQC = ([lon, lat]) => lon >= QC_BOX.w && lon <= QC_BOX.e && lat >= QC_BOX.s && lat <= QC_BOX.n;
+export const inON = ([lon, lat]) => lon >= ON_BOX.w && lon <= ON_BOX.e && lat >= ON_BOX.s && lat <= ON_BOX.n;
+export const inCAN = p => inBC(p) || inAB(p) || inQC(p) || inON(p);
 
 export function decodePolyline(str, precision = 6) {
   const f = 10 ** precision, out = [];
@@ -64,7 +74,10 @@ const normRef = s => String(s || '').trim().replace(/^([A-Z]{1,3})[\s-]+(\d+[A-Z
  *  OSRM splits CA-88 into "SR-88" then "CA-88" (one road — merge the legs), and "US 40 Hist"
  *  is Donner Pass Road. OSRM also misspells Roxbury Mountain Road as "Roxburry" (Sugarbush approach).
  *  Aliases apply to the leg key only; the raw refs still match events. */
-const REF_ALIAS = { 'SR-88': 'CA-88', 'US 40 Hist': 'Donner Pass Rd', 'Roxburry Mountain Road': 'Roxbury Mountain Road', 'I 84 Business': 'US-20', 'NF-7190': 'Crystal Mountain Blvd' };
+const REF_ALIAS = { 'SR-88': 'CA-88', 'US 40 Hist': 'Donner Pass Rd', 'Roxburry Mountain Road': 'Roxbury Mountain Road', 'I 84 Business': 'US-20', 'NF-7190': 'Crystal Mountain Blvd', '95': 'BC-95', '1': 'Hwy 1', '201': 'Stoney Trail' };
+// '95' is BC Highway 95 (bare OSM ref on the Cranbrook–Radium stretch; US-95 is ref'd 'US-95', no collision).
+// '1' is the Trans-Canada Highway in Canada (bare OSM ref; US-1 is 'US-1'). '201' is Stoney Trail, Calgary.
+// No bare '15' alias: it would mislabel Ontario Hwy 15 (Quebec legs carry explicit routes arrays).
 /** First ref of an OSRM step ("I 70; US 6" → "I-70"), else the street name. */
 function stepKey(s) {
   const ref = String(s.ref || '').split(';')[0].trim();
@@ -156,6 +169,9 @@ export function buildRoute(json) {
   // Pacific Northwest portion (same shape, for PNW resorts — the three-state union box)
   const pnwFirst = P.findIndex(inPNW);
   const startsInPNW = inPNW(P[0]);
+  // Canada portion (same shape, for Canada resorts — the four-province union box)
+  const canFirst = P.findIndex(inCAN);
+  const startsInCAN = inCAN(P[0]);
   return {
     pts: P, cum, legOf, legs, durS: r.duration, distM: r.distance,
     bbox: P.reduce((b, p) => [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])], [180, 90, -180, -90]),
@@ -163,7 +179,8 @@ export function buildRoute(json) {
     startsInUT, utEntry: utFirst, utEntryAlongM: utFirst >= 0 ? cum[utFirst] : null,
     startsInCA, caEntry: caFirst, caEntryAlongM: caFirst >= 0 ? cum[caFirst] : null,
     startsInRK, rkEntry: rkFirst, rkEntryAlongM: rkFirst >= 0 ? cum[rkFirst] : null,
-    startsInPNW, pnwEntry: pnwFirst, pnwEntryAlongM: pnwFirst >= 0 ? cum[pnwFirst] : null
+    startsInPNW, pnwEntry: pnwFirst, pnwEntryAlongM: pnwFirst >= 0 ? cum[pnwFirst] : null,
+    startsInCAN, canEntry: canFirst, canEntryAlongM: canFirst >= 0 ? cum[canFirst] : null
   };
 }
 
@@ -261,10 +278,10 @@ export function oppositeDirection(route, i, e) {
 }
 
 /** Turn a route into verdictFor-compatible {segments, legs[], events[]} with synthetic seg ids.
- *  `region` ('UT', 'CA', 'NE', 'RK', 'PNW' or 'CO', default 'CO') decides which state a leg is "outside" of: legs mostly
+ *  `region` ('UT', 'CA', 'NE', 'RK', 'PNW', 'CAN' or 'CO', default 'CO') decides which state a leg is "outside" of: legs mostly
  *  outside the resort's home region get the unknown level (no DOT data there), as Colorado legs do today. */
 export function routeSegments(route, events, startLabel, region) {
-  const inHome = region === 'UT' ? inUT : region === 'CA' ? inCA : region === 'NE' ? inNE : region === 'RK' ? inRK : region === 'PNW' ? inPNW : inCO;
+  const inHome = region === 'UT' ? inUT : region === 'CA' ? inCA : region === 'NE' ? inNE : region === 'RK' ? inRK : region === 'PNW' ? inPNW : region === 'CAN' ? inCAN : inCO;
   const segments = {}, legs = [];
   route.legs.forEach((l, i) => {
     const id = `dyn-${i}`;
