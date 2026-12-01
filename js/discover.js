@@ -1,9 +1,10 @@
 // Resort discovery (default home) + basic resort view for catalog resorts without a full dashboard.
 // Data: data/catalog.json (static, verified) + api/catalog-conditions.json (Open-Meteo model, refreshed hourly by
 // the ski-data Worker; resort-published base depth / terrain open / lifts / 24 h snow where Follow the Powder reads a public feed) + api/forecast.json?r=<id> (basic view).
-import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel } from './core.js?v=4b3c2ee12c';
-import { STR } from './i18n.js?v=4b3c2ee12c';
-import { getRoute, getTable } from './start.js?v=4b3c2ee12c';
+import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel } from './core.js?v=8832b79002';
+import { STR } from './i18n.js?v=8832b79002';
+import { getRoute, getTable } from './start.js?v=8832b79002';
+import { loadParking, parkingData, parkingHtml } from './parking.js?v=8832b79002';
 
 const S = {
   en: {
@@ -817,7 +818,7 @@ export function renderBasic() {
       ${UI.grow(T('g_traffic'), `<span class="muted">${esc(T('g_traffic_na'))}</span>`, '', co ? `<a href="https://www.cotrip.org/trip-planner" target="_blank" rel="noopener">${esc(T('g_traffic_link'))} ↗</a>` : `<a href="${gdir}" target="_blank" rel="noopener">${esc(tr('b_traffic_link'))} ↗</a>`)}
       ${co ? ['chain', 'closure', 'incident'].map((k, n) => { const v = cnt(n === 2 ? ['incident', 'conditions'] : [k]); return UI.grow(T('g_' + k), esc(v.txt), v.cls); }).join('')
         : UI.grow(tr('b_roads_out'), esc(tr('b_roads_out_v')), 'unknown')}
-    </ul><p class="hp-src">${esc(tr('b_drive_src', X.L(s.name) || ''))}${co ? ` · ${esc(T('g_src', X.state.roads?.at ? updTime(X.state.roads.at) : T('unavailable')))}` : ''}</p>`;
+    </ul><p class="hp-src">${esc(tr('b_drive_src', X.L(s.name) || ''))}${co ? ` · ${esc(T('g_src', X.state.roads?.at ? updTime(X.state.roads.at) : T('unavailable')))}` : ''}</p>${parkingHtml(r.id, T, new Date(), (X.state.lang === 'zh' ? 'zh-CN' : 'en-US'))}`;
   const stEl = document.getElementById('start'); if (stEl && el.contains(stEl)) stEl.remove();
   el.innerHTML = `
   <div class="hero-wrap b2" style="${r.photo?.src ? `--hero-img:url('${esc(new URL(r.photo.src, location.href).href)}')` : ''}"><div class="wrap hero-in">
@@ -900,6 +901,7 @@ export async function showBasic(id) {
   if (!D.cond) jobs.push(loadConditions(true).finally(() => { if (D.basic.id === id && X.view() === 'basic') renderBasic(); }));
   if (r.state === 'CO' && !X.state.roads?.data && X.loadRoads) jobs.push(X.loadRoads().finally(() => { if (D.basic.id === id && X.view() === 'basic') renderBasic(); }));
   if (!B.fc) jobs.push(X.getJson(`api/forecast.json?r=${encodeURIComponent(id)}`, 20000).then(j => { if (D.basic.id === id) B.fc = j; }).catch(() => { if (D.basic.id === id) B.fcErr = true; }).finally(() => { if (D.basic.id === id && X.view() === 'basic') renderBasic(); }));
+  if (!parkingData()) jobs.push(loadParking(X.getJson).catch(() => {}).finally(() => { if (D.basic.id === id && X.view() === 'basic') renderBasic(); }));
   await Promise.allSettled(jobs);
 }
 

@@ -705,3 +705,30 @@ button.ln span{display:inline-block;transition:transform .15s} button.ln[aria-ex
   .sub-hero .q{font-size:32px}
 }
 a.dgo{display:inline-block;text-decoration:none}
+
+/* parking card inside Getting there */
+#parking:not([hidden]),#b-get .park{display:block}
+.park{margin:8px 0 14px;padding:14px 14px 12px;background:var(--snow);color:var(--ink);border-radius:14px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(17,27,38,.04)}
+.park-h{font-family:var(--serif);font-size:18px;font-weight:600;margin:0 0 6px;color:var(--ink);letter-spacing:-.01em;text-transform:none}
+.park-sum{margin:0;font-weight:650;font-size:14.5px;line-height:1.35;color:var(--ink)}
+.park-today{margin:6px 0 4px;font-size:13.5px;color:var(--ink-soft);line-height:1.35}
+.park-today.req{color:#8a3b12;font-weight:650}
+.park-today.ok{color:var(--green)}
+.park-today.paid,.park-today.opt{color:var(--ink-soft);font-weight:600}
+.park-g{margin:10px 0 0}
+.park-g h4{margin:8px 0 2px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.park-g ul{list-style:none;margin:0;padding:0}
+.park-lot{padding:8px 0;border-bottom:1px solid var(--line)}
+.park-lot:last-child{border-bottom:0}
+.park-lot b{display:block;font-size:14px;font-weight:650;line-height:1.3}
+.park-price{display:block;margin-top:2px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.park-lot p{margin:3px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.4}
+.park-lot-book,.park-more,.park-info{font-size:13.5px;font-weight:600}
+.park-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}
+.park-act .btn{text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+.park-note,.park-chk{margin:8px 0 0;font-size:11.5px;color:var(--mut);line-height:1.45}
+@media (max-width:560px){
+  .park{padding:12px 12px 10px}
+  .park-h{font-size:17px}
+  .park-act .btn{width:100%;justify-content:center}
+}

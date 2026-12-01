@@ -11,7 +11,7 @@ English / 中文, °F·in / °C·cm, built for iPhone Safari first.
 | Path | What |
 |---|---|
 | `index.html`, `css/`, `js/`, `img/`, `fonts/`, `vendor/` | The site. Repo root = site root; all paths are relative. |
-| `data/` | `resorts.json` (full-dashboard resorts, routes, cams), `catalog.json` (discovery catalog), and the fallback snapshots `latest.json`, `intel.json`, `cameras.json` written by the backup Action. |
+| `data/` | `resorts.json` (full-dashboard resorts, routes, cams), `catalog.json` (discovery catalog), `parking.json` (published parking policy for the parking card), and the fallback snapshots `latest.json`, `intel.json`, `cameras.json` written by the backup Action. |
 | `scripts/` | `stamp.mjs` (cache-busting), `fetch-data.mjs` + `collect.mjs` (data collection shared with the Worker). |
 | `workers/site/` | `followthepowder` Worker: custom domains followthepowder.com + www, proxies GitHub Pages, `/api/*` → ski-data. |
 | `workers/ski-data/` | `ski-data` Worker: 15-min cron refresh into KV, JSON API, anonymous event counter + stats page. |

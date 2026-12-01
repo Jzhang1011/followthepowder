@@ -5,13 +5,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   slimWyTextEvents, wyoroadTextUrl, mdtGeoUrl, slimMtEvents, nmEventsUrl, slimNmEvents,
   idahoWzdxUrl, slimIdWzdx, idahoMapIconsUrl, slimIdMapIcons,
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
-  alaskaMapIconsUrl, slimAkMapIcons } from './core.js?v=4b3c2ee12c';
-import { STR, PACK_DEFAULT } from './i18n.js?v=4b3c2ee12c';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW } from './route.js?v=4b3c2ee12c';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, gear, startSet, pageView } from './analytics.js?v=4b3c2ee12c';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=4b3c2ee12c';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=4b3c2ee12c';
-import { wearCard } from './wear.js?v=4b3c2ee12c';
+  alaskaMapIconsUrl, slimAkMapIcons } from './core.js?v=8832b79002';
+import { STR, PACK_DEFAULT } from './i18n.js?v=8832b79002';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW } from './route.js?v=8832b79002';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, gear, startSet, pageView } from './analytics.js?v=8832b79002';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=8832b79002';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=8832b79002';
+import { wearCard } from './wear.js?v=8832b79002';
+import { loadParking, renderParking } from './parking.js?v=8832b79002';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -659,6 +660,7 @@ function renderVerdict() {
       ${UI.grow(t('g_closure'), esc(cl.txt), cl.cls)}
       ${UI.grow(t('g_incident'), esc(inc.txt), inc.cls)}
     </ul><p class="hp-src">${esc(t(ut ? 'g_src_ut' : ca ? 'g_src_ca' : ne ? 'g_src_ne' : rk && rkM ? rkM.gSrc : pnw && pnwM ? pnwM.gSrc : 'g_src', roadsOk ? ago(slot.at) : t('unavailable')))} · <a href="#roads">${esc(t('g_more'))} ↓</a></p>`;
+  renderParking(document.getElementById('parking'), r.id, t, new Date(), state.lang === 'zh' ? 'zh-CN' : 'en-US');
 
   // What you should know before heading out: Mountain / Road / Weather
   // core.js verdictFor has no RK branch for its two fallbacks: with chainKnown false it emits
@@ -1308,9 +1310,10 @@ function goHome() {
   // Discovery needs the catalog; the full dashboard can start without it.
   const catP = loadCatalog().catch(e => { console.warn('[ski] catalog failed:', e); });
   const condP = loadConditions().catch(() => {});
-  if (!isFull) await Promise.all([catP, condP]);
+  const parkP = loadParking(getJson).catch(e => { console.warn('[ski] parking failed:', e); });
+  if (!isFull) await Promise.all([catP, condP, parkP]);
   await route();
   window.__skiReady = true;
   track('page_view', state.lang);
-  if (isFull) { await Promise.all([catP, condP]); if (state.view === 'dash') renderAll(); } // catalog-fed resort reports + alternatives
+  if (isFull) { await Promise.all([catP, condP, parkP]); if (state.view === 'dash') renderAll(); } // catalog-fed resort reports + alternatives
 })();

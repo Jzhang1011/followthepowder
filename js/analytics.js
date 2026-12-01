@@ -40,6 +40,8 @@ export function pageView(type, id) {
 
 const host = h => h.replace(/^www\./, '');
 function linkType(a, u) {
+  const park = a.closest('[data-park-link]');
+  if (park) return park.getAttribute('data-park-link') || a.getAttribute('data-park-link') || 'parking_info';
   const h = host(u.hostname);
   if (/(^|\.)cotrip\.org$/.test(h)) return 'cotrip';
   if (/(^|\.)weather\.gov$/.test(h)) return 'nws';
