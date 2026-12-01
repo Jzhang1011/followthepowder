@@ -707,8 +707,9 @@ button.ln span{display:inline-block;transition:transform .15s} button.ln[aria-ex
 a.dgo{display:inline-block;text-decoration:none}
 
 /* parking card inside Getting there */
-#parking:not([hidden]),#parking-peek:not([hidden]),#b-get .park,.getthere-col .park-peek{display:block}
+#parking:not([hidden]),#parking-peek:not([hidden]),#b-get .park{display:block}
 .getthere-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.getthere-col .park-peek,#parking-peek .park-peek{display:flex}
 .park{margin:8px 0 14px;padding:14px 14px 12px;background:var(--snow);color:var(--ink);border-radius:14px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(17,27,38,.04)}
 .park-h{font-family:var(--serif);font-size:18px;font-weight:600;margin:0 0 6px;color:var(--ink);letter-spacing:-.01em;text-transform:none}
 .park-sum{margin:0;font-weight:650;font-size:14.5px;line-height:1.35;color:var(--ink)}

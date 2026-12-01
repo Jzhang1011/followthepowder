@@ -5,14 +5,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   slimWyTextEvents, wyoroadTextUrl, mdtGeoUrl, slimMtEvents, nmEventsUrl, slimNmEvents,
   idahoWzdxUrl, slimIdWzdx, idahoMapIconsUrl, slimIdMapIcons,
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
-  alaskaMapIconsUrl, slimAkMapIcons } from './core.js?v=48cfafaea9';
-import { STR, PACK_DEFAULT } from './i18n.js?v=48cfafaea9';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW } from './route.js?v=48cfafaea9';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, gear, startSet, pageView } from './analytics.js?v=48cfafaea9';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=48cfafaea9';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=48cfafaea9';
-import { wearCard } from './wear.js?v=48cfafaea9';
-import { loadParking, renderParking } from './parking.js?v=48cfafaea9';
+  alaskaMapIconsUrl, slimAkMapIcons } from './core.js?v=dd380e9e59';
+import { STR, PACK_DEFAULT } from './i18n.js?v=dd380e9e59';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW } from './route.js?v=dd380e9e59';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, gear, startSet, pageView } from './analytics.js?v=dd380e9e59';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=dd380e9e59';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=dd380e9e59';
+import { wearCard } from './wear.js?v=dd380e9e59';
+import { loadParking, renderParking } from './parking.js?v=dd380e9e59';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },

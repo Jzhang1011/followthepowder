@@ -3,9 +3,9 @@
 // splitOpenMeteo / dailyRows), the recommendation rules in core.js outfitFor, and the
 // shared card renderer in js/wear.js. No duplicated weather or recommendation code.
 import './site.js';
-import { lang, units, t } from './site.js?v=48cfafaea9';
-import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt } from './core.js?v=48cfafaea9';
-import { wearCard, bindWearExpand } from './wear.js?v=48cfafaea9';
+import { lang, units, t } from './site.js?v=dd380e9e59';
+import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt } from './core.js?v=dd380e9e59';
+import { wearCard, bindWearExpand } from './wear.js?v=dd380e9e59';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
