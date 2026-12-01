@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const { zonedParts, ruleMatchesDay, todayStatus, parkingHtml, loadParking } = await import(pathToFileURL(join(root, 'js/parking.js')).href);
+const { zonedParts, ruleMatchesDay, todayStatus, parkingHtml, parkingPeekHtml, loadParking } = await import(pathToFileURL(join(root, 'js/parking.js')).href);
 
 const raw = JSON.parse(readFileSync(join(root, 'data/parking.json'), 'utf8'));
 await loadParking(async () => raw);
@@ -21,10 +21,11 @@ test('catalog-sized parking file', () => {
     assert.ok(r.checked, id);
     assert.ok(Array.isArray(r.lots) && r.lots.length, id);
     assert.ok(Array.isArray(r.today) && r.today.length, id);
+    assert.ok(Array.isArray(r.sources) && r.sources.length, id);
   }
 });
 
-const t = (k, ...a) => { let s = ({ park_today: 'Today', park_h: 'Parking', park_free: 'Free', park_paid: 'Paid (pay on arrival)', park_res: 'Reservation', park_book: 'Book parking', park_info: 'Official parking info', park_unlisted: 'Price not listed', park_checked: 'Checked {0}', park_nohold: 'no hold' })[k] || k; a.forEach((v, i) => { s = s.replace(`{${i}}`, v); }); return s; };
+const t = (k, ...a) => { let s = ({ park_today: 'Today', park_h: 'Parking', park_free: 'Free', park_paid: 'Paid (pay on arrival)', park_res: 'Reservation', park_book: 'Book parking', park_info: 'Official parking info', park_unlisted: 'Price not listed', park_checked: 'Checked {0}', park_nohold: 'no hold', park_sources: 'Sources', park_lots: 'Lots & details' })[k] || k; a.forEach((v, i) => { s = s.replace(`{${i}}`, v); }); return s; };
 
 // Tuesday Dec 1, 2026 10:00 America/Denver = 17:00 UTC
 const tueMorning = new Date('2026-12-01T17:00:00Z');
@@ -107,4 +108,51 @@ test('ruleMatchesDay honors date ranges', () => {
   assert.equal(ruleMatchesDay({ days: ['sat'], from: '2027-01-02', to: '2027-05-02' }, z), false);
   const zsat = zonedParts(satMorningJan, 'America/Denver');
   assert.equal(ruleMatchesDay({ days: ['sat','sun'], from: '2027-01-02', to: '2027-05-02' }, zsat), true);
+});
+
+test('sources footer, markers, and no inline caveats in the main card', () => {
+  const stripSrc = html => html.replace(/<div class="park-src"[\s\S]*?<\/div>/, '');
+  const caveats = /confirm before you go|per resort statements|last season'?s price|Source: Ski Utah|Official FAQ did not list|could not be read|did not load during research|\(reported\)|Ski Utah lists/i;
+
+  const steam = parkingHtml('steamboat', t, tueMorning);
+  assert.match(steam, /class="park-src"/);
+  assert.match(steam, /steamboatpilot\.com/);
+  assert.match(steam, /News report, Nov 2026/);
+  assert.match(steam, /<sup class="park-cite">\*<\/sup>/);
+  assert.doesNotMatch(stripSrc(steam), caveats);
+  assert.doesNotMatch(steam, /\(reported\)/);
+  assert.match(steam, /\$15 Mon–Thu, \$20 Fri–Sun/);
+
+  const cb = parkingHtml('crested-butte', t, tueMorning);
+  assert.match(cb, /2025\/26 season/);
+  assert.match(cb, /skicb\.com/);
+  assert.doesNotMatch(stripSrc(cb), /last season/i);
+  assert.match(cb, /\$20 non-peak, \$30 peak<sup class="park-cite">\*<\/sup>/);
+
+  const sb = parkingHtml('snowbasin', t, tueMorning);
+  assert.match(sb, /Ski Utah/);
+  assert.match(sb, /skiutah\.com/);
+  assert.doesNotMatch(stripSrc(sb), /Source: Ski Utah/);
+
+  const beach = parkingHtml('abasin', t, tueMorning);
+  assert.match(beach, /Price not listed/);
+
+  for (const id of ids) {
+    const html = parkingHtml(id, t, tueMorning);
+    assert.match(html, /Sources/, id);
+    assert.doesNotMatch(stripSrc(html), caveats, id);
+  }
+});
+
+test('peek shows summary, today line, and book button when a URL exists', () => {
+  const alta = parkingPeekHtml('alta', t, tueMorning);
+  assert.match(alta, /park-peek/);
+  assert.match(alta, /Reservation required Fri–Sun/);
+  assert.match(alta, /Today:/);
+  assert.match(alta, /Book parking/);
+  assert.match(alta, /Lots &amp; details|Lots & details/);
+  const steam = parkingPeekHtml('steamboat', t, tueMorning);
+  assert.match(steam, /Paid parking; Upper Knoll/);
+  assert.doesNotMatch(steam, /Book parking/);
+  assert.doesNotMatch(steam, /park-src/);
 });

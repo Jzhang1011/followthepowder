@@ -99,12 +99,17 @@ function priceText(lot, t) {
   return t('park_unlisted');
 }
 
+function priceHtml(lot, t) {
+  const mark = lot.cite ? `<sup class="park-cite">${esc(lot.cite)}</sup>` : '';
+  return `${esc(priceText(lot, t))}${mark}`;
+}
+
 function lotHtml(lot, t) {
   const book = lot.bookingUrl
     ? `<p><a class="park-lot-book" data-park-link="parking_booking" href="${esc(lot.bookingUrl)}" target="_blank" rel="noopener">${esc(t('park_book'))} ↗</a></p>` : '';
   return `<li class="park-lot">
     <b>${esc(lot.name)}</b>
-    <span class="park-price">${esc(priceText(lot, t))}</span>
+    <span class="park-price">${priceHtml(lot, t)}</span>
     ${lot.when ? `<p>${esc(lot.when)}</p>` : ''}
     ${lot.carpool ? `<p>${esc(lot.carpool)}</p>` : ''}
     ${lot.notes ? `<p>${esc(lot.notes)}</p>` : ''}
@@ -119,6 +124,50 @@ function formatChecked(ymd, locale = 'en-US') {
   catch { return ymd; }
 }
 
+function sourceHost(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; }
+}
+
+export function sourcesOf(entry) {
+  return (entry?.sources || []).map(s => typeof s === 'string' ? { url: s } : { ...s }).filter(s => s.url);
+}
+
+function sourcesFooter(entry, t, locale) {
+  const list = sourcesOf(entry);
+  const checked = formatChecked(entry.checked || data?.updated || '2026-12-01', locale);
+  const items = list.map(s => {
+    const bits = [`<a class="park-src-l" data-park-link="parking_info" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(sourceHost(s.url))}</a>`];
+    bits.push(esc(t('park_checked', checked)));
+    if (s.tag) bits.push(esc(s.tag));
+    const mark = s.mark ? ` <sup class="park-cite">${esc(s.mark)}</sup>` : '';
+    return `<li>${bits.join(' · ')}${mark}</li>`;
+  }).join('');
+  const src = items ? `<div class="park-src"><h4>${esc(t('park_sources'))}</h4><ul>${items}</ul></div>` : '';
+  return `${src}<p class="park-chk">${esc(t('park_nohold'))}</p>`;
+}
+
+function bookBtn(entry, t) {
+  return entry.bookingUrl
+    ? `<a class="btn primary" data-park-link="parking_booking" href="${esc(entry.bookingUrl)}" target="_blank" rel="noopener">${esc(entry.bookingLabel || t('park_book'))} ↗</a>`
+    : '';
+}
+
+/** Compact always-visible summary (above the collapsed Getting there section). */
+export function parkingPeekHtml(id, t, now = new Date(), locale = 'en-US') {
+  const entry = parkingOf(id); if (!entry) return '';
+  const today = todayLine(entry, t, now);
+  const book = bookBtn(entry, t);
+  return `<div class="park park-peek" data-parking-peek="${esc(id)}">
+    <div class="park-peek-main" data-park-open>
+      <h3 class="park-h">${esc(t('park_h'))}</h3>
+      <p class="park-sum">${esc(entry.headline)}</p>
+      <p class="park-today ${today.cls}">${esc(today.text)}</p>
+      <p class="park-peek-more">${esc(t('park_lots'))}</p>
+    </div>
+    ${book ? `<div class="park-peek-act">${book}</div>` : ''}
+  </div>`;
+}
+
 /** Render the parking card HTML for a resort id, or '' if we have no data. */
 export function parkingHtml(id, t, now = new Date(), locale = 'en-US') {
   const entry = parkingOf(id); if (!entry) return '';
@@ -128,14 +177,12 @@ export function parkingHtml(id, t, now = new Date(), locale = 'en-US') {
     if (!lots.length) return '';
     return `<div class="park-g"><h4>${esc(t(g.key))}</h4><ul>${lots.map(l => lotHtml(l, t)).join('')}</ul></div>`;
   }).join('');
-  const book = entry.bookingUrl
-    ? `<a class="btn primary" data-park-link="parking_booking" href="${esc(entry.bookingUrl)}" target="_blank" rel="noopener">${esc(entry.bookingLabel || t('park_book'))} ↗</a>` : '';
+  const book = bookBtn(entry, t);
   const more = (entry.moreBookings || []).map(b =>
     `<a class="park-more" data-park-link="parking_booking" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.label)} ↗</a>`).join('');
   const info = entry.infoUrl
     ? `<a class="park-info" data-park-link="parking_info" href="${esc(entry.infoUrl)}" target="_blank" rel="noopener">${esc(t('park_info'))} ↗</a>` : '';
   const notes = (entry.notes || []).map(n => `<p class="park-note">${esc(n)}</p>`).join('');
-  const checked = formatChecked(entry.checked || data?.updated || '2026-12-01', locale);
   return `<div class="park" data-parking="${esc(id)}">
     <h3 class="park-h">${esc(t('park_h'))}</h3>
     <p class="park-sum">${esc(entry.headline)}</p>
@@ -143,15 +190,46 @@ export function parkingHtml(id, t, now = new Date(), locale = 'en-US') {
     ${groups}
     <div class="park-act">${book}${more}${info}</div>
     ${notes}
-    <p class="park-chk">${esc(t('park_checked', checked))} · ${esc(t('park_nohold'))}</p>
+    ${sourcesFooter(entry, t, locale)}
   </div>`;
 }
 
 export function renderParking(el, id, t, now, locale) {
-  if (!el) return;
-  const html = parkingHtml(id, t, now, locale);
-  el.innerHTML = html;
-  el.hidden = !html;
+  if (el) {
+    const html = parkingHtml(id, t, now, locale);
+    el.innerHTML = html;
+    el.hidden = !html;
+  }
+  const peek = typeof document !== 'undefined' ? document.getElementById('parking-peek') : null;
+  if (peek) {
+    const html = parkingPeekHtml(id, t, now, locale);
+    peek.innerHTML = html;
+    peek.hidden = !html;
+  }
+  bindParkingPeek();
+}
+
+/** Open Getting there and scroll to the full parking card. */
+export function openParkingCard(from) {
+  if (typeof document === 'undefined') return;
+  const col = from?.closest?.('.getthere-col') || document;
+  const d = col.querySelector('details.getthere') || document.querySelector('details.getthere');
+  if (d) d.open = true;
+  const target = col.querySelector('#parking .park, .park:not(.park-peek)') || document.querySelector('#parking .park, .park:not(.park-peek)');
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+let peekBound = false;
+export function bindParkingPeek() {
+  if (peekBound || typeof document === 'undefined') return;
+  peekBound = true;
+  document.addEventListener('click', e => {
+    const open = e.target.closest('[data-park-open]');
+    if (!open) return;
+    if (e.target.closest('a[href]')) return;
+    e.preventDefault();
+    openParkingCard(open);
+  });
 }
 
 export { clock }; // used only if a caller wants a formatted cutoff

@@ -299,12 +299,14 @@ Object.assign(STR.en, V5.en); Object.assign(STR.zh, V5.zh);
 Object.assign(STR.en, {
   park_h: 'Parking', park_today: 'Today', park_free: 'Free', park_paid: 'Paid (pay on arrival)', park_res: 'Reservation',
   park_book: 'Book parking', park_info: 'Official parking info', park_unlisted: 'Price not listed',
+  park_sources: 'Sources', park_lots: 'Lots & details',
   park_checked: 'Checked {0}',
   park_nohold: 'This is published policy, not live lot status. A link does not hold a space until you finish on the official site.'
 });
 Object.assign(STR.zh, {
   park_h: '停车', park_today: '今天', park_free: '免费', park_paid: '到场付费', park_res: '需预约',
   park_book: '预约停车', park_info: '官方停车信息', park_unlisted: '官网未列出价格',
+  park_sources: '来源', park_lots: '车位与详情',
   park_checked: '核对于 {0}',
   park_nohold: '这里显示的是已公布的政策，不是车位实时情况。链接也不会替你锁位，请在官方页面完成预约。'
 });

@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-01",
-  "note": "Published parking policy compiled from official resort or official parking-operator pages on 2026-12-01, except where a notes field names another source. This is not live lot availability and does not hold a parking space.",
+  "note": "Published parking policy compiled from official resort or official parking-operator pages on 2026-12-01, except where a source is tagged in the Sources footer (for example Ski Utah, a news report, or a prior season). This is not live lot availability and does not hold a parking space.",
   "resorts": {
     "abasin": {
       "headline": "Reservation required Sat–Sun, Jan 2–May 2, before 1 PM",
@@ -25,8 +25,12 @@
       "infoUrl": "https://www.arapahoebasin.com/parking/",
       "bookingUrl": "https://reserve.inflowparking.com/qr/parkabasin/welcome",
       "sources": [
-        "https://www.arapahoebasin.com/parking/",
-        "https://www.parkabasin.com/faqs"
+        {
+          "url": "https://www.arapahoebasin.com/parking/"
+        },
+        {
+          "url": "https://www.parkabasin.com/faqs"
+        }
       ],
       "lots": [
         {
@@ -53,9 +57,8 @@
         {
           "name": "The Beach",
           "group": "reservation",
-          "price": "Price not listed (rates will vary)",
+          "price": "Price not listed",
           "when": "Reservation required every day of the season, through the Reserve ’N Ski portal.",
-          "notes": "Rates were not listed as a fixed dollar amount on the official FAQ.",
           "priceKind": "unlisted"
         }
       ],
@@ -75,8 +78,12 @@
       ],
       "infoUrl": "https://www.coppercolorado.com/the-mountain/getting-to-around-copper/parking/",
       "sources": [
-        "https://www.coppercolorado.com/the-mountain/getting-to-around-copper/parking/",
-        "https://www.coppercolorado.com/copper-cup/faq/"
+        {
+          "url": "https://www.coppercolorado.com/the-mountain/getting-to-around-copper/parking/"
+        },
+        {
+          "url": "https://www.coppercolorado.com/copper-cup/faq/"
+        }
       ],
       "lots": [
         {
@@ -94,9 +101,9 @@
         {
           "name": "Ten Mile, Chapel, Union Creek, Beeler, and Wheeler lots",
           "group": "paid",
-          "price": "Price not listed (prices vary through the season)",
+          "price": "Price not listed",
           "when": "Winter only, pay on arrival by QR code in each lot. Attendants check license plates. No advance reservations.",
-          "notes": "The official page does not list a dollar rate. The 26/27 interior-lot parking pass ($899) is sold out and is first come, first served — not a daily reservation.",
+          "notes": "The 26/27 interior-lot parking pass ($899) is sold out and is first come, first served — not a daily reservation.",
           "priceKind": "unlisted"
         },
         {
@@ -124,44 +131,54 @@
       "infoUrl": "https://www.steamboat.com/parking",
       "bookingUrl": null,
       "notes": [
-        "Rates below are per resort statements reported Nov 2026, confirm before you go. The official parking page could not be read directly during research (bot protection on steamboat.com/winter-parking/home).",
-        "Book Upper Knoll in the ParkMobile app or website. A direct booking URL was not found."
+        "Book Upper Knoll in the ParkMobile app or website."
       ],
       "sources": [
-        "https://www.steamboat.com/parking"
+        {
+          "url": "https://www.steamboat.com/parking"
+        },
+        {
+          "url": "https://www.steamboatpilot.com/news/ski-areas-paid-parking-program-to-begin-on-opening-day-this-saturday/",
+          "tag": "News report, Nov 2026",
+          "mark": "*"
+        }
       ],
       "lots": [
         {
           "name": "Meadows Lot",
           "group": "paid",
           "price": "$15 / day Fri–Sun and peak days; free Mon–Thu",
-          "when": "Reported as free Monday–Thursday; $15 Friday–Sunday and peak days; free after 1 PM on those paid days. Peak periods were reported as Dec 26, 2026–Jan 3, 2027, Feb 15 and Mar 4, 2027.",
+          "when": "Free Monday–Thursday; $15 Friday–Sunday and peak days; free after 1 PM on those paid days. Peak periods: Dec 26, 2026–Jan 3, 2027, Feb 15 and Mar 4, 2027.",
           "carpool": "3+ people: free, no reservation. Reports said carpools must register in ParkMobile within 15 minutes of entering or risk a citation.",
           "notes": "Pay on arrival via ParkMobile. First come, first served.",
-          "priceKind": "reported"
+          "priceKind": "reported",
+          "cite": "*"
         },
         {
           "name": "Upper Knoll Lot — reserved",
           "group": "reservation",
-          "price": "$15 Mon–Thu, $20 Fri–Sun (reported)",
-          "when": "Optional advance reservation through ParkMobile by 10 PM the night before. Space held until 10 AM. Walk-up rates were reported as $20 Mon–Thu and $25 Fri–Sun and peak days; free after 1 PM.",
+          "price": "$15 Mon–Thu, $20 Fri–Sun",
+          "when": "Optional advance reservation through ParkMobile by 10 PM the night before. Space held until 10 AM. Walk-up rates $20 Mon–Thu and $25 Fri–Sun and peak days; free after 1 PM.",
           "carpool": "3+ people: free Upper Knoll space only with an advance reservation.",
-          "notes": "A parking pass was reported not to include reservations. Cancel at least 3 hours before the reservation starts for a refund (as reported).",
-          "priceKind": "reported"
+          "notes": "A parking pass does not include reservations. Cancel at least 3 hours before the reservation starts for a refund.",
+          "priceKind": "reported",
+          "cite": "*"
         },
         {
           "name": "Lower Knoll Lot",
           "group": "paid",
-          "price": "$25 / day Mon–Thu, $45 Fri–Sun and peak days (reported)",
+          "price": "$25 / day Mon–Thu, $45 Fri–Sun and peak days",
           "when": "Paid 7 days a week, first come, first served. Pay via ParkMobile.",
-          "priceKind": "reported"
+          "priceKind": "reported",
+          "cite": "*"
         },
         {
           "name": "Steamboat Square Garage",
           "group": "paid",
-          "price": "$55 / day Mon–Thu, $65 Fri–Sun and peak days (reported)",
+          "price": "$55 / day Mon–Thu, $65 Fri–Sun and peak days",
           "when": "Paid 7 days a week, first come, first served. Pay via ParkMobile.",
-          "priceKind": "reported"
+          "priceKind": "reported",
+          "cite": "*"
         }
       ],
       "tz": "America/Denver",
@@ -179,7 +196,9 @@
       ],
       "infoUrl": "https://www.winterparkresort.com/plan-your-trip/getting-here/resort-parking",
       "sources": [
-        "https://www.winterparkresort.com/plan-your-trip/getting-here/resort-parking"
+        {
+          "url": "https://www.winterparkresort.com/plan-your-trip/getting-here/resort-parking"
+        }
       ],
       "lots": [
         {
@@ -226,17 +245,20 @@
       ],
       "infoUrl": "https://www.eldora.com/the-mountain/questions/getting-to-eldora/",
       "sources": [
-        "https://www.eldora.com/the-mountain/questions/hours-faq/",
-        "https://www.eldora.com/the-mountain/questions/getting-to-eldora/"
+        {
+          "url": "https://www.eldora.com/the-mountain/questions/hours-faq/"
+        },
+        {
+          "url": "https://www.eldora.com/the-mountain/questions/getting-to-eldora/"
+        }
       ],
       "lots": [
         {
           "name": "General lots",
           "group": "free",
-          "price": "Free for vehicles with 2 or more people. Single-occupancy fee amount not listed",
+          "price": "Free for vehicles with 2 or more people. Single-occupancy fee: Price not listed",
           "when": "No reservations or paid reserved spots. A single-occupancy vehicle (SOV) fee is charged on weekends, holidays, and weekday powder days with 10 or more inches in the morning report. Eldora may add fee days without notice. 26/27 fee days are listed as TBA on the official site.",
           "carpool": "2+ park free on fee days. 3+ may use the Elk Lot (HOV, near Alpenglow) first come, first served, 7 days a week.",
-          "notes": "The official pages do not list the 2026–27 SOV dollar amount.",
           "priceKind": "unlisted"
         }
       ],
@@ -257,10 +279,12 @@
       ],
       "infoUrl": "https://www.aspensnowmass.com/discover/experiences/guides/your-pre-arrival-guide",
       "sources": [
-        "https://www.aspensnowmass.com/discover/experiences/guides/your-pre-arrival-guide"
+        {
+          "url": "https://www.aspensnowmass.com/discover/experiences/guides/your-pre-arrival-guide"
+        }
       ],
       "notes": [
-        "No ski-area parking reservation product was found on the official pages reviewed. Day-lot dollar rates for 2026–27 were not listed on those pages. The official guide says to check the Aspen Snowmass app and website for daily parking availability."
+        "Check the official website or Aspen Snowmass app for daily lot status."
       ],
       "lots": [
         {
@@ -273,8 +297,7 @@
           "name": "Ski-area and village lots",
           "group": "paid",
           "price": "Price not listed",
-          "when": "Check the official website or Aspen Snowmass app for daily availability and status. No advance reservation product was found.",
-          "notes": "This is published policy, not a live full/empty status.",
+          "when": "Check the official website or Aspen Snowmass app for daily lot status. No advance reservation product was found.",
           "priceKind": "unlisted"
         }
       ],
@@ -294,11 +317,11 @@
       ],
       "infoUrl": "https://www.vail.com/explore-the-resort/about-the-resort/getting-here.aspx",
       "sources": [
-        "https://www.vail.com/explore-the-resort/about-the-resort/getting-here.aspx"
+        {
+          "url": "https://www.vail.com/explore-the-resort/about-the-resort/getting-here.aspx"
+        }
       ],
-      "notes": [
-        "The official getting-here page still listed winter rate dates as “Date TBD” when checked."
-      ],
+      "notes": [],
       "lots": [
         {
           "name": "Vail Village Parking Garage",
@@ -335,7 +358,9 @@
       ],
       "infoUrl": "https://www.beavercreek.com/explore-the-resort/planning-your-stay/getting-here.aspx",
       "sources": [
-        "https://www.beavercreek.com/explore-the-resort/planning-your-stay/getting-here.aspx"
+        {
+          "url": "https://www.beavercreek.com/explore-the-resort/planning-your-stay/getting-here.aspx"
+        }
       ],
       "lots": [
         {
@@ -349,7 +374,7 @@
           "name": "Village garages (Ford Hall, Villa Montane)",
           "group": "paid",
           "price": "Price not listed",
-          "when": "Covered village parking. Villa Montane is listed for ADA parking. No overnight parking. Garage day rates were not listed on the official getting-here page.",
+          "when": "Covered village parking. Villa Montane is listed for ADA parking. No overnight parking.",
           "priceKind": "unlisted"
         }
       ],
@@ -371,8 +396,12 @@
       "infoUrl": "https://www.breckenridge.com/explore-the-resort/about-the-resort/getting-here.aspx",
       "bookingUrl": "https://reservenski.breckpark.com/",
       "sources": [
-        "https://www.breckenridge.com/explore-the-resort/about-the-resort/getting-here.aspx",
-        "https://www.breckpark.com/paid-parking"
+        {
+          "url": "https://www.breckenridge.com/explore-the-resort/about-the-resort/getting-here.aspx"
+        },
+        {
+          "url": "https://www.breckpark.com/paid-parking"
+        }
       ],
       "moreBookings": [
         {
@@ -390,9 +419,9 @@
         {
           "name": "South Gondola, North Gondola, Gold Rush, Beaver Run, and Stables lots — pay on arrival",
           "group": "paid",
-          "price": "Price not listed (daily rates apply and are subject to change)",
+          "price": "Price not listed",
           "when": "Pay at a kiosk or in the Breck Park app after parking. First come, first served unless you reserved a preferred spot. Official page: no parking 2–6 AM in South Gondola, North Gondola, Gold Rush, and Beaver Run. Hourly rates after 3 PM (gondola lots) or 2 PM (Beaver Run).",
-          "notes": "The official pages did not list 2026–27 preferred-reservation dollar amounts. Pay-on-arrival rates on breckpark.com start at $0.50 for the first hour and rise with length of stay.",
+          "notes": "Pay-on-arrival rates on breckpark.com start at $0.50 for the first hour and rise with length of stay.",
           "priceKind": "unlisted"
         },
         {
@@ -419,9 +448,15 @@
       ],
       "infoUrl": "https://www.parkkeystone.com/",
       "sources": [
-        "https://www.parkkeystone.com/",
-        "https://www.parkkeystone.com/seasonparknpass",
-        "https://www.parkkeystone.com/copy-of-locations"
+        {
+          "url": "https://www.parkkeystone.com/"
+        },
+        {
+          "url": "https://www.parkkeystone.com/seasonparknpass"
+        },
+        {
+          "url": "https://www.parkkeystone.com/copy-of-locations"
+        }
       ],
       "lots": [
         {
@@ -441,7 +476,6 @@
           "group": "paid",
           "price": "Price not listed for a daily walk-up rate. Season Park ’N Pass: $468 + $6.49 convenience fee",
           "when": "Paid daily during ski season, pay on arrival with TAP ’N SKI (QR or kiosk). The season pass is license-plate based, does not guarantee a spot, and is non-transferable and non-refundable.",
-          "notes": "A published daily dollar rate for Lot A was not found on the official Park Keystone pages checked.",
           "priceKind": "unlisted"
         }
       ],
@@ -462,11 +496,13 @@
       ],
       "infoUrl": "https://www.skicb.com/blog/know-before-you-go-your-cbmr-winter-vacation-guide.aspx",
       "sources": [
-        "https://www.skicb.com/blog/know-before-you-go-your-cbmr-winter-vacation-guide.aspx"
+        {
+          "url": "https://www.skicb.com/blog/know-before-you-go-your-cbmr-winter-vacation-guide.aspx",
+          "tag": "2025/26 season",
+          "mark": "*"
+        }
       ],
-      "notes": [
-        "The official getting-here page did not load during research. Prices below are last season’s prices (2025/26) from the resort’s Dec 17, 2025 winter guide. 2026–27 official rates were not found."
-      ],
+      "notes": [],
       "lots": [
         {
           "name": "Free lots on Snowmass Road and at Treasury and Gothic",
@@ -477,10 +513,10 @@
         {
           "name": "Main paid lot, 32 Emmons Road",
           "group": "paid",
-          "price": "Last season’s price (2025/26): $20 non-peak, $30 peak. 2026–27 rate not found",
+          "price": "$20 non-peak, $30 peak",
           "when": "Closest paid lot to the lifts. No reservation product was found. Turn right on Treasury Road; entrance is on the right.",
-          "notes": "Confirm the current rate on the official site before you go.",
-          "priceKind": "last_season"
+          "priceKind": "last_season",
+          "cite": "*"
         }
       ],
       "tz": "America/Denver",
@@ -499,7 +535,9 @@
       ],
       "infoUrl": "https://tellurideskiresort.com/travel/",
       "sources": [
-        "https://tellurideskiresort.com/travel/"
+        {
+          "url": "https://tellurideskiresort.com/travel/"
+        }
       ],
       "lots": [
         {
@@ -544,7 +582,9 @@
       ],
       "infoUrl": "https://skiloveland.com/plan-your-trip/faq/",
       "sources": [
-        "https://skiloveland.com/plan-your-trip/faq/"
+        {
+          "url": "https://skiloveland.com/plan-your-trip/faq/"
+        }
       ],
       "lots": [
         {
@@ -571,7 +611,9 @@
       ],
       "infoUrl": "https://skimonarch.com/parking/",
       "sources": [
-        "https://skimonarch.com/parking/"
+        {
+          "url": "https://skimonarch.com/parking/"
+        }
       ],
       "lots": [
         {
@@ -599,7 +641,9 @@
       ],
       "infoUrl": "https://wolfcreekski.com/parking-at-wolf-creek-ski-area-co/",
       "sources": [
-        "https://wolfcreekski.com/parking-at-wolf-creek-ski-area-co/"
+        {
+          "url": "https://wolfcreekski.com/parking-at-wolf-creek-ski-area-co/"
+        }
       ],
       "lots": [
         {
@@ -659,8 +703,12 @@
         }
       ],
       "sources": [
-        "https://www.alta.com/getting-here/parking-info",
-        "https://www.altaparking.com/parkingbasics"
+        {
+          "url": "https://www.alta.com/getting-here/parking-info"
+        },
+        {
+          "url": "https://www.altaparking.com/parkingbasics"
+        }
       ],
       "lots": [
         {
@@ -695,8 +743,12 @@
       "infoUrl": "https://www.snowbird.com/the-mountain/parking/parking-overview/",
       "bookingUrl": "https://snowbird.wasatchparking.com/",
       "sources": [
-        "https://www.snowbird.com/the-mountain/parking/parking-overview/",
-        "https://snowbird.wasatchparking.com/faq"
+        {
+          "url": "https://www.snowbird.com/the-mountain/parking/parking-overview/"
+        },
+        {
+          "url": "https://snowbird.wasatchparking.com/faq"
+        }
       ],
       "lots": [
         {
@@ -712,7 +764,7 @@
           "group": "reservation",
           "price": "Starts at $30 and varies by date and lot; 1 free rolling reservation for eligible Snowbird passholders",
           "when": "Reservation-only. Eligible passholders get one free rolling Upper Gad reservation (use one, then book another as space allows). Remaining reserved spots open at 1 PM as free parking.",
-          "notes": "A lot-by-lot dollar schedule was not listed on the official overview. Missed reservations are listed as non-refundable. Preferred Parking Pass is sold out for 2026–27."
+          "notes": "Missed reservations are listed as non-refundable. Preferred Parking Pass is sold out for 2026–27."
         },
         {
           "name": "Lower Gad Valley and Pond lots",
@@ -770,7 +822,9 @@
       "infoUrl": "https://www.brightonresort.com/getting-here-and-parking",
       "bookingUrl": "https://reserve.inflowparking.com/qr/ParkBrightonResort/welcome",
       "sources": [
-        "https://www.brightonresort.com/getting-here-and-parking"
+        {
+          "url": "https://www.brightonresort.com/getting-here-and-parking"
+        }
       ],
       "lots": [
         {
@@ -823,8 +877,12 @@
       "infoUrl": "https://www.solitudemountain.com/discover-solitude/getting-here-parking",
       "bookingUrl": "https://reserve.inflowparking.com/qr/ParkSolitude/welcome",
       "sources": [
-        "https://www.solitudemountain.com/discover-solitude/getting-here-parking",
-        "https://www.parksolitude.com/parkingbasics"
+        {
+          "url": "https://www.solitudemountain.com/discover-solitude/getting-here-parking"
+        },
+        {
+          "url": "https://www.parksolitude.com/parkingbasics"
+        }
       ],
       "lots": [
         {
@@ -864,12 +922,19 @@
       ],
       "infoUrl": "https://www.deervalley.com/explore-the-mountain/guest-services",
       "sources": [
-        "https://www.deervalley.com/explore-the-mountain/guest-services",
-        "https://www.deervalley.com/blog/parking-and-transportation-tips-tricks-and-other-hacks"
+        {
+          "url": "https://www.deervalley.com/explore-the-mountain/guest-services"
+        },
+        {
+          "url": "https://www.deervalley.com/blog/parking-and-transportation-tips-tricks-and-other-hacks"
+        },
+        {
+          "url": "https://www.skiutah.com/resources/ski-resort-parking/",
+          "tag": "Ski Utah",
+          "mark": "*"
+        }
       ],
-      "notes": [
-        "Jordanelle’s exact dollar rates are not listed on the official Deer Valley pages checked (they say pricing varies by day of week, lower on weekdays). Ski Utah’s 2026–27 parking guide lists $25 weekdays / $40 weekends for day-ticket holders with 2 or fewer people at Jordanelle."
-      ],
+      "notes": [],
       "lots": [
         {
           "name": "Snow Park Lodge parking",
@@ -892,10 +957,11 @@
         {
           "name": "Jordanelle premium paid parking",
           "group": "paid",
-          "price": "Price not listed on official Deer Valley pages (pricing varies by day of week, lower on weekdays). Ski Utah lists $25 weekdays / $40 weekends",
+          "price": "$25 weekdays / $40 weekends for day-ticket holders with 2 or fewer people",
           "when": "Pay on site using a QR code. Complimentary for Unlimited, Select, Midweek, and Utah Limited passholders and for carpools of 3+, subject to availability. No reservation product was found.",
           "carpool": "3+ park free at Jordanelle, subject to availability.",
-          "priceKind": "unlisted"
+          "priceKind": "ski_utah",
+          "cite": "*"
         }
       ],
       "tz": "America/Denver",
@@ -914,11 +980,13 @@
       ],
       "infoUrl": "https://www.skiutah.com/resources/ski-resort-parking/",
       "sources": [
-        "https://www.skiutah.com/resources/ski-resort-parking/"
+        {
+          "url": "https://www.skiutah.com/resources/ski-resort-parking/",
+          "tag": "Ski Utah",
+          "mark": "*"
+        }
       ],
-      "notes": [
-        "Source: Ski Utah 2026–27 parking guide. A current dedicated parking page on snowbasin.com was not found during research."
-      ],
+      "notes": [],
       "lots": [
         {
           "name": "Earl’s, Maples, Canyon Rim, Wildcat, and Green Pond lots",
@@ -926,7 +994,9 @@
           "price": "Free",
           "when": "No reservation. All five lots are complimentary. Earl’s Lots A–E are reserved for vehicles with 3 or more people on weekends until 11:00 AM, with express access for those carpools. Vehicles with 2 or fewer are directed to Maples or Canyon Rim.",
           "carpool": "3+ get priority access to Earl’s Lot until 11:00 AM on weekends.",
-          "notes": "Street parking along Snowbasin Road is managed by Weber County."
+          "notes": "Street parking along Snowbasin Road is managed by Weber County.",
+          "cite": "*",
+          "priceKind": "ski_utah"
         }
       ],
       "tz": "America/Denver",
@@ -968,38 +1038,48 @@
         }
       ],
       "sources": [
-        "https://www.parkatparkcitymountain.com/",
-        "https://www.parkatparkcitymountain.com/faq"
+        {
+          "url": "https://www.parkatparkcitymountain.com/"
+        },
+        {
+          "url": "https://www.parkatparkcitymountain.com/faq"
+        },
+        {
+          "url": "https://www.skiutah.com/resources/ski-resort-parking/",
+          "tag": "Ski Utah",
+          "mark": "*"
+        }
       ],
-      "notes": [
-        "The official Park at Park City Mountain FAQ confirms the reservation rules and times but did not list dollar amounts. Prices below for surface lots ($29) and the garage ($50) come from Ski Utah’s 2026–27 parking guide."
-      ],
+      "notes": [],
       "lots": [
         {
           "name": "Mountain Village surface lots (Main, First Time, Silver King)",
           "group": "reservation",
-          "price": "Ski Utah lists $29 / vehicle / day from Dec 5, 2026–Apr 3, 2027; reservations are free from opening day through Dec 4. Official FAQ did not list the dollar amount",
+          "price": "$29 / vehicle / day, Dec 5, 2026–Apr 3, 2027; reservations are free from opening day through Dec 4",
           "when": "A reservation is required for any vehicle present 8:30 AM–12:00 PM, every day, starting Nov 20, 2026. Vehicles that arrive and leave before 8:30 AM do not need one. After 12:00 PM, parking is free and no reservation is required. Arrive by noon to use a reservation; you may stay the rest of the day. No overnight parking.",
           "carpool": "4+ occupants: reservation is free; must park in the First Time Lot and be verified on arrival.",
           "notes": "Cancel by 8:00 AM the day of for a full refund. Failure to cancel may result in a $125 violation. Max 5 future reservations per account.",
           "bookingUrl": "https://reserve.inflowparking.com/qr/ParkatParkCityMountainVillageLots/welcome",
-          "priceKind": "unlisted"
+          "priceKind": "ski_utah",
+          "cite": "*"
         },
         {
           "name": "Mountain Village Parking Garage",
           "group": "reservation",
-          "price": "Ski Utah lists $50 / day (bookable 72 hours in advance). Official FAQ did not list the dollar amount",
+          "price": "$50 / day, bookable 72 hours in advance",
           "when": "Reservation required every day of the season. The official FAQ also says a reservation is required at all times to park in the garage (including for EV charging).",
           "bookingUrl": "https://reserve.inflowparking.com/qr/ParkatParkCityMountainVillageGarage/welcome",
-          "priceKind": "unlisted"
+          "priceKind": "ski_utah",
+          "cite": "*"
         },
         {
           "name": "Canyons Village",
           "group": "paid",
-          "price": "Ski Utah: $29 / day before noon once the new garage opens; free after noon and for 4+ people. Free in surface lots 2, 3, and 4 until the garage opens (scheduled early December 2026)",
-          "when": "Official parking site describes TAP ’N SKI for the new Canyons Village garage. Ski Utah says parking there is first come, first served after the garage opens — not a reservation product. Confirm when the garage opens.",
-          "carpool": "Ski Utah: 4+ park free in the Canyons garage once it is open.",
-          "priceKind": "unlisted"
+          "price": "$29 / day before noon once the new garage opens; free after noon and for 4+ people. Free in surface lots 2, 3, and 4 until the garage opens (scheduled early December 2026)",
+          "when": "Official parking site describes TAP ’N SKI for the new Canyons Village garage. Parking there is first come, first served after the garage opens — not a reservation product. Confirm when the garage opens.",
+          "carpool": "4+ park free in the Canyons garage once it is open.",
+          "priceKind": "ski_utah",
+          "cite": "*"
         },
         {
           "name": "High Valley Transit park-and-rides and Park City High School (weekends and holidays)",
@@ -1036,7 +1116,14 @@
       ],
       "infoUrl": "https://powdermountain.com/parking",
       "sources": [
-        "https://powdermountain.com/parking"
+        {
+          "url": "https://powdermountain.com/parking"
+        },
+        {
+          "url": "https://www.skiutah.com/resources/ski-resort-parking/",
+          "tag": "Ski Utah",
+          "mark": "*"
+        }
       ],
       "lots": [
         {
@@ -1045,7 +1132,7 @@
           "price": "$12 / vehicle on Saturdays, Sundays, and holiday periods",
           "when": "Park first, then pay (credit card only) by scanning a ParkMobile sign in the lot. Zones: Sundown Upper 15601, Timberline 15602, Hidden Lake 15603. Free Monday–Friday, after 1:00 PM any day, for ADA parking, and for carpools of 3+ (validate with an attendant).",
           "carpool": "3+ is always free; validate with a parking attendant.",
-          "notes": "First come, first served. No reservations. No overnight parking or camping. Holiday periods are also listed by Ski Utah as Dec 24, 2026–Jan 3, 2027, Jan 18, and Feb 15, 2027."
+          "notes": "First come, first served. No reservations. No overnight parking or camping. Holiday periods: Dec 24, 2026–Jan 3, 2027, Jan 18, and Feb 15, 2027.*"
         }
       ],
       "tz": "America/Denver",
@@ -1072,8 +1159,12 @@
       "infoUrl": "https://www.sundanceresort.com/getting-here/parking/",
       "bookingUrl": "https://reserve.inflowparking.com/qr/parksundanceresort/welcome",
       "sources": [
-        "https://www.sundanceresort.com/getting-here/parking/",
-        "https://www.parksundanceresort.com/parkingbasics"
+        {
+          "url": "https://www.sundanceresort.com/getting-here/parking/"
+        },
+        {
+          "url": "https://www.parksundanceresort.com/parkingbasics"
+        }
       ],
       "lots": [
         {

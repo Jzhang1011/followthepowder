@@ -707,7 +707,8 @@ button.ln span{display:inline-block;transition:transform .15s} button.ln[aria-ex
 a.dgo{display:inline-block;text-decoration:none}
 
 /* parking card inside Getting there */
-#parking:not([hidden]),#b-get .park{display:block}
+#parking:not([hidden]),#parking-peek:not([hidden]),#b-get .park,.getthere-col .park-peek{display:block}
+.getthere-col{display:flex;flex-direction:column;gap:12px;min-width:0}
 .park{margin:8px 0 14px;padding:14px 14px 12px;background:var(--snow);color:var(--ink);border-radius:14px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(17,27,38,.04)}
 .park-h{font-family:var(--serif);font-size:18px;font-weight:600;margin:0 0 6px;color:var(--ink);letter-spacing:-.01em;text-transform:none}
 .park-sum{margin:0;font-weight:650;font-size:14.5px;line-height:1.35;color:var(--ink)}
@@ -731,4 +732,19 @@ a.dgo{display:inline-block;text-decoration:none}
   .park{padding:12px 12px 10px}
   .park-h{font-size:17px}
   .park-act .btn{width:100%;justify-content:center}
+}
+
+.park-cite{font-size:.72em;font-weight:700;line-height:0;color:var(--ink-soft)}
+.park-src{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.park-src h4{margin:0 0 2px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.park-src ul{list-style:none;margin:0;padding:0}
+.park-src li{font-size:11.5px;color:var(--mut);line-height:1.45;margin:3px 0 0}
+.park-src-l{font-weight:600}
+.park-peek{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0}
+.park-peek-main{flex:1;min-width:12em;cursor:pointer}
+.park-peek-more{margin:6px 0 0;font-size:13px;font-weight:650;color:#245e93}
+.park-peek-act{flex:none}
+@media (max-width:560px){
+  .park-peek-act{width:100%}
+  .park-peek-act .btn{width:100%;justify-content:center}
 }
