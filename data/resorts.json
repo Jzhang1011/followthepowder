@@ -4815,11 +4815,8 @@
      "live": "https://watch.hdrelay.io/player.html?cam=cam_arapahoe_basin_pali_cam_1790623627806&profile=p_mvzu7c2b7ppi&sig=dea21292c741ef11bd60196f&exp=1951338968368"
     }
    ],
-   "intel": {
-    "provider": "abasin",
-    "page": "https://www.arapahoebasin.com/snow-report/",
-    "hoursPage": "https://www.arapahoebasin.com/operating-hours-/"
-   },
+   "intel": null,
+   "intelFrom": "catalog",
    "photo": {
     "src": "img/abasin.jpg",
     "credit": "Runningonbrains",
