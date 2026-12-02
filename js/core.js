@@ -1933,7 +1933,7 @@ export function verdictFor(cfg, resort, { roads, alerts, days, intel = null, now
   } else {
     const d = days[0];
     const snow = Math.max(d.base.snow ?? 0, d.summit.snow ?? 0, d.snowEst ?? 0);
-    if (snow >= rules.snowCautionCm) reasons.push({ level: 'caution', kind: 'snow', key: 'r_heavy_snow', val: snow });
+    if (snow >= rules.snowCautionCm) reasons.push({ level: 'caution', kind: 'snow', key: resort.region === 'CO' ? 'r_heavy_snow_co' : 'r_heavy_snow', val: snow });
     else reasons.push({ level: 'go', kind: 'snow', key: 'r_snow_ok', val: snow });
     const g = d.summit.gust ?? 0;
     if (g >= rules.gustCautionKmh) reasons.push({ level: 'caution', kind: 'wind', key: 'r_wind', val: g });

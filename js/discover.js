@@ -1,10 +1,10 @@
 // Resort discovery (default home) + basic resort view for catalog resorts without a full dashboard.
 // Data: data/catalog.json (static, verified) + api/catalog-conditions.json (Open-Meteo model, refreshed hourly by
 // the ski-data Worker; resort-published base depth / terrain open / lifts / 24 h snow where Follow the Powder reads a public feed) + api/forecast.json?r=<id> (basic view).
-import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode } from './core.js?v=c9123ccf69';
-import { STR } from './i18n.js?v=c9123ccf69';
-import { getRoute, getTable } from './start.js?v=c9123ccf69';
-import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=c9123ccf69';
+import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode } from './core.js?v=f00e2ccb3b';
+import { STR } from './i18n.js?v=f00e2ccb3b';
+import { getRoute, getTable } from './start.js?v=f00e2ccb3b';
+import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=f00e2ccb3b';
 
 const S = {
   en: {
@@ -287,6 +287,7 @@ function toggleFav(id) {
   const f = favs(); const on = f.includes(id);
   LSd.set('favs', on ? f.filter(x => x !== id) : [...f, id]);
   X.track('disc_fav', on ? 'remove' : 'add', { resort_id: id });
+  if (!on) X.gaSaved?.(id);
 }
 
 /* ---------- formatting ---------- */
@@ -657,7 +658,7 @@ function bindShell() {
   let tm;
   q.addEventListener('input', () => {
     D.q = q.value; D.acIdx = -1; $('#dq-x').hidden = !D.q;
-    if (D.q.trim() && !D.searched) { D.searched = true; X.track('disc_search', 'used'); X.track('homepage_resort_search'); }
+    if (D.q.trim() && !D.searched) { D.searched = true; X.track('disc_search', 'used'); X.track('homepage_resort_search'); X.gaSearch?.(); }
     renderAC(); clearTimeout(tm); tm = setTimeout(() => { renderShell(); renderList(); }, 180);
   });
   q.addEventListener('keydown', e => {
@@ -671,10 +672,10 @@ function bindShell() {
   $('#dq-ac').addEventListener('mousedown', e => e.preventDefault());
   el.addEventListener('change', e => {
     const s = e.target.closest('select[data-f]');
-    if (s) { D.f[s.dataset.f] = s.value; renderList(); return; }
+    if (s) { D.f[s.dataset.f] = s.value; X.gaFilter?.(s.dataset.f, s.value); renderList(); return; }
     if (e.target.id === 'd-sort') { D.sort = e.target.value; renderList(); return; }
     const c = e.target.closest('input[data-cmp]');
-    if (c) { const id = c.dataset.cmp; D.cmp = c.checked ? [...new Set([...D.cmp, id])].slice(0, 4) : D.cmp.filter(x => x !== id); renderList(); }
+    if (c) { const id = c.dataset.cmp, wasEmpty = !D.cmp.length; D.cmp = c.checked ? [...new Set([...D.cmp, id])].slice(0, 4) : D.cmp.filter(x => x !== id); if (c.checked && wasEmpty) X.gaCompareStarted?.(id); renderList(); }
   });
   el.addEventListener('click', e => {
     if (e.target.closest('input[data-cmp], label.dcmp, select, summary, .dhelp p, .dsx-p')) return;

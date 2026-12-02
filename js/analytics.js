@@ -3,7 +3,8 @@
 // coordinates or city names. Every push carries the same keys (null when n/a) so GTM's data model
 // never carries a stale value from an earlier event into the next one.
 const KEYS = ['resort_name', 'resort_id', 'source', 'tab', 'location_type', 'start_preset', 'clothing_category', 'audience', 'day',
-  'forecast_type', 'action', 'section', 'resort_names', 'resort_count', 'item', 'list', 'link_type', 'link_domain', 'page_type'];
+  'forecast_type', 'action', 'section', 'resort_names', 'resort_count', 'item', 'list', 'link_type', 'link_domain', 'page_type',
+  'filter_name', 'filter_value', 'temperature_band'];
 let ctx = { nameOf: () => null, currentId: () => null };
 export function dl(o) {
   try {
@@ -21,8 +22,18 @@ if (typeof window.gtag !== 'function') {
 const curName = () => { const id = ctx.currentId(); return id ? ctx.nameOf(id) || id : null; };
 const once = new Set(); // per page view: scroll interactions fire once per chart
 
-export function selectResort(id, source) { dl({ event: 'select_resort', resort_id: id, resort_name: ctx.nameOf(id) || id, source }); }
-export function resortCompare(ids) { dl({ event: 'resort_compare', resort_names: ids.map(id => ctx.nameOf(id) || id).join(', '), resort_count: ids.length }); }
+export function selectResort(id, source) { dl({ event: 'resort_selected', resort_id: id, resort_name: ctx.nameOf(id) || id, source }); }
+export function resortSearch() { dl({ event: 'resort_search', source: 'search' }); }
+export function resortFilter(name, value) { dl({ event: 'resort_filter_applied', filter_name: name, filter_value: value }); }
+export function resortSaved(id) { dl({ event: 'resort_saved', resort_id: id, resort_name: ctx.nameOf(id) || id }); }
+export function compareStarted(id) { dl({ event: 'resort_compare_started', resort_id: id, resort_name: ctx.nameOf(id) || id, resort_count: 1 }); }
+export function resortCompare(ids) { dl({ event: 'resort_compare_completed', resort_names: ids.map(id => ctx.nameOf(id) || id).join(', '), resort_count: ids.length }); }
+export function resortDetailView(id, type) { dl({ event: 'resort_detail_view', resort_id: id, resort_name: ctx.nameOf(id) || id, page_type: type }); }
+export function forecastViewed() { dl({ event: 'forecast_viewed', resort_name: curName(), resort_id: ctx.currentId() }); }
+export function clothingWidgetViewed(band) { dl({ event: 'clothing_widget_viewed', resort_name: curName(), resort_id: ctx.currentId(), temperature_band: band || null }); }
+export function clothingRecommendationGenerated(band) { dl({ event: 'clothing_recommendation_generated', resort_name: curName(), resort_id: ctx.currentId(), temperature_band: band || null }); }
+export function packingListViewed() { dl({ event: 'packing_list_viewed', resort_name: curName(), resort_id: ctx.currentId() }); }
+export function packingItemChecked(item, checked) { dl({ event: 'packing_item_checked', resort_name: curName(), resort_id: ctx.currentId(), item, action: checked ? 'check' : 'uncheck' }); }
 export function forecast(type, action) { dl({ event: 'forecast_interaction', resort_name: curName(), forecast_type: type, action }); }
 export function gear(item, list, action) { dl({ event: 'gear_recommendation_click', resort_name: curName(), item, list, action }); }
 export function tabChange(tab) { dl({ event: 'tab_change', tab }); }
@@ -65,20 +76,27 @@ export function initAnalytics(c) {
     if (!/^https?:$/.test(u.protocol) || u.host === location.host) return;
     const card = a.closest('[data-id], [data-alt]');
     const id = ctx.currentId() || card?.dataset.id || card?.dataset.alt || null;
-    dl({ event: 'external_link_click', resort_name: id ? ctx.nameOf(id) || id : null, resort_id: id, link_type: linkType(a, u), link_domain: host(u.hostname) });
+    const lt = linkType(a, u);
+    if (lt === 'webcam' || lt === 'live_stream') dl({ event: 'camera_opened', resort_name: id ? ctx.nameOf(id) || id : null, resort_id: id, link_type: lt, link_domain: host(u.hostname) });
+    dl({ event: 'external_link_click', resort_name: id ? ctx.nameOf(id) || id : null, resort_id: id, link_type: lt, link_domain: host(u.hostname) });
   };
   document.addEventListener('click', onLink, true);
   document.addEventListener('auxclick', e => { if (e.button === 1) onLink(e); }, true);
   document.addEventListener('click', e => {
     const t = e.target; if (!t.closest) return;
     // in-page live stream embed
-    if (t.closest('.yt[data-yt]') && !t.closest('.yt iframe')) dl({ event: 'external_link_click', resort_name: curName(), resort_id: ctx.currentId(), link_type: 'live_stream', link_domain: 'youtube-nocookie.com', action: 'embed_play' });
-    // snow conditions
+    if (t.closest('.yt[data-yt]') && !t.closest('.yt iframe')) {
+      dl({ event: 'camera_opened', resort_name: curName(), resort_id: ctx.currentId(), link_type: 'live_stream', link_domain: 'youtube-nocookie.com' });
+      dl({ event: 'external_link_click', resort_name: curName(), resort_id: ctx.currentId(), link_type: 'live_stream', link_domain: 'youtube-nocookie.com', action: 'embed_play' });
+    }
+    // snow conditions: snowfall tiles vs terrain tiles
     const tile = t.closest('#mtn-now .tiles .tile, #b-mtn .tiles .tile');
-    if (tile) { const i = [...tile.parentElement.children].indexOf(tile); dl({ event: 'snow_conditions_click', resort_name: curName(), section: SEC_TILES[i] || 'other' }); }
+    if (tile) { const i = [...tile.parentElement.children].indexOf(tile); const s = SEC_TILES[i] || 'other'; dl({ event: ['lifts', 'runs', 'terrain'].includes(s) ? 'terrain_status_viewed' : 'snowfall_detail_viewed', resort_name: curName(), resort_id: ctx.currentId(), section: s }); }
     const it = t.closest('#intel .itile');
-    if (it) { const i = [...it.parentElement.children].indexOf(it); dl({ event: 'snow_conditions_click', resort_name: curName(), section: SEC_ITILES[i] || 'other' }); }
-    if (t.closest('#intel .sbars')) dl({ event: 'snow_conditions_click', resort_name: curName(), section: 'snow_chart' });
+    if (it) { const i = [...it.parentElement.children].indexOf(it); const s = SEC_ITILES[i] || 'other'; dl({ event: ['lifts', 'runs', 'terrain', 'season_status', 'lift_hours'].includes(s) ? 'terrain_status_viewed' : 'snowfall_detail_viewed', resort_name: curName(), resort_id: ctx.currentId(), section: s }); }
+    if (t.closest('#intel .sbars')) dl({ event: 'snowfall_detail_viewed', resort_name: curName(), resort_id: ctx.currentId(), section: 'snow_chart' });
+    // road conditions: expanding a road-segment row
+    if (t.closest('#roads summary')) { const k = 'road:' + (ctx.currentId() || ''); if (!once.has(k)) { once.add(k); dl({ event: 'road_conditions_viewed', resort_name: curName(), resort_id: ctx.currentId() }); } }
     // forecast
     const fc = t.closest('[data-fc]'); if (fc && !t.closest('summary')) forecast(fc.dataset.fc, 'click');
     const sum = t.closest('summary');
@@ -91,9 +109,9 @@ export function initAnalytics(c) {
     const wx = t.closest('[data-wexp]');
     if (wx) {
       const card = wx.closest('[data-day]'), col = wx.closest('[data-aud]');
-      if (wx.getAttribute('aria-expanded') !== 'true') dl({ event: 'what_to_wear_expand', resort_name: curName(), clothing_category: wx.dataset.wexp, audience: col?.dataset.aud || null, day: card?.dataset.day || null });
+      if (wx.getAttribute('aria-expanded') !== 'true') dl({ event: 'clothing_item_expanded', resort_name: curName(), resort_id: ctx.currentId(), clothing_category: wx.dataset.wexp, audience: col?.dataset.aud || null, day: card?.dataset.day || null });
     }
-    const chip = t.closest('#wear .wi[data-k]');
+    const chip = t.closest('.wi[data-k]');
     if (chip) gear(chip.dataset.k.replace(/^[wn]_/, ''), 'what_to_wear', 'click');
   });
   // first horizontal scroll of a forecast chart

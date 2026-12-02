@@ -7,14 +7,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads } from './core.js?v=c9123ccf69';
-import { STR, PACK_DEFAULT } from './i18n.js?v=c9123ccf69';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=c9123ccf69';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, gear, startSet, pageView } from './analytics.js?v=c9123ccf69';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=c9123ccf69';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=c9123ccf69';
-import { wearCard } from './wear.js?v=c9123ccf69';
-import { loadParking, renderParking } from './parking.js?v=c9123ccf69';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor } from './core.js?v=f00e2ccb3b';
+import { STR, PACK_DEFAULT } from './i18n.js?v=f00e2ccb3b';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=f00e2ccb3b';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=f00e2ccb3b';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=f00e2ccb3b';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=f00e2ccb3b';
+import { wearCard } from './wear.js?v=f00e2ccb3b';
+import { loadParking, renderParking } from './parking.js?v=f00e2ccb3b';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -599,7 +599,7 @@ function reasonText(x) {
   // chain titles must not fall through to this branch.
   if (x.kind === 'chain' && (x.ev?.src === 'wa' || x.ev?.src === 'or')) return t('r_chain_pnw', ev);
   switch (x.key) {
-    case 'r_heavy_snow': case 'r_snow_ok': return t(x.key, fmt.snow(x.val, u));
+    case 'r_heavy_snow': case 'r_heavy_snow_co': case 'r_snow_ok': return t(x.key, fmt.snow(x.val, u));
     case 'r_wind': case 'r_wind_ok': return t(x.key, fmt.wind(x.val, u));
     case 'r_cold': return t(x.key, fmt.temp(x.val, u));
     case 'r_vis_low': case 'r_vis_some': case 'r_vis_ok': return t(x.key, fmt.vis(x.val, u));
@@ -1256,7 +1256,7 @@ function bindPack() {
     if (e.target.type !== 'checkbox') return;
     const id = e.target.closest('li').dataset.id; const items = packItems();
     const it = items.find(x => x.id === id); if (it) it.done = e.target.checked; LS.set('pack', items); renderPack();
-    if (it) gear(it.def != null && PACK_DEFAULT[it.def] ? PACK_DEFAULT[it.def].en : 'custom_item', 'packing', e.target.checked ? 'check' : 'uncheck'); // never the user's own text
+    if (it) packingItemChecked(it.def != null && PACK_DEFAULT[it.def] ? PACK_DEFAULT[it.def].en : 'custom_item', e.target.checked); // never the user's own text
   });
   body.addEventListener('click', e => {
     if (e.target.classList.contains('x')) { const id = e.target.closest('li').dataset.id; LS.set('pack', packItems().filter(x => x.id !== id)); renderPack(); }
@@ -1366,6 +1366,10 @@ async function showDash(id) {
     renderAll();
     loadWxGroups(otherWxGroups()); // the other resorts' forecasts for the cards and the outlook, after the page is up
   } else { syncWx(); renderAll(); routeAll().catch(() => {}); ensureWx(); }
+  // Phase 1 analytics: section views, once per dashboard view (showDash runs once per navigation).
+  const d0 = daysFor(resort())?.[0];
+  if (d0) { const band = outfitFor(d0).band; forecastViewed(); clothingWidgetViewed(band); clothingRecommendationGenerated(band); }
+  packingListViewed();
 }
 /** Route from the URL (?resort=<id|name>); push=true adds a history entry. */
 async function route(push) {
@@ -1373,8 +1377,8 @@ async function route(push) {
   const full = q && state.cfg.resorts.find(r => r.id === q);
   const cr = !full && q ? resolveResort(q) : null;
   window.scrollTo(0, 0);
-  if (full || cr?.detail === 'full') { const id = full ? full.id : cr.id; resetStartForResort(full || cr); addRecent(id); await showDash(id); pageView('resort_full', id); }
-  else if (cr) { resetStartForResort(cr); addRecent(cr.id); setBodyView('basic'); safe('nav', renderChrome); await showBasic(cr.id); pageView('resort_basic', cr.id); }
+  if (full || cr?.detail === 'full') { const id = full ? full.id : cr.id; resetStartForResort(full || cr); addRecent(id); await showDash(id); pageView('resort_full', id); resortDetailView(id, 'resort_full'); }
+  else if (cr) { resetStartForResort(cr); addRecent(cr.id); setBodyView('basic'); safe('nav', renderChrome); await showBasic(cr.id); pageView('resort_basic', cr.id); resortDetailView(cr.id, 'resort_basic'); }
   else if (new URLSearchParams(location.search).has('plan')) { setBodyView('plan'); safe('nav', renderChrome); safe('plan', renderPlan); pageView('plan'); }
   else { setBodyView('disc'); safe('nav', renderChrome); renderDiscover(); pageView('home'); }
 }
@@ -1404,7 +1408,7 @@ function goHome() {
   // Alternate gateways (Nov 2026): resort().altGateway offers a second airport where the catalog sets one (Targhee→JAC, Taos→ABQ).
   try { if ($('#start')) state.startUI = mountStartUI($('#start'), { cfg: state.cfg, t, L, getStart: () => state.start, getRegion: () => resort().region, getGateway: () => resort().gateway, getAltGateway: () => resort().altGateway, onChange: setStart }); }
   catch (e) { console.warn('[ski] start UI failed:', e); }
-  initDiscover({ compare: resortCompare, forecast, state, L, t, ui: UI, roadCheck, roadCount, reasonText, getJson, track, loadLeaflet, getStart: () => state.start, setStart, open: openResort, loadRoads: async () => { if (!state.roads.data) { try { await loadServer(); } catch {} } return state.roads; }, home: goHome, plan: openPlan, view: () => state.view });
+  initDiscover({ compare: resortCompare, forecast, gaSearch: resortSearch, gaFilter: resortFilter, gaSaved: resortSaved, gaCompareStarted: compareStarted, state, L, t, ui: UI, roadCheck, roadCount, reasonText, getJson, track, loadLeaflet, getStart: () => state.start, setStart, open: openResort, loadRoads: async () => { if (!state.roads.data) { try { await loadServer(); } catch {} } return state.roads; }, home: goHome, plan: openPlan, view: () => state.view });
   try { bind(); } catch (e) { console.warn('[ski] bind failed:', e); }
   document.querySelector('.brand')?.addEventListener('click', e => { e.preventDefault(); goHome(); });
   $$('#dash-back').addEventListener('click', e => { e.preventDefault(); goHome(); });
