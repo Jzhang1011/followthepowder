@@ -25,6 +25,7 @@ button{font-family:inherit}
 .top{background:var(--navy);color:#fff;position:-webkit-sticky;position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top)}
 .top-row{display:flex;align-items:center;gap:14px;height:56px}
 .brand,.brand:visited,.brand:hover{color:#fff;text-decoration:none;display:flex;gap:8px;align-items:center;font-size:17px;letter-spacing:-.01em;flex:none}
+.brand .logo{width:32px;height:32px;display:block;flex:none}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{color:#c5d3e2;text-decoration:none;font-size:13.5px;font-weight:500;padding:8px 11px;border-radius:10px;white-space:nowrap}
@@ -689,6 +690,7 @@ button.ln span{display:inline-block;transition:transform .15s} button.ln[aria-ex
   .top-row{gap:8px}
   .top .wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
   .top .brand{flex:1 1 auto;min-width:0;font-size:17px}
+  .top .brand .logo{width:28px;height:28px}
   .top .brand b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mnav{display:flex;flex-direction:column;gap:2px;padding:2px 0 14px}
   .mnav[hidden]{display:none}
