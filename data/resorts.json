@@ -6338,8 +6338,11 @@
     "image": "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/collins_dtc.jpg"
    }
   ],
-  "intel": null,
-  "intelFrom": "catalog",
+  "intel": {
+   "provider": "alta",
+   "page": "https://www.alta.com/lift-terrain-status",
+   "weatherPage": "https://www.alta.com/weather"
+  },
   "parking": {
    "lat": 40.58083,
    "lon": -111.63722
@@ -9103,8 +9106,10 @@
      "image": "https://copyrighted.seejh.com/tetonvalley/tetonvalley.jpg"
     }
    ],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "grand-targhee",
+    "page": "https://www.grandtarghee.com/mountain/reports-hours/mountain-report"
+   },
    "photo": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Grand_Targhee_Ski_Resort%2C_February_2021.jpg/960px-Grand_Targhee_Ski_Resort%2C_February_2021.jpg",
     "credit": "Richardmouser",

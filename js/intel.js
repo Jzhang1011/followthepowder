@@ -8,10 +8,12 @@
 //   powdr      - POWDR "dor" API (api.<resort>.com/api/v1), server-side (CORS-restricted).
 //   abasin     - arapahoebasin.com server-rendered header widget + operating-hours page.
 //   snowbasin  - snowbasin.com server-rendered mountain report.
+//   grand-targhee - grandtarghee.com server-rendered mountain report.
+//   alta       - alta.com embedded liftStatus + conditions JSON (two pages).
 
 const IN = v => { const n = parseFloat(v); return Number.isFinite(n) ? n * 2.54 : null; };
 const NUM = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
-const ENT = { nbsp: ' ', amp: '&', ndash: '–', mdash: '—', ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’', hellip: '…', deg: '°' };
+const ENT = { nbsp: ' ', amp: '&', quot: '"', ndash: '–', mdash: '—', ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’', hellip: '…', deg: '°' };
 const strip = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&(#\d+|[a-z]+);/gi, (_, e) => e[0] === '#' ? String.fromCodePoint(+e.slice(1)) : (ENT[e.toLowerCase()] ?? `&${e};`)).replace(/\s+/g, ' ').trim();
 const blank = v => v == null || v === '' || v === '--';
 const pct = (a, b) => (a != null && b) ? Math.round(a / b * 100) : null;
@@ -148,14 +150,34 @@ export async function fetchAbasin(cfg, tz, getText) {
 
 /* ---------- Snowbasin (server-rendered HTML) — Node only ---------- */
 const MON3 = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
-/** "Dec 02 5:37 AM" in the resort tz -> ISO (offset via Intl, so DST is handled). */
-function tzIso(tz, mon, day, hh, mm) {
-  const year = Number(new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric' }).format(new Date()));
-  const guess = Date.UTC(year, mon, day, hh, mm);
+/** A local date-time in the resort tz -> ISO (offset via Intl, so DST is handled). */
+function tzDateIso(tz, y, mo, d, hh, mm) {
+  const guess = Date.UTC(y, mo, d, hh, mm);
   const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(guess));
   const get = t => Number(parts.find(p => p.type === t).value);
   const asUTC = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour') % 24, get('minute'), get('second'));
   return new Date(guess - (asUTC - guess)).toISOString();
+}
+/** "Dec 02 5:37 AM" in the resort tz -> ISO (year = this year in that tz). */
+function tzIso(tz, mon, day, hh, mm) {
+  const year = Number(new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric' }).format(new Date()));
+  return tzDateIso(tz, year, mon, day, hh, mm);
+}
+/** Extract the JSON object after `"key":` in raw HTML (string-aware brace match). */
+function extractJsonObject(html, key) {
+  const i = html.indexOf(`"${key}":`);
+  if (i < 0) return null;
+  let j = html.indexOf('{', i);
+  if (j < 0) return null;
+  let depth = 0, inStr = false, esc = false;
+  for (let k = j; k < html.length; k++) {
+    const c = html[k];
+    if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+    if (c === '"') { inStr = true; continue; }
+    if (c === '{') depth++;
+    else if (c === '}') { depth--; if (!depth) return JSON.parse(html.slice(j, k + 1)); }
+  }
+  return null;
 }
 
 export async function fetchSnowbasin(cfg, tz, getText) {
@@ -183,6 +205,67 @@ export async function fetchSnowbasin(cfg, tz, getText) {
   return out;
 }
 
+/* ---------- Grand Targhee (server-rendered HTML) — Node only ---------- */
+export async function fetchGrandTarghee(cfg, tz, getText) {
+  const out = empty({ name: 'grandtarghee.com mountain report', url: cfg.page });
+  const h = await getText(cfg.page);
+  const text = strip(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' '));
+  const m = re => { const x = text.match(re); return x ? x.slice(1) : null; };
+  const lifts = m(/(\d+)\s*of\s*(\d+)\s*Lifts/i), trails = m(/(\d+)\s*of\s*(\d+)\s*Runs/i);
+  const s24 = m(/24\s*HR\s+(\d+(?:\.\d+)?)[”"]/i), s48 = m(/48\s*HR\s+(\d+(?:\.\d+)?)[”"]/i);
+  const base = m(/Base Depth\s+(\d+(?:\.\d+)?)[”"]/i), season = m(/Season\s+(\d+(?:\.\d+)?)[”"]/i);
+  const snap = m(/Current snapshot:\s*(\d{1,2}):(\d{2})\s*([ap])m\s*MST/i);
+  if (!lifts && !trails && !s24) throw new Error('Grand Targhee report markup not found');
+  out.ok = true;
+  // Snapshot time is today in the resort tz.
+  if (snap) {
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+    const mo = Number(parts.find(p => p.type === 'month').value) - 1, day = Number(parts.find(p => p.type === 'day').value);
+    out.asOf = tzIso(tz, mo, day, (+snap[0] % 12) + (snap[2].toLowerCase() === 'p' ? 12 : 0), +snap[1]);
+  }
+  out.lifts = lifts ? { open: +lifts[0], total: +lifts[1] } : null;
+  out.trails = trails ? { open: +trails[0], total: +trails[1] } : null;
+  out.status = out.lifts ? (out.lifts.open > 0 ? 'open' : 'closed') : null;
+  out.terrain = trails ? { pct: pct(+trails[0], +trails[1]) } : null;
+  out.baseCm = base ? IN(base[0]) : null;
+  out.snow = { h24: s24 ? IN(s24[0]) : null, h48: s48 ? IN(s48[0]) : null, d7: null, season: season ? IN(season[0]) : null };
+  const span = spanOf([...text.matchAll(/(\d{1,2}:\d{2}\s*[ap]m)\s*-\s*(\d{1,2}:\d{2}\s*[ap]m)/gi)].map(x => [parseClock(x[1]), parseClock(x[2])]));
+  if (span) out.hours = { ...span, scheduled: out.status !== 'open' };
+  return out;
+}
+
+/* ---------- Alta (embedded liftStatus + conditions JSON) — Node only ---------- */
+export async function fetchAlta(cfg, tz, getText) {
+  const out = empty({ name: 'alta.com lift & terrain status', url: cfg.page });
+  const h = await getText(cfg.page);
+  const ls = extractJsonObject(h, 'liftStatus');
+  if (!ls || !Array.isArray(ls.lifts)) throw new Error('Alta lift status markup not found');
+  const lifts = ls.lifts;
+  const runs = {};
+  for (const L of lifts) for (const r of (L.runs || [])) runs[r.id] = r;
+  const openL = lifts.filter(L => L.open);
+  const runList = Object.values(runs), openR = runList.filter(r => r.open);
+  out.ok = true;
+  out.lifts = lifts.length ? { open: openL.length, total: lifts.length } : null;
+  out.trails = runList.length ? { open: openR.length, total: runList.length } : null;
+  out.status = out.lifts ? (out.lifts.open > 0 ? 'open' : 'closed') : null;
+  out.terrain = out.trails ? { pct: pct(out.trails.open, out.trails.total) } : null;
+  const span = spanOf((openL.length ? openL : lifts).map(L => [parseClock(L.opening_at_formatted), parseClock(L.closing_at_formatted)]));
+  if (span) out.hours = { ...span, scheduled: out.status !== 'open' };
+  // Snow + base come from the embedded conditions JSON on the weather page.
+  try {
+    const w = await getText(cfg.weatherPage);
+    const c = extractJsonObject(w, 'conditions');
+    if (c) {
+      const dt = String(c.dated_at || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
+      if (dt) out.asOf = tzDateIso(tz, +dt[1], +dt[2] - 1, +dt[3], +dt[4], +dt[5]);
+      out.baseCm = c.base_depth != null ? IN(c.base_depth) : null;
+      out.snow = { h24: c.last24 != null ? IN(c.last24) : null, h48: null, d7: null, season: c.year_to_date != null ? IN(c.year_to_date) : null };
+    }
+  } catch { /* snow stays null */ }
+  return out;
+}
+
 /** Node-side: fetch every resort's intel. */
 export async function fetchAllIntel(cfg, { getJson, getText }) {
   const res = {};
@@ -194,6 +277,8 @@ export async function fetchAllIntel(cfg, { getJson, getText }) {
       else if (c.provider === 'powdr') res[r.id] = await fetchPowdr(c, tz, getJson);
       else if (c.provider === 'abasin') res[r.id] = await fetchAbasin(c, tz, getText);
       else if (c.provider === 'snowbasin') res[r.id] = await fetchSnowbasin(c, tz, getText);
+      else if (c.provider === 'grand-targhee') res[r.id] = await fetchGrandTarghee(c, tz, getText);
+      else if (c.provider === 'alta') res[r.id] = await fetchAlta(c, tz, getText);
       res[r.id].fetchedAt = new Date().toISOString();
     } catch (e) {
       res[r.id] = { ...empty({ name: c.provider, url: c.page }), error: String(e.message || e) };
