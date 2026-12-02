@@ -333,6 +333,12 @@
    "url": "https://www.beavercreek.com/",
    "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Beaver_Creek_Resort",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Beaver_Creek_Resort_I_%2832899538373%29.jpg/960px-Beaver_Creek_Resort_I_%2832899538373%29.jpg",
+    "credit": "Joe Lin from New York, NY, USA",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beaver_Creek_Resort_I_(32899538373).jpg"
+   },
    "report": {
     "p": "vail",
     "host": "www.beavercreek.com",
@@ -562,7 +568,13 @@
    "tz": "America/Denver",
    "url": "https://www.alta.com/",
    "detail": "full",
-   "src": "https://en.wikipedia.org/wiki/Alta_Ski_Area"
+   "src": "https://en.wikipedia.org/wiki/Alta_Ski_Area",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Alta_Baldy_Chutes.JPG/960px-Alta_Baldy_Chutes.JPG",
+    "credit": "Baileypalblue",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Alta_Baldy_Chutes.JPG"
+   }
   },
   {
    "id": "snowbird",
@@ -584,6 +596,12 @@
    "url": "https://www.snowbird.com/",
    "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Snowbird,_Utah",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Snowbird_Tram_at_Hidden_Peak.jpg/960px-Snowbird_Tram_at_Hidden_Peak.jpg",
+    "credit": "VeggieGarden",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Snowbird_Tram_at_Hidden_Peak.jpg"
+   },
    "report": {
     "p": "powdr",
     "api": "https://api.snowbird.com/api/v1",
@@ -642,6 +660,12 @@
    "url": "https://www.solitudemountain.com/",
    "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Solitude_Mountain_Resort",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Solitude_Mountain_Resort_Honeycomb_Canyon.JPG/960px-Solitude_Mountain_Resort_Honeycomb_Canyon.JPG",
+    "credit": "Baileypalblue",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Solitude_Mountain_Resort_Honeycomb_Canyon.JPG"
+   },
    "report": {
     "p": "mtnpowder",
     "ids": [
@@ -764,7 +788,13 @@
    "tz": "America/Denver",
    "url": "https://powdermountain.com/",
    "detail": "full",
-   "src": "https://en.wikipedia.org/wiki/Powder_Mountain"
+   "src": "https://en.wikipedia.org/wiki/Powder_Mountain",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Powder_Mountain_Paradise_Lift.JPG/960px-Powder_Mountain_Paradise_Lift.JPG",
+    "credit": "Baileypalblue",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Powder_Mountain_Paradise_Lift.JPG"
+   }
   },
   {
    "id": "sundance",
@@ -854,6 +884,12 @@
    "url": "https://www.mammothmountain.com/",
    "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Mammoth_Mountain_Resort",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Mammoth_Mountain_Ski_Area.jpg/960px-Mammoth_Mountain_Ski_Area.jpg",
+    "credit": "Plane777",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Mammoth_Mountain_Ski_Area.jpg"
+   },
    "report": {
     "p": "mtnpowder",
     "ids": [
@@ -918,6 +954,12 @@
    "url": "https://www.bigbearmountainresort.com/",
    "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Bear_Mountain_(ski_area)",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Snow_Summit_Ski_Resort.jpg/960px-Snow_Summit_Ski_Resort.jpg",
+    "credit": "Doc Searls from Santa Barbara, USA",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Snow_Summit_Ski_Resort.jpg"
+   },
    "report": {
     "p": "mtnpowder",
     "ids": [
@@ -1005,6 +1047,12 @@
    "url": "https://www.skiheavenly.com/",
    "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Heavenly_Mountain_Resort",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Gunbarrel-Heavenly.jpg/960px-Gunbarrel-Heavenly.jpg",
+    "credit": "Constantine Kulikovsky",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gunbarrel-Heavenly.jpg"
+   },
    "report": {
     "p": "vail",
     "host": "www.skiheavenly.com",
@@ -1069,6 +1117,12 @@
    "url": "https://www.kirkwood.com/",
    "detail": "full",
    "src": "https://en.wikipedia.org/wiki/Kirkwood_Mountain_Resort",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Snowboarder_and_skier_from_a_ski_lift%2C_Kirkwood%2C_California%2C_2009.jpeg/960px-Snowboarder_and_skier_from_a_ski_lift%2C_Kirkwood%2C_California%2C_2009.jpeg",
+    "credit": "glenngould",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Snowboarder_and_skier_from_a_ski_lift,_Kirkwood,_California,_2009.jpeg"
+   },
    "report": {
     "p": "vail",
     "host": "www.kirkwood.com",
