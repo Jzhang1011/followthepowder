@@ -3,10 +3,10 @@
 // splitOpenMeteo / dailyRows), the recommendation rules in core.js outfitFor, and the
 // shared card renderer in js/wear.js. No duplicated weather or recommendation code.
 import './site.js';
-import { lang, units, t } from './site.js?v=4610923dd0';
-import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor } from './core.js?v=4610923dd0';
-import { wearCard, bindWearExpand } from './wear.js?v=4610923dd0';
-import { initAnalytics, selectResort, clothingWidgetViewed, clothingRecommendationGenerated } from './analytics.js?v=4610923dd0';
+import { lang, units, t } from './site.js?v=2a36986305';
+import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl } from './core.js?v=2a36986305';
+import { wearCard, bindWearExpand } from './wear.js?v=2a36986305';
+import { initAnalytics, selectResort, clothingWidgetViewed, clothingRecommendationGenerated } from './analytics.js?v=2a36986305';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -36,7 +36,7 @@ function render() {
   const inp = $('#wp-input'); if (inp) inp.placeholder = t('wp_pick_ph');
   $('#wp-name').textContent = resort.name;
   $('#wp-meta').textContent = `${resort.city}, ${resort.state} · ${fmt.elevRange(resort.baseElevM, resort.summitElevM, u)}`;
-  $('#wp-dash').href = `/?resort=${encodeURIComponent(resort.id)}`;
+  $('#wp-dash').href = resortUrl(resort.id);
   if (!days) { el.innerHTML = `<p class="muted">${esc(t('wp_loading'))}</p>`; return; }
   el.innerHTML = `<div class="scroll"><div class="wtrack">${days.slice(0, 7).map((d, i) => wearCard(d, i, { t, fmt, u, dayLabel })).join('')}</div></div>`;
   // Phase 1 analytics: widget view + recommendation generation, once per resort forecast.

@@ -11,12 +11,12 @@
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Follow the Powder</title>
-  <meta name="description" content="Follow the Powder: find a ski resort and check today's conditions. Search 75+ North American resorts (Ikon, Epic and more): new and forecast snow, resort-reported base depth, terrain open and lifts, favorites, map and a transparent ski-day score. Full go / no-go dashboards for 47 resorts across Colorado, Utah, California and the Northeast." />
+  <meta name="description" content="Follow the Powder: find a ski resort and check today's conditions. Search 77 North American resorts (Ikon, Epic and more): new and forecast snow, resort-reported base depth, terrain open and lifts, favorites, map and a transparent ski-day score. Full go / no-go dashboards for all 77 resorts." />
   <link rel="canonical" href="https://followthepowder.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Follow the Powder" />
   <meta property="og:title" content="Follow the Powder" />
-  <meta property="og:description" content="Find your next great ski day. Today's snow, base depth and terrain open for 75+ North American resorts." />
+  <meta property="og:description" content="Find your next great ski day. Today's snow, base depth and terrain open for 77 North American resorts." />
   <meta property="og:url" content="https://followthepowder.com/" />
   <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#14283F" />
@@ -25,13 +25,13 @@
   <link rel="icon" href="img/favicon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
   <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/ski.css?v=4610923dd0" /></head>
+  <link rel="stylesheet" href="css/ski.css?v=2a36986305" /></head>
 <body>
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQH2HB5M"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
-  <script>document.body.className = 'v-' + (/[?&]resort=/.test(location.search) ? 'dash' : /[?&]plan\b/.test(location.search) ? 'plan' : 'disc');</script>
+  <script>document.body.className = 'v-' + (/^\/resorts\//.test(location.pathname) || /[?&]resort=/.test(location.search) ? 'dash' : /[?&]plan\b/.test(location.search) ? 'plan' : 'disc');</script>
   <header class="top">
     <div class="wrap top-row">
       <a class="brand" href="./"><img class="logo" src="img/logo.svg" width="32" height="32" alt="" aria-hidden="true"><b data-i18n="title">Follow the Powder</b></a>
@@ -128,7 +128,7 @@
   </div>
 
   <nav class="bnav" id="bnav" aria-label="Sections"></nav>
-  <script type="module" src="js/app.js?v=4610923dd0"></script>
+  <script type="module" src="js/app.js?v=2a36986305"></script>
   <script nomodule>document.getElementById('verdict').innerHTML='<p style="padding:16px">This browser is too old for Follow the Powder. Please update iOS / your browser.</p>';</script>  <script>
     // Safety net: if the app has not started after 12 s (blocked script, network or a JS error), say so instead of a blank page.
     setTimeout(function () {

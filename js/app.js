@@ -7,14 +7,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor } from './core.js?v=4610923dd0';
-import { STR, PACK_DEFAULT } from './i18n.js?v=4610923dd0';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=4610923dd0';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=4610923dd0';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=4610923dd0';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=4610923dd0';
-import { wearCard } from './wear.js?v=4610923dd0';
-import { loadParking, renderParking } from './parking.js?v=4610923dd0';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl } from './core.js?v=2a36986305';
+import { STR, PACK_DEFAULT } from './i18n.js?v=2a36986305';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=2a36986305';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=2a36986305';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=2a36986305';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=2a36986305';
+import { wearCard } from './wear.js?v=2a36986305';
+import { loadParking, renderParking } from './parking.js?v=2a36986305';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -1320,7 +1320,7 @@ function bind() {
   $('#btn-refresh').onclick = () => { if (state.view === 'dash') refresh(); else { const b = $('#btn-refresh'); b.classList.add('spin'); loadConditions(true).finally(() => { b.classList.remove('spin'); renderView(); }); } };
   document.addEventListener('click', e => {
     const rc = e.target.closest('[data-resort]');
-    if (rc && (!e.target.closest('details') || e.target.closest('.omore'))) { state.resort = rc.dataset.resort; LS.set('resort', state.resort); track('resort_select', state.resort); selectResort(state.resort, 'card'); resetStartForResort(resort()); try { addRecent(state.resort); history.replaceState({ resort: state.resort }, '', `?resort=${encodeURIComponent(state.resort)}`); } catch {} syncWx(); renderAll(); routeAll(); if (state.view === 'dash') ensureWx(); if (rc.classList.contains('orow') || rc.classList.contains('rcard')) $('#verdict').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (rc && (!e.target.closest('details') || e.target.closest('.omore'))) { state.resort = rc.dataset.resort; LS.set('resort', state.resort); track('resort_select', state.resort); selectResort(state.resort, 'card'); resetStartForResort(resort()); try { addRecent(state.resort); history.replaceState({ resort: state.resort }, '', resortUrl(state.resort)); } catch {} syncWx(); renderAll(); routeAll(); if (state.view === 'dash') ensureWx(); if (rc.classList.contains('orow') || rc.classList.contains('rcard')) $('#verdict').scrollIntoView({ behavior: 'smooth' }); return; }
     const b = e.target.closest('.seg-ctl button');
     if (b && !b.closest('#basic')) { if (b.parentElement.dataset.ctl === 'point') { state.point = b.dataset.v; LS.set('point', state.point); forecast('summit_base', b.dataset.v); } renderWeather(); return; }
     const wx = e.target.closest('[data-wexp]');
@@ -1371,9 +1371,9 @@ async function showDash(id) {
   if (d0) { const band = outfitFor(d0).band; forecastViewed(); clothingWidgetViewed(band); clothingRecommendationGenerated(band); }
   packingListViewed();
 }
-/** Route from the URL (?resort=<id|name>); push=true adds a history entry. */
+/** Route from the URL (/resorts/<slug>/ or ?resort=<id|name>); push=true adds a history entry. */
 async function route(push) {
-  const q = new URLSearchParams(location.search).get('resort');
+  const q = resortFromUrl();
   const full = q && state.cfg.resorts.find(r => r.id === q);
   const cr = !full && q ? resolveResort(q) : null;
   window.scrollTo(0, 0);
@@ -1384,7 +1384,7 @@ async function route(push) {
 }
 function openResort(id, source = 'card') {
   track('resort_select', id); selectResort(id, source);
-  try { history.pushState({ resort: id }, '', `?resort=${encodeURIComponent(id)}`); } catch { location.search = `?resort=${encodeURIComponent(id)}`; return; }
+  try { history.pushState({ resort: id }, '', resortUrl(id)); } catch { location.href = resortUrl(id); return; }
   route();
 }
 function openPlan() {
@@ -1393,7 +1393,7 @@ function openPlan() {
   route();
 }
 function goHome() {
-  try { history.pushState({}, '', location.pathname); } catch {}
+  try { history.pushState({}, '', '/'); } catch {}
   route();
 }
 
@@ -1401,7 +1401,7 @@ function goHome() {
   try { state.cfg = await getJson(`data/resorts.json?v=${Math.floor(Date.now() / 600000)}`); }
   catch { window.__skiReady = true; $$('#verdict').innerHTML = `<div class="why"><p>${esc(t('unavailable'))}: resorts.json · <a href="" onclick="location.reload();return false">↻</a></p></div>`; return; }
   if (!state.cfg.resorts.some(r => r.id === state.resort)) state.resort = state.cfg.resorts[0].id;
-  initAnalytics({ nameOf, currentId: () => (state.view === 'dash' || state.view === 'basic') ? new URLSearchParams(location.search).get('resort') : null });
+  initAnalytics({ nameOf, currentId: () => (state.view === 'dash' || state.view === 'basic') ? resortFromUrl() : null });
   try { state.start = loadStart(state.cfg, resort()); } catch { state.start = { ...state.cfg.trip.origin, kind: 'preset' }; }
   state.manualStart = hasManualStart();
   if (!state.manualStart) autoLocate({ api: API, onUpdate: setStart, shouldStop: () => state.manualStart }).catch(() => {});
@@ -1414,7 +1414,7 @@ function goHome() {
   $$('#dash-back').addEventListener('click', e => { e.preventDefault(); goHome(); });
   window.addEventListener('popstate', () => route());
   safe('nav', renderChrome);
-  const q = new URLSearchParams(location.search).get('resort');
+  const q = resortFromUrl();
   const isFull = q && state.cfg.resorts.some(r => r.id === q);
   if (q) selectResort(q, 'url');
   // Discovery needs the catalog; the full dashboard can start without it.

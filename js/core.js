@@ -3,6 +3,10 @@
 
 export const EVENT_CLASSES = ['chainLaws', 'roadClosures', 'roadReports', 'winterDriving'];
 
+/* ---------------- Clean resort URLs (SEO) ---------------- */
+// Canonical resort page: /resorts/<id>/ (the site Worker serves index.html with per-resort meta there).
+export const resortUrl = id => `/resorts/${encodeURIComponent(id)}/`;
+
 /* ---------------- Weather (Open-Meteo) ---------------- */
 
 const HOURLY = ['temperature_2m', 'apparent_temperature', 'precipitation', 'rain', 'showers', 'snowfall',

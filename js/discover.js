@@ -1,10 +1,10 @@
 // Resort discovery (default home) + basic resort view for catalog resorts without a full dashboard.
 // Data: data/catalog.json (static, verified) + api/catalog-conditions.json (Open-Meteo model, refreshed hourly by
 // the ski-data Worker; resort-published base depth / terrain open / lifts / 24 h snow where Follow the Powder reads a public feed) + api/forecast.json?r=<id> (basic view).
-import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode } from './core.js?v=4610923dd0';
-import { STR } from './i18n.js?v=4610923dd0';
-import { getRoute, getTable } from './start.js?v=4610923dd0';
-import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=4610923dd0';
+import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl } from './core.js?v=2a36986305';
+import { STR } from './i18n.js?v=2a36986305';
+import { getRoute, getTable } from './start.js?v=2a36986305';
+import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=2a36986305';
 
 const S = {
   en: {
@@ -282,6 +282,16 @@ export function resolveResort(v) {
   const n = norm(v);
   return D.cat.resorts.find(r => norm(r.name) === n || r.aliases.some(a => norm(a) === n)) || null;
 }
+/** Read the resort from the URL: clean /resorts/<slug>/ first, then the ?resort= fallback. */
+export function resortFromUrl() {
+  const m = location.pathname.match(/^\/resorts\/([A-Za-z0-9-]+)\/?$/);
+  if (m) {
+    const slug = decodeURIComponent(m[1]);
+    if (D.cat) { const r = resolveResort(slug); if (r) return r.id; }
+    return slug; // the site Worker already validated the slug; route() checks it against resorts.json
+  }
+  return new URLSearchParams(location.search).get('resort');
+}
 export function addRecent(id) { const r = [id, ...LSd.get('recent', []).filter(x => x !== id && typeof x === 'string')].slice(0, 8); LSd.set('recent', r); }
 function toggleFav(id) {
   const f = favs(); const on = f.includes(id);
@@ -515,7 +525,7 @@ function renderCompare() {
   const rs = D.cmp.map(id => D.byId.get(id)), u = U();
   const row = (label, fn) => `<tr><th>${esc(label)}</th>${rs.map(r => `<td>${fn(r)}</td>`).join('')}</tr>`;
   $('#d-modal').innerHTML = `<div class="dmodal-in" role="dialog" aria-modal="true" aria-label="${esc(tr('d_cmp_h'))}"><div class="dmodal-h"><h2>${esc(tr('d_cmp_h'))}</h2><button type="button" class="dlink" data-cmpclose>✕ ${esc(tr('d_close'))}</button></div>
-    <div class="dtable"><table><thead><tr><th></th>${rs.map(r => `<th><a href="?resort=${r.id}" data-open="${r.id}">${esc(r.name)}</a></th>`).join('')}</tr></thead><tbody>
+    <div class="dtable"><table><thead><tr><th></th>${rs.map(r => `<th><a href="${resortUrl(r.id)}" data-open="${r.id}">${esc(r.name)}</a></th>`).join('')}</tr></thead><tbody>
     ${row(tr('d_region'), r => `${esc(regionName(r.region))} · ${esc(r.state)}`)}
     ${row(tr('d_pass'), r => esc(passTxt(r)))}
     ${row(tr('d_score'), r => { const s = score(r); return s ? `<b>${s.total}</b>/100` : '—'; })}
@@ -973,7 +983,7 @@ function altCard(a, cur, drive) {
   const dTxt = dv ? durTxt(Math.round(dv.durS / 60)) : durTxt(lineMin(distKm(r)));
   const reason = a.adv[0]?.[1] || tr('a_r_comp');
   return `<li class="alt" data-id="${r.id}">
-    <div class="alt-h"><a href="?resort=${encodeURIComponent(r.id)}" data-alt="${r.id}"><b>${esc(r.name)}</b></a><span class="alt-sc" title="${esc(tr('d_score'))}">${a.sc}</span></div>
+    <div class="alt-h"><a href="${resortUrl(r.id)}" data-alt="${r.id}"><b>${esc(r.name)}</b></a><span class="alt-sc" title="${esc(tr('d_score'))}">${a.sc}</span></div>
     <p class="alt-m">${esc(regionName(r.region))} · ${esc(stateTxt(r))}</p>
     <div class="alt-chips">${statusHtml(r)}<span class="dst s-${a.pi.cls}"><i aria-hidden="true"></i>${esc(a.pi.txt)}</span>${a.rd.chain ? `<span class="dst s-caution"><i aria-hidden="true"></i>${esc(tr('a_road_chain'))}</span>` : ''}</div>
     <div class="alt-st">
@@ -982,7 +992,7 @@ function altCard(a, cur, drive) {
       <span>${s != null ? `<b>${fmt.snow(s, u)}</b>` : nr()}<small>${esc(tr(rep24(p) != null ? 'c_new_rep' : 'c_new_mod'))}</small></span>
     </div>
     <p class="alt-why">${esc(reason)}</p>
-    <a class="dgo alt-go" href="?resort=${encodeURIComponent(r.id)}" data-alt="${r.id}">${esc(tr('a_view'))} →</a>
+    <a class="dgo alt-go" href="${resortUrl(r.id)}" data-alt="${r.id}">${esc(tr('a_view'))} →</a>
   </li>`;
 }
 /** Render the alternatives block into `el` (dashboard #alts or the basic page's section). */
