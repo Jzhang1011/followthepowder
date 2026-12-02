@@ -1,0 +1,118 @@
+# Follow the Powder
+
+> Live ski conditions for 77 North American resorts: fresh snow in the last 24 hours, base depth, terrain open, lifts, road conditions, and what to wear — updated every 15 minutes.
+
+## Live data
+
+- [Today’s conditions for all resorts (JSON)](https://followthepowder.com/api/catalog-conditions.json)
+- [Resort index (JSON)](https://followthepowder.com/data/catalog.json)
+
+## Resorts
+
+### Colorado
+
+- [Arapahoe Basin](https://followthepowder.com/resorts/abasin/): Dillon, CO, US (Front Range)
+- [Aspen Snowmass](https://followthepowder.com/resorts/aspen-snowmass/): Snowmass Village, CO, US (Elk Mountains)
+- [Beaver Creek](https://followthepowder.com/resorts/beaver-creek/): Avon, CO, US (Gore Range)
+- [Breckenridge](https://followthepowder.com/resorts/breckenridge/): Breckenridge, CO, US (Tenmile Range)
+- [Copper Mountain](https://followthepowder.com/resorts/copper/): Frisco, CO, US (Tenmile Range)
+- [Crested Butte](https://followthepowder.com/resorts/crested-butte/): Mt. Crested Butte, CO, US (Elk Mountains)
+- [Eldora](https://followthepowder.com/resorts/eldora/): Nederland, CO, US (Front Range)
+- [Keystone](https://followthepowder.com/resorts/keystone/): Keystone, CO, US (Front Range)
+- [Loveland](https://followthepowder.com/resorts/loveland/): Georgetown, CO, US (Front Range)
+- [Monarch Mountain](https://followthepowder.com/resorts/monarch/): Salida, CO, US (Sawatch Range)
+- [Steamboat](https://followthepowder.com/resorts/steamboat/): Steamboat Springs, CO, US (Park Range)
+- [Telluride](https://followthepowder.com/resorts/telluride/): Telluride, CO, US (San Juan Mountains)
+- [Vail](https://followthepowder.com/resorts/vail/): Vail, CO, US (Gore Range)
+- [Winter Park](https://followthepowder.com/resorts/winter-park/): Winter Park, CO, US (Front Range)
+- [Wolf Creek](https://followthepowder.com/resorts/wolf-creek/): Pagosa Springs, CO, US (San Juan Mountains)
+
+### Utah
+
+- [Alta](https://followthepowder.com/resorts/alta/): Alta, UT, US (Wasatch Range)
+- [Brighton](https://followthepowder.com/resorts/brighton/): Brighton, UT, US (Wasatch Range)
+- [Deer Valley](https://followthepowder.com/resorts/deer-valley/): Park City, UT, US (Wasatch Range)
+- [Park City Mountain](https://followthepowder.com/resorts/park-city/): Park City, UT, US (Wasatch Range)
+- [Powder Mountain](https://followthepowder.com/resorts/powder-mountain/): Eden, UT, US (Wasatch Range)
+- [Snowbasin](https://followthepowder.com/resorts/snowbasin/): Huntsville, UT, US (Wasatch Range)
+- [Snowbird](https://followthepowder.com/resorts/snowbird/): Snowbird, UT, US (Wasatch Range)
+- [Solitude](https://followthepowder.com/resorts/solitude/): Solitude, UT, US (Wasatch Range)
+- [Sundance](https://followthepowder.com/resorts/sundance/): Sundance, UT, US (Wasatch Range)
+
+### California
+
+- [Big Bear Mountain Resort](https://followthepowder.com/resorts/big-bear/): Big Bear Lake, CA, US (San Bernardino Mountains)
+- [Heavenly](https://followthepowder.com/resorts/heavenly/): South Lake Tahoe, CA/NV, US (Sierra Nevada)
+- [June Mountain](https://followthepowder.com/resorts/june/): June Lake, CA, US (Sierra Nevada)
+- [Kirkwood](https://followthepowder.com/resorts/kirkwood/): Kirkwood, CA, US (Sierra Nevada)
+- [Mammoth Mountain](https://followthepowder.com/resorts/mammoth/): Mammoth Lakes, CA, US (Sierra Nevada)
+- [Mt. Rose](https://followthepowder.com/resorts/mt-rose/): Reno, NV, US (Carson Range)
+- [Northstar](https://followthepowder.com/resorts/northstar/): Truckee, CA, US (Sierra Nevada)
+- [Palisades Tahoe](https://followthepowder.com/resorts/palisades/): Olympic Valley, CA, US (Sierra Nevada)
+- [Sierra-at-Tahoe](https://followthepowder.com/resorts/sierra-at-tahoe/): Twin Bridges, CA, US (Sierra Nevada)
+- [Snow Valley](https://followthepowder.com/resorts/snow-valley/): Running Springs, CA, US (San Bernardino Mountains)
+- [Sugar Bowl](https://followthepowder.com/resorts/sugar-bowl/): Norden, CA, US (Sierra Nevada)
+
+### Rockies
+
+- [Big Sky](https://followthepowder.com/resorts/big-sky/): Big Sky, MT, US (Madison Range)
+- [Bridger Bowl](https://followthepowder.com/resorts/bridger-bowl/): Bozeman, MT, US (Bridger Range)
+- [Grand Targhee](https://followthepowder.com/resorts/grand-targhee/): Alta · Driggs, WY, US (Teton Range)
+- [Jackson Hole](https://followthepowder.com/resorts/jackson-hole/): Teton Village · Jackson, WY, US (Teton Range)
+- [Schweitzer](https://followthepowder.com/resorts/schweitzer/): Sandpoint, ID, US (Selkirk Mountains)
+- [Sun Valley](https://followthepowder.com/resorts/sun-valley/): Ketchum, ID, US (Smoky Mountains)
+- [Taos Ski Valley](https://followthepowder.com/resorts/taos/): Taos, NM, US (Sangre de Cristo Mountains)
+- [Whitefish Mountain](https://followthepowder.com/resorts/whitefish/): Whitefish, MT, US (Whitefish Range)
+
+### Pacific Northwest
+
+- [Alyeska](https://followthepowder.com/resorts/alyeska/): Girdwood, AK, US (Chugach Mountains)
+- [Crystal Mountain](https://followthepowder.com/resorts/crystal/): Enumclaw, WA, US (Cascade Range)
+- [Mt. Bachelor](https://followthepowder.com/resorts/mt-bachelor/): Bend, OR, US (Cascade Range)
+- [Mt. Baker](https://followthepowder.com/resorts/mt-baker/): Glacier, WA, US (Cascade Range)
+- [Mt. Hood Meadows](https://followthepowder.com/resorts/mt-hood-meadows/): Mt. Hood, OR, US (Cascade Range)
+- [Stevens Pass](https://followthepowder.com/resorts/stevens-pass/): Skykomish, WA, US (Cascade Range)
+- [The Summit at Snoqualmie](https://followthepowder.com/resorts/snoqualmie/): Snoqualmie Pass, WA, US (Cascade Range)
+- [Timberline Lodge](https://followthepowder.com/resorts/timberline/): Government Camp, OR, US (Cascade Range)
+
+### Northeast
+
+- [Hunter Mountain](https://followthepowder.com/resorts/hunter/): Hunter, NY, US (Catskill Mountains)
+- [Jay Peak](https://followthepowder.com/resorts/jay-peak/): Jay, VT, US (Green Mountains)
+- [Killington](https://followthepowder.com/resorts/killington/): Killington, VT, US (Green Mountains)
+- [Loon Mountain](https://followthepowder.com/resorts/loon/): Lincoln, NH, US (White Mountains)
+- [Mount Snow](https://followthepowder.com/resorts/mount-snow/): West Dover, VT, US (Green Mountains)
+- [Okemo](https://followthepowder.com/resorts/okemo/): Ludlow, VT, US (Green Mountains)
+- [Stowe](https://followthepowder.com/resorts/stowe/): Stowe, VT, US (Green Mountains)
+- [Stratton](https://followthepowder.com/resorts/stratton/): Stratton, VT, US (Green Mountains)
+- [Sugarbush](https://followthepowder.com/resorts/sugarbush/): Warren, VT, US (Green Mountains)
+- [Sugarloaf](https://followthepowder.com/resorts/sugarloaf/): Carrabassett Valley, ME, US (Longfellow Mountains)
+- [Sunday River](https://followthepowder.com/resorts/sunday-river/): Newry, ME, US (Mahoosuc Range)
+- [Whiteface](https://followthepowder.com/resorts/whiteface/): Wilmington · Lake Placid, NY, US (Adirondack Mountains)
+
+### Canada
+
+- [Banff Sunshine](https://followthepowder.com/resorts/banff-sunshine/): Banff, AB, CA (Canadian Rockies)
+- [Blue Mountain](https://followthepowder.com/resorts/blue-mountain-on/): The Blue Mountains, ON, CA (Niagara Escarpment)
+- [Cypress Mountain](https://followthepowder.com/resorts/cypress/): West Vancouver, BC, CA (Coast Mountains)
+- [Fernie](https://followthepowder.com/resorts/fernie/): Fernie, BC, CA (Canadian Rockies)
+- [Kicking Horse](https://followthepowder.com/resorts/kicking-horse/): Golden, BC, CA (Purcell Mountains)
+- [Lake Louise](https://followthepowder.com/resorts/lake-louise/): Lake Louise, AB, CA (Canadian Rockies)
+- [Mt. Norquay](https://followthepowder.com/resorts/norquay/): Banff, AB, CA (Canadian Rockies)
+- [Panorama](https://followthepowder.com/resorts/panorama/): Invermere, BC, CA (Purcell Mountains)
+- [RED Mountain](https://followthepowder.com/resorts/red-mountain/): Rossland, BC, CA (Monashee Mountains)
+- [Revelstoke](https://followthepowder.com/resorts/revelstoke/): Revelstoke, BC, CA (Selkirk Mountains)
+- [SilverStar](https://followthepowder.com/resorts/silverstar/): Vernon, BC, CA (Monashee Mountains)
+- [Sun Peaks](https://followthepowder.com/resorts/sun-peaks/): Kamloops, BC, CA (Shuswap Highland)
+- [Tremblant](https://followthepowder.com/resorts/tremblant/): Mont-Tremblant, QC, CA (Laurentian Mountains)
+- [Whistler Blackcomb](https://followthepowder.com/resorts/whistler/): Whistler, BC, CA (Coast Mountains)
+
+## Tools
+
+- [What to wear](https://followthepowder.com/what-to-wear/): what to wear skiing today, for adults and kids, from live summit weather.
+- [Learn](https://followthepowder.com/learn/): ski-day guides and explainers.
+- [Plan My Ski Day](https://followthepowder.com/?plan=1): pick a resort for today.
+
+## About
+
+Follow the Powder answers one question: should we go skiing today? Each resort page shows today’s snow, base depth, terrain and lifts open, driving conditions, and a clothing recommendation. Conditions come from resort reports and live weather, refreshed every 15 minutes.
