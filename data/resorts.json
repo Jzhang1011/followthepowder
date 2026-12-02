@@ -5715,8 +5715,10 @@
      "image": "https://cams.skiloveland.com/lsacams/chetstop/chetstop.jpg"
     }
    ],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "loveland",
+    "page": "https://skiloveland.com/trail-lift-report/"
+   },
    "parking": {
     "lat": 39.68,
     "lon": -105.897
@@ -6042,8 +6044,10 @@
      "live": "https://tellurideskiresort.com/webcams/pow-cam-closeup/"
     }
    ],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "telluride",
+    "page": "https://tellurideskiresort.com/snow-report/"
+   },
    "parking": {
     "lat": 37.93639,
     "lon": -107.82028
@@ -6129,8 +6133,10 @@
      "live": "https://player.brownrice.com/embed/skimonarchgarfield"
     }
    ],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "monarch",
+    "page": "https://skimonarch.com/conditions/"
+   },
    "parking": {
     "lat": 38.5125,
     "lon": -106.3325
@@ -6213,8 +6219,10 @@
      "live": "https://live2.brownrice.com/embed/wolfcreektresurlift"
     }
    ],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "wolf-creek",
+    "page": "https://wolfcreekski.com/wcs-snow-report/"
+   },
    "parking": {
     "lat": 37.47222,
     "lon": -106.79333
@@ -7151,8 +7159,10 @@
     "image": "https://storage.googleapis.com/prism-cam-00113/360.jpg"
    }
   ],
-  "intel": null,
-  "intelFrom": "catalog",
+  "intel": {
+   "provider": "powder-mountain",
+   "page": "https://powdermountain.com/conditions"
+  },
   "parking": {
    "lat": 41.38,
    "lon": -111.78028
@@ -7666,8 +7676,10 @@
     "report": "https://sierraattahoe.com/weather-snow-report/"
    },
    "webcams": [],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "sierra-at-tahoe",
+    "page": "https://sierraattahoe.com/weather-snow-report/"
+   },
    "photo": {
     "src": "img/cat/sierra-at-tahoe.jpg",
     "credit": "LittleT889",
@@ -7912,8 +7924,10 @@
     "report": "https://www.sugarbowl.com/conditions"
    },
    "webcams": [],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "sugar-bowl",
+    "page": "https://www.sugarbowl.com/conditions"
+   },
    "photo": {
     "src": "img/cat/sugar-bowl.jpg",
     "credit": "Sugar Bowl Resort",
@@ -7968,8 +7982,10 @@
     "report": "https://skirose.com/snow-report/"
    },
    "webcams": [],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "mt-rose",
+    "page": "https://skirose.com/snow-report/"
+   },
    "photo": {
     "src": "img/cat/mt-rose.jpg",
     "credit": "Patrick Nouhailler's…",
@@ -8038,8 +8054,10 @@
     "report": "https://www.killington.com/mountain-report/"
    },
    "webcams": [],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "killington",
+    "page": "https://killington.com/mountain-report"
+   },
    "photo": {
     "src": "img/cat/killington.jpg",
     "credit": "Doodybutch",
@@ -8790,8 +8808,10 @@
     "report": "https://www.jaypeakresort.com/conditions"
    },
    "webcams": [],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "jay-peak",
+    "page": "https://digital.jaypeakresort.com/conditions/snow-report/snow-report/"
+   },
    "photo": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Jay_Peak.JPG/960px-Jay_Peak.JPG",
     "credit": "Hanumanix",
@@ -9253,8 +9273,10 @@
      "image": "https://skiwhitefish.com/inbound/cams/newbaselodge.jpg"
     }
    ],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "whitefish",
+    "page": "https://skiwhitefish.com/snowreport/"
+   },
    "photo": {
     "src": "img/cat/whitefish.jpg",
     "credit": "Donnie Clapp for Whitefish Mountain Resort",
@@ -9309,8 +9331,10 @@
     "report": "https://bridgerbowl.com/weather"
    },
    "webcams": [],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "bridger-bowl",
+    "page": "https://bridgerbowl.com/"
+   },
    "photo": {
     "src": "img/cat/bridger-bowl.jpg",
     "credit": "Richard Barley",
@@ -9775,8 +9799,10 @@
     "report": "https://www.mtbaker.us/snow-report/"
    },
    "webcams": [],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "mt-baker",
+    "page": "https://www.mtbaker.us/snow-report/"
+   },
    "photo": {
     "src": "img/cat/mt-baker.jpg",
     "credit": "Maia! at English Wikipedia",
@@ -10026,8 +10052,10 @@
      "image": "https://timberlinelodge.com/snowcameras/SummitBus.jpg"
     }
    ],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "timberline",
+    "page": "https://timberlinelodge.com/conditions/"
+   },
    "photo": {
     "src": "img/cat/timberline.jpg",
     "credit": "Buidhe",
@@ -10326,8 +10354,11 @@
      "image": "https://cameras.skibanff.com/dynamic/136m"
     }
    ],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "banff-sunshine",
+    "page": "https://www.skibanff.com/the-mountain/mountain-report/current-conditions",
+    "liftsPage": "https://www.skibanff.com/the-mountain/mountain-report/lifts-trails-report"
+   },
    "photo": {
     "src": "img/cat/banff-sunshine.jpg",
     "credit": "5of7",
@@ -10421,8 +10452,10 @@
      "image": "https://player.brownrice.com/snapshot/ptarmiganbackside"
     }
    ],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "lake-louise",
+    "page": "https://www.skilouise.com/snow-conditions/"
+   },
    "photo": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Lake_Louise_area_from_Ski_Louise.jpg/960px-Lake_Louise_area_from_Ski_Louise.jpg",
     "credit": "BrettA343",
@@ -10518,8 +10551,10 @@
      "image": "https://banffnorquay.com/webcam-images/winter/tubeparktop/tubeparktop.jpg"
     }
    ],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "norquay",
+    "page": "https://banffnorquay.com/conditions/"
+   },
    "photo": {
     "src": "img/cat/norquay.jpg",
     "credit": "Qyd (talk · contribs)",
@@ -10620,8 +10655,11 @@
      "image": "https://relay.ozolio.com/pub.api?cmd=image&oid=EMB_SWUG000010C4"
     }
    ],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "revelstoke",
+    "page": "https://www.revelstokemountainresort.com/mountain/conditions/snow-report/",
+    "liftsPage": "https://www.revelstokemountainresort.com/mountain/conditions/lifts-grooming/"
+   },
    "photo": {
     "src": "img/cat/revelstoke.jpg",
     "credit": "Murray Foubister",
@@ -10890,8 +10928,10 @@
      "image": "https://www.panoramaresort.com/webcam-api/latest/21"
     }
    ],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "panorama",
+    "page": "https://www.panoramaresort.com/panorama-today/daily-snow-report"
+   },
    "photo": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Panorama_mountain_village_summit.jpg/640px-Panorama_mountain_village_summit.jpg",
     "credit": "Alan Silvester",
@@ -11019,8 +11059,10 @@
      "image": "https://www.sunpeaksresort.com/sites/default/files/spr_website_data/webcams/view%20of%20mt%20todd.jpg"
     }
    ],
-   "intel": null,
-   "intelFrom": "catalog",
+   "intel": {
+    "provider": "sun-peaks",
+    "page": "https://www.sunpeaksresort.com/snow-report"
+   },
    "photo": {
     "src": "img/cat/sun-peaks.jpg",
     "credit": "Sun Peaks",

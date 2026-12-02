@@ -7,14 +7,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl } from './core.js?v=0b0837216c';
-import { STR, PACK_DEFAULT } from './i18n.js?v=0b0837216c';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=0b0837216c';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=0b0837216c';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=0b0837216c';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=0b0837216c';
-import { wearCard } from './wear.js?v=0b0837216c';
-import { loadParking, renderParking } from './parking.js?v=0b0837216c';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl } from './core.js?v=0e6c00ab2a';
+import { STR, PACK_DEFAULT } from './i18n.js?v=0e6c00ab2a';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=0e6c00ab2a';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=0e6c00ab2a';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=0e6c00ab2a';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=0e6c00ab2a';
+import { wearCard } from './wear.js?v=0e6c00ab2a';
+import { loadParking, renderParking } from './parking.js?v=0e6c00ab2a';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -687,7 +687,7 @@ function renderVerdict() {
   // A. Mountain conditions
   const rep = i?.ok;
   const newSnow = rep && i.snow?.h24 != null ? { v: fmt.snow(i.snow.h24, u), k: 'm_new_rep' } : { v: days ? fmt.snow(days[0].summit.snow, u) : null, k: 'm_new_fc' };
-  const frac = o => o?.total ? `${o.open}<small>/${o.total}</small>` : null;
+  const frac = o => o ? (o.total ? `${o.open}<small>/${o.total}</small>` : `${o.open}`) : null;
   const ter = i?.terrain;
   $$('#mtn-now').innerHTML = `<h2 class="hp-h">🏔️ ${esc(t('mtn_h'))}</h2><div class="tiles t6">
       ${UI.tile('❄️', newSnow.v, t(newSnow.k))}
@@ -815,7 +815,7 @@ function renderResortCards() {
       <span class="rbody">
         <span class="elev"><span><small>${esc(t('summit'))}</small><b>${today ? fmt.temp(today.summit.tMax, u) : '—'}</b></span><span><small>${esc(t('base'))}</small><b>${today ? fmt.temp(today.base.tMax, u) : '—'}</b></span></span>
         <span class="rstats">
-          <span><i>🚡</i><b>${i?.ok && i.lifts ? `${i.lifts.open}/${i.lifts.total}` : '—'}</b><small>${esc(t('lifts'))}</small></span>
+          <span><i>🚡</i><b>${i?.ok && i.lifts ? (i.lifts.total != null ? `${i.lifts.open}/${i.lifts.total}` : `${i.lifts.open}`) : '—'}</b><small>${esc(t('lifts'))}</small></span>
           <span><i>❄️</i><b>${i?.ok && i.snow?.h24 != null ? fmt.snow(i.snow.h24, u) : '—'}</b><small>24h</small></span>
           <span><i>📈</i><b>${wk != null ? fmt.snow(wk, u) : '—'}</b><small>${esc(t('fcst_7'))}</small></span>
           <span><i>🚗</i><b>${dm == null ? '—' : `${Math.floor(dm / 60)}h${String(dm % 60).padStart(2, '0')}`}</b><small>${esc(t('drive'))}*</small></span>
@@ -833,7 +833,7 @@ function renderIntel() {
     return;
   }
   const na = `<span class="na">${esc(t('unavailable_short'))}</span>`;
-  const frac = o => o?.total ? `${o.open}<small> / ${o.total}</small>` : na;
+  const frac = o => o ? (o.total ? `${o.open}<small> / ${o.total}</small>` : `${o.open}`) : na;
   const status = i.status ? `<span class="pill-s p-${i.status === 'open' ? 'pass' : 'fail'}">${esc(t('status_' + i.status))}</span>` : na;
   const sn = i.snow || {};
   const snowTiles = [['p24', sn.h24], ['p48', sn.h48], ['p7', sn.d7], ['pseason', sn.season]];
