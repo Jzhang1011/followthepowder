@@ -7,10 +7,12 @@
 //   mtnpowder  - Alterra/MountainPowder feed (CORS *), live in the browser too.
 //   powdr      - POWDR "dor" API (api.<resort>.com/api/v1), server-side (CORS-restricted).
 //   abasin     - arapahoebasin.com server-rendered header widget + operating-hours page.
+//   snowbasin  - snowbasin.com server-rendered mountain report.
 
 const IN = v => { const n = parseFloat(v); return Number.isFinite(n) ? n * 2.54 : null; };
 const NUM = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
-const strip = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+const ENT = { nbsp: ' ', amp: '&', ndash: '–', mdash: '—', ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’', hellip: '…', deg: '°' };
+const strip = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&(#\d+|[a-z]+);/gi, (_, e) => e[0] === '#' ? String.fromCodePoint(+e.slice(1)) : (ENT[e.toLowerCase()] ?? `&${e};`)).replace(/\s+/g, ' ').trim();
 const blank = v => v == null || v === '' || v === '--';
 const pct = (a, b) => (a != null && b) ? Math.round(a / b * 100) : null;
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -144,6 +146,43 @@ export async function fetchAbasin(cfg, tz, getText) {
   return out;
 }
 
+/* ---------- Snowbasin (server-rendered HTML) — Node only ---------- */
+const MON3 = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+/** "Dec 02 5:37 AM" in the resort tz -> ISO (offset via Intl, so DST is handled). */
+function tzIso(tz, mon, day, hh, mm) {
+  const year = Number(new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric' }).format(new Date()));
+  const guess = Date.UTC(year, mon, day, hh, mm);
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(guess));
+  const get = t => Number(parts.find(p => p.type === t).value);
+  const asUTC = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour') % 24, get('minute'), get('second'));
+  return new Date(guess - (asUTC - guess)).toISOString();
+}
+
+export async function fetchSnowbasin(cfg, tz, getText) {
+  const out = empty({ name: 'snowbasin.com mountain report', url: cfg.page });
+  const h = await getText(cfg.page);
+  const text = strip(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' '));
+  const m = re => { const x = text.match(re); return x ? x.slice(1) : null; };
+  const lifts = m(/Lifts Open\s+(\d+)\s*\/\s*(\d+)/i), trails = m(/Trails Open\s+(\d+)\s*\/\s*(\d+)/i);
+  const s24 = m(/(\d+(?:\.\d+)?)[”"]\s*24 hours/i), d7 = m(/(\d+(?:\.\d+)?)[”"]\s*7 days/i);
+  const base = m(/(\d+(?:\.\d+)?)[”"]\s*Base\b/i), season = m(/(\d+(?:\.\d+)?)[”"]\s*Season\b/i);
+  const upd = m(/Last Updated:\s*([A-Za-z]{3})\s+(\d{1,2})\s+(\d{1,2}):(\d{2})\s*([AP])M\s*MT/i);
+  if (!lifts && !trails && !s24) throw new Error('Snowbasin report markup not found');
+  out.ok = true;
+  out.asOf = upd ? tzIso(tz, MON3[upd[0]], +upd[1], (+upd[2] % 12) + (upd[4] === 'P' ? 12 : 0), +upd[3]) : null;
+  out.lifts = lifts ? { open: +lifts[0], total: +lifts[1] } : null;
+  out.trails = trails ? { open: +trails[0], total: +trails[1] } : null;
+  out.status = out.lifts ? (out.lifts.open > 0 ? 'open' : 'closed') : null;
+  // Snowbasin publishes no acres, so the terrain % is the trails % (site rule: trails-based).
+  out.terrain = trails ? { pct: pct(+trails[0], +trails[1]) } : null;
+  out.baseCm = base ? IN(base[0]) : null;
+  out.snow = { h24: s24 ? IN(s24[0]) : null, h48: null, d7: d7 ? IN(d7[0]) : null, season: season ? IN(season[0]) : null };
+  // Hours: span of the per-lift hours listed on the page (same rule as the other providers).
+  const span = spanOf([...text.matchAll(/(\d{1,2}:\d{2}\s*[AP]M)\s*[–-]\s*(\d{1,2}:\d{2}\s*[AP]M)/g)].map(x => [parseClock(x[1]), parseClock(x[2])]));
+  if (span) out.hours = { ...span, scheduled: out.status !== 'open' };
+  return out;
+}
+
 /** Node-side: fetch every resort's intel. */
 export async function fetchAllIntel(cfg, { getJson, getText }) {
   const res = {};
@@ -154,6 +193,7 @@ export async function fetchAllIntel(cfg, { getJson, getText }) {
       if (c.provider === 'mtnpowder') res[r.id] = parseMtnpowder(await getJson(mtnpowderUrl(c)), c, tz);
       else if (c.provider === 'powdr') res[r.id] = await fetchPowdr(c, tz, getJson);
       else if (c.provider === 'abasin') res[r.id] = await fetchAbasin(c, tz, getText);
+      else if (c.provider === 'snowbasin') res[r.id] = await fetchSnowbasin(c, tz, getText);
       res[r.id].fetchedAt = new Date().toISOString();
     } catch (e) {
       res[r.id] = { ...empty({ name: c.provider, url: c.page }), error: String(e.message || e) };

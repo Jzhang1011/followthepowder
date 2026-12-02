@@ -6972,8 +6972,10 @@
     "image": "https://prod-ut.ibi511.com/map/Cctv/136126"
    }
   ],
-  "intel": null,
-  "intelFrom": "catalog",
+  "intel": {
+   "provider": "snowbasin",
+   "page": "https://www.snowbasin.com/the-mountain/mountain-report"
+  },
   "parking": {
    "lat": 41.216,
    "lon": -111.857
