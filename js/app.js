@@ -7,14 +7,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt, shareRow } from './core.js?v=91e5e2b6ef';
-import { STR, PACK_DEFAULT } from './i18n.js?v=91e5e2b6ef';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=91e5e2b6ef';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=91e5e2b6ef';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=91e5e2b6ef';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=91e5e2b6ef';
-import { wearCard } from './wear.js?v=91e5e2b6ef';
-import { loadParking, renderParking } from './parking.js?v=91e5e2b6ef';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt, shareRow } from './core.js?v=735960b911';
+import { STR, PACK_DEFAULT } from './i18n.js?v=735960b911';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=735960b911';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=735960b911';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=735960b911';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=735960b911';
+import { wearCard } from './wear.js?v=735960b911';
+import { loadParking, renderParking } from './parking.js?v=735960b911';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -1417,7 +1417,7 @@ function bind() {
   });
   document.addEventListener('click', e => {
     const rc = e.target.closest('[data-resort]');
-    if (rc && (!e.target.closest('details') || e.target.closest('.omore'))) { state.resort = rc.dataset.resort; LS.set('resort', state.resort); track('resort_select', state.resort); selectResort(state.resort, 'card'); resetStartForResort(resort()); try { addRecent(state.resort); history.replaceState({ resort: state.resort }, '', resortUrl(state.resort)); } catch {} syncWx(); renderAll(); routeAll(); if (state.view === 'dash') ensureWx(); if (rc.classList.contains('orow') || rc.classList.contains('rcard')) $('#verdict').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (rc && (!e.target.closest('details') || e.target.closest('.omore'))) { state.resort = rc.dataset.resort; LS.set('resort', state.resort); track('resort_select', state.resort); selectResort(state.resort, 'card'); resetStartForResort(resort()); try { addRecent(state.resort); history.replaceState({ resort: state.resort }, '', keepUtm(resortUrl(state.resort))); } catch {} syncWx(); renderAll(); routeAll(); if (state.view === 'dash') ensureWx(); if (rc.classList.contains('orow') || rc.classList.contains('rcard')) $('#verdict').scrollIntoView({ behavior: 'smooth' }); return; }
     const b = e.target.closest('.seg-ctl button');
     if (b && !b.closest('#basic')) { if (b.parentElement.dataset.ctl === 'point') { state.point = b.dataset.v; LS.set('point', state.point); forecast('summit_base', b.dataset.v); } renderWeather(); return; }
     const wx = e.target.closest('[data-wexp]');
@@ -1479,18 +1479,29 @@ async function route(push) {
   else if (new URLSearchParams(location.search).has('plan')) { setBodyView('plan'); safe('nav', renderChrome); safe('plan', renderPlan); pageView('plan'); }
   else { setBodyView('disc'); safe('nav', renderChrome); renderDiscover(); pageView('home'); }
 }
+/** Keep any utm_* tracking tags in the URL when the app rewrites it (SPA
+ * navigation). Without this, a QR / ad click that lands with utm params
+ * loses them the moment the user opens a resort, so GA4 attributes the
+ * session as direct instead of the real source. */
+function keepUtm(path) {
+  const utm = new URLSearchParams();
+  for (const [k, v] of new URLSearchParams(location.search)) if (k.startsWith('utm_')) utm.set(k, v);
+  const s = utm.toString();
+  if (!s) return path;
+  return path + (path.includes('?') ? '&' : '?') + s;
+}
 function openResort(id, source = 'card') {
   track('resort_select', id); selectResort(id, source);
-  try { history.pushState({ resort: id }, '', resortUrl(id)); } catch { location.href = resortUrl(id); return; }
+  try { history.pushState({ resort: id }, '', keepUtm(resortUrl(id))); } catch { location.href = resortUrl(id); return; }
   route();
 }
 function openPlan() {
   track('disc_tab', 'plan');
-  try { history.pushState({ plan: 1 }, '', '?plan=1'); } catch { location.search = '?plan=1'; return; }
+  try { history.pushState({ plan: 1 }, '', keepUtm('?plan=1')); } catch { location.search = '?plan=1'; return; }
   route();
 }
 function goHome() {
-  try { history.pushState({}, '', '/'); } catch {}
+  try { history.pushState({}, '', keepUtm('/')); } catch {}
   route();
 }
 
