@@ -60,6 +60,7 @@
  "resorts": [
   {
    "id": "abasin",
+   "ticket": {"from": 119, "currency": "USD", "url": "https://www.arapahoebasin.com/25-26-passes-and-packs/", "asOf": "2026-12-02"},
    "name": "Arapahoe Basin",
    "aliases": [
     "A-Basin",
@@ -99,6 +100,7 @@
   },
   {
    "id": "copper",
+   "ticket": {"from": 174, "currency": "USD", "url": "https://www.coppercolorado.com/tickets-passes/lift-tickets/tickets/", "asOf": "2026-12-02"},
    "name": "Copper Mountain",
    "aliases": [
     "Copper Mountain Resort"
@@ -135,6 +137,7 @@
   },
   {
    "id": "steamboat",
+   "ticket": {"from": 299, "currency": "USD", "url": "https://www.steamboat.com/plan-your-trip/lift-tickets-ski-pass", "asOf": "2026-12-02"},
    "name": "Steamboat",
    "aliases": [
     "Steamboat Springs"
@@ -172,6 +175,7 @@
   },
   {
    "id": "winter-park",
+   "ticket": {"from": 113, "currency": "USD", "url": "https://www.winterparkresort.com/plan-your-trip/lift-tickets-ski-pass", "asOf": "2026-12-02"},
    "name": "Winter Park",
    "aliases": [
     "Mary Jane"
@@ -207,6 +211,7 @@
   },
   {
    "id": "eldora",
+   "ticket": {"from": 159, "currency": "USD", "url": "https://store.eldora.com/", "asOf": "2026-12-02"},
    "name": "Eldora",
    "aliases": [],
    "city": "Nederland",
@@ -239,6 +244,7 @@
   },
   {
    "id": "aspen-snowmass",
+   "ticket": {"from": 189, "currency": "USD", "url": "https://www.aspensnowmass.com/visit/tickets-and-passes", "asOf": "2026-12-02"},
    "name": "Aspen Snowmass",
    "aliases": [
     "Aspen",
@@ -282,6 +288,7 @@
   },
   {
    "id": "vail",
+   "ticket": {"from": 140, "currency": "USD", "url": "https://www.vail.com/plan-your-trip/lift-access/tickets.aspx", "asOf": "2026-12-02"},
    "name": "Vail",
    "aliases": [],
    "city": "Vail",
@@ -315,6 +322,7 @@
   },
   {
    "id": "beaver-creek",
+   "ticket": {"from": 334, "currency": "USD", "url": "https://www.beavercreek.com/plan-your-trip/lift-access/tickets.aspx", "asOf": "2026-12-02"},
    "name": "Beaver Creek",
    "aliases": [],
    "city": "Avon",
@@ -348,6 +356,7 @@
   },
   {
    "id": "breckenridge",
+   "ticket": {"from": 153, "currency": "USD", "url": "https://www.breckenridge.com/plan-your-trip/lift-access/tickets.aspx", "asOf": "2026-12-02"},
    "name": "Breckenridge",
    "aliases": [],
    "city": "Breckenridge",
@@ -381,6 +390,7 @@
   },
   {
    "id": "keystone",
+   "ticket": {"from": 150, "currency": "USD", "url": "https://www.keystoneresort.com/plan-your-trip/lift-access/tickets.aspx", "asOf": "2026-12-02"},
    "name": "Keystone",
    "aliases": [],
    "city": "Keystone",
@@ -414,6 +424,7 @@
   },
   {
    "id": "crested-butte",
+   "ticket": {"from": 114, "currency": "USD", "url": "https://www.skicb.com/plan-your-trip/lift-access/tickets.aspx", "asOf": "2026-12-02"},
    "name": "Crested Butte",
    "aliases": [
     "CB"
@@ -449,6 +460,7 @@
   },
   {
    "id": "telluride",
+   "ticket": {"from": 164, "currency": "USD", "url": "https://shop.tellurideskiresort.com", "asOf": "2026-12-02"},
    "name": "Telluride",
    "aliases": [],
    "city": "Telluride",
@@ -476,6 +488,7 @@
   },
   {
    "id": "loveland",
+   "ticket": {"from": 119, "currency": "USD", "url": "https://skiloveland.com/lift-tickets/", "asOf": "2026-12-02"},
    "name": "Loveland",
    "aliases": [],
    "city": "Georgetown",
@@ -501,6 +514,7 @@
   },
   {
    "id": "monarch",
+   "ticket": {"from": 69, "currency": "USD", "url": "https://skimonarch.com/tickets/", "asOf": "2026-12-02"},
    "name": "Monarch Mountain",
    "aliases": [],
    "city": "Salida",
@@ -526,6 +540,7 @@
   },
   {
    "id": "wolf-creek",
+   "ticket": {"from": 96, "currency": "USD", "url": "https://shop.wolfcreekski.com", "asOf": "2026-12-02"},
    "name": "Wolf Creek",
    "aliases": [],
    "city": "Pagosa Springs",
@@ -551,6 +566,7 @@
   },
   {
    "id": "alta",
+   "ticket": {"from": 172, "currency": "USD", "url": "https://shop.alta.com/lift-tickets", "asOf": "2026-12-02"},
    "name": "Alta",
    "aliases": [],
    "city": "Alta",
@@ -578,6 +594,7 @@
   },
   {
    "id": "snowbird",
+   "ticket": {"from": 195, "currency": "USD", "url": "https://www.snowbird.com/tickets-passes/tickets/", "asOf": "2026-12-02"},
    "name": "Snowbird",
    "aliases": [],
    "city": "Snowbird",
@@ -610,6 +627,7 @@
   },
   {
    "id": "brighton",
+   "ticket": {"from": 87, "currency": "USD", "url": "https://www.brightonresort.com/lift-tickets/winter-lift-tickets", "asOf": "2026-12-02"},
    "name": "Brighton",
    "aliases": [],
    "city": "Brighton",
@@ -642,6 +660,7 @@
   },
   {
    "id": "solitude",
+   "ticket": {"from": 70, "currency": "USD", "url": "https://www.solitudemountain.com/tickets", "asOf": "2026-12-02"},
    "name": "Solitude",
    "aliases": [],
    "city": "Solitude",
@@ -675,6 +694,7 @@
   },
   {
    "id": "deer-valley",
+   "ticket": {"from": 279, "currency": "USD", "url": "https://www.deervalley.com/tickets", "asOf": "2026-12-02"},
    "name": "Deer Valley",
    "aliases": [],
    "city": "Park City",
@@ -708,6 +728,7 @@
   },
   {
    "id": "snowbasin",
+   "ticket": {"from": 160, "currency": "USD", "url": "https://www.snowbasin.com/tickets-passes/lift-tickets", "asOf": "2026-12-02"},
    "name": "Snowbasin",
    "aliases": [],
    "city": "Huntsville",
@@ -735,6 +756,7 @@
   },
   {
    "id": "park-city",
+   "ticket": {"from": 209, "currency": "USD", "url": "https://www.parkcitymountain.com/explore/products", "asOf": "2026-12-02"},
    "name": "Park City Mountain",
    "aliases": [
     "PCMR",
@@ -771,6 +793,7 @@
   },
   {
    "id": "powder-mountain",
+   "ticket": {"from": 119, "currency": "USD", "url": "https://powdermountain.com/lift-tickets", "asOf": "2026-12-02"},
    "name": "Powder Mountain",
    "aliases": [
     "Pow Mow"
@@ -798,6 +821,7 @@
   },
   {
    "id": "sundance",
+   "ticket": {"from": 169, "currency": "USD", "url": "https://www.sundanceresort.com/tickets-passes/", "asOf": "2026-12-02"},
    "name": "Sundance",
    "aliases": [],
    "city": "Sundance",
@@ -827,6 +851,7 @@
   },
   {
    "id": "palisades",
+   "ticket": {"from": 246, "currency": "USD", "url": "https://www.palisadestahoe.com/plan-your-visit/lift-tickets-season-pass", "asOf": "2026-12-02"},
    "name": "Palisades Tahoe",
    "aliases": [
     "Squaw Valley",
@@ -864,6 +889,7 @@
   },
   {
    "id": "mammoth",
+   "ticket": {"from": 89, "currency": "USD", "url": "https://www.mammothmountain.com/plan-your-trip/tickets/winter-lift-tickets", "asOf": "2026-12-02"},
    "name": "Mammoth Mountain",
    "aliases": [
     "Mammoth Lakes"
@@ -899,6 +925,7 @@
   },
   {
    "id": "june",
+   "ticket": {"from": 139, "currency": "USD", "url": "https://www.junemountain.com/plan-your-trip/lift-tickets", "asOf": "2026-12-02"},
    "name": "June Mountain",
    "aliases": [],
    "city": "June Lake",
@@ -932,6 +959,7 @@
   },
   {
    "id": "big-bear",
+   "ticket": {"from": 105, "currency": "USD", "url": "https://www.bigbearmountainresort.com/", "asOf": "2026-12-02"},
    "name": "Big Bear Mountain Resort",
    "aliases": [
     "Bear Mountain",
@@ -970,6 +998,7 @@
   },
   {
    "id": "snow-valley",
+   "ticket": {"from": 89, "currency": "USD", "url": "https://www.bigbearmountainresort.com/", "asOf": "2026-12-02"},
    "name": "Snow Valley",
    "aliases": [],
    "city": "Running Springs",
@@ -1003,6 +1032,7 @@
   },
   {
    "id": "sierra-at-tahoe",
+   "ticket": {"from": 167, "currency": "USD", "url": "https://sierraattahoe.com/lift-tickets/", "asOf": "2026-12-02"},
    "name": "Sierra-at-Tahoe",
    "aliases": [
     "Lake Tahoe"
@@ -1032,6 +1062,7 @@
   },
   {
    "id": "heavenly",
+   "ticket": {"from": 164, "currency": "USD", "url": "https://www.skiheavenly.com/plan-your-trip/lift-access/tickets.aspx", "asOf": "2026-12-02"},
    "name": "Heavenly",
    "aliases": [
     "Lake Tahoe",
@@ -1068,6 +1099,7 @@
   },
   {
    "id": "northstar",
+   "ticket": {"from": 164, "currency": "USD", "url": "https://www.northstarcalifornia.com/plan-your-trip/lift-access/tickets.aspx", "asOf": "2026-12-02"},
    "name": "Northstar",
    "aliases": [
     "Lake Tahoe"
@@ -1103,6 +1135,7 @@
   },
   {
    "id": "kirkwood",
+   "ticket": {"from": 133, "currency": "USD", "url": "https://www.kirkwood.com/", "asOf": "2026-12-02"},
    "name": "Kirkwood",
    "aliases": [
     "Lake Tahoe"
@@ -1138,6 +1171,7 @@
   },
   {
    "id": "sugar-bowl",
+   "ticket": {"from": 89, "currency": "USD", "url": "https://www.sugarbowl.com/tickets", "asOf": "2026-12-02"},
    "name": "Sugar Bowl",
    "aliases": [],
    "city": "Norden",
@@ -1163,6 +1197,7 @@
   },
   {
    "id": "mt-rose",
+   "ticket": {"from": 119, "currency": "USD", "url": "https://skirose.com/lift-tickets/", "asOf": "2026-12-02"},
    "name": "Mt. Rose",
    "aliases": [
     "Mount Rose",
@@ -1191,6 +1226,7 @@
   },
   {
    "id": "crystal",
+   "ticket": {"from": 149, "currency": "USD", "url": "https://www.crystalmountainresort.com/plan-your-trip/tickets-and-passes/day-tickets", "asOf": "2026-12-02"},
    "name": "Crystal Mountain",
    "aliases": [],
    "city": "Enumclaw",
@@ -1224,6 +1260,7 @@
   },
   {
    "id": "snoqualmie",
+   "ticket": {"from": 125, "currency": "USD", "url": "https://summitatsnoqualmie.com/lift-tickets", "asOf": "2026-12-02"},
    "name": "The Summit at Snoqualmie",
    "aliases": [
     "Snoqualmie Pass",
@@ -1261,6 +1298,7 @@
   },
   {
    "id": "mt-bachelor",
+   "ticket": {"from": 164, "currency": "USD", "url": "https://www.mtbachelor.com/tickets-passes/lift-tickets/", "asOf": "2026-12-02"},
    "name": "Mt. Bachelor",
    "aliases": [
     "Bachelor",
@@ -1296,6 +1334,7 @@
   },
   {
    "id": "alyeska",
+   "ticket": {"from": 119, "currency": "USD", "url": "https://shop.alyeskaresort.com/category/products?categoryId=62", "asOf": "2026-12-02"},
    "name": "Alyeska",
    "aliases": [],
    "city": "Girdwood",
@@ -1323,6 +1362,7 @@
   },
   {
    "id": "stevens-pass",
+   "ticket": {"from": 109, "currency": "USD", "url": "https://stevenspass.snow.com/plan-your-trip/lift-access/tickets.aspx", "asOf": "2026-12-02"},
    "name": "Stevens Pass",
    "aliases": [],
    "city": "Skykomish",
@@ -1358,6 +1398,7 @@
   },
   {
    "id": "mt-baker",
+   "ticket": {"from": 99, "currency": "USD", "url": "https://www.mtbaker.us/tickets-and-passes/daily-lift-tickets/", "asOf": "2026-12-02"},
    "name": "Mt. Baker",
    "aliases": [
     "Mount Baker"
@@ -1385,6 +1426,7 @@
   },
   {
    "id": "mt-hood-meadows",
+   "ticket": {"from": 149, "currency": "USD", "url": "https://www.skihood.com/store/tickets-and-passes", "asOf": "2026-12-02"},
    "name": "Mt. Hood Meadows",
    "aliases": [
     "Mount Hood",
@@ -1420,6 +1462,7 @@
   },
   {
    "id": "timberline",
+   "ticket": {"from": 129, "currency": "USD", "url": "https://timberlinelodge.com/mountain/lift-tickets/", "asOf": "2026-12-02"},
    "name": "Timberline Lodge",
    "aliases": [
     "Mount Hood",
@@ -1448,6 +1491,7 @@
   },
   {
    "id": "jackson-hole",
+   "ticket": {"from": 85, "currency": "USD", "url": "https://www.jacksonhole.com/lift-tickets", "asOf": "2026-12-02"},
    "name": "Jackson Hole",
    "aliases": [
     "JHMR",
@@ -1484,6 +1528,7 @@
   },
   {
    "id": "big-sky",
+   "ticket": {"from": 84, "currency": "USD", "url": "https://www.bigskyresort.com/winter-tickets/lift-ticket", "asOf": "2026-12-02"},
    "name": "Big Sky",
    "aliases": [
     "Lone Peak"
@@ -1519,6 +1564,7 @@
   },
   {
    "id": "sun-valley",
+   "ticket": {"from": 275, "currency": "USD", "url": "https://shop.sunvalley.com/s/lift-tickets", "asOf": "2026-12-02"},
    "name": "Sun Valley",
    "aliases": [
     "Bald Mountain",
@@ -1556,6 +1602,7 @@
   },
   {
    "id": "schweitzer",
+   "ticket": {"from": 108, "currency": "USD", "url": "https://www.schweitzer.com/", "asOf": "2026-12-02"},
    "name": "Schweitzer",
    "aliases": [],
    "city": "Sandpoint",
@@ -1583,6 +1630,7 @@
   },
   {
    "id": "taos",
+   "ticket": {"from": 75, "currency": "USD", "url": "https://www.skitaos.com/tickets", "asOf": "2026-12-02"},
    "name": "Taos Ski Valley",
    "aliases": [
     "Taos"
@@ -1616,6 +1664,7 @@
   },
   {
    "id": "grand-targhee",
+   "ticket": {"from": 125, "currency": "USD", "url": "http://www.grandtarghee.com/tickets-passes/winter-lift-tickets/", "asOf": "2026-12-02"},
    "name": "Grand Targhee",
    "aliases": [
     "Targhee"
@@ -1645,6 +1694,7 @@
   },
   {
    "id": "whitefish",
+   "ticket": {"from": 120, "currency": "USD", "url": "https://skiwhitefish.com/tickets/", "asOf": "2026-12-02"},
    "name": "Whitefish Mountain",
    "aliases": [
     "Big Mountain"
@@ -1672,6 +1722,7 @@
   },
   {
    "id": "bridger-bowl",
+   "ticket": {"from": 99, "currency": "USD", "url": "https://bridgerbowl.com/tickets-passes/lift-tickets", "asOf": "2026-12-02"},
    "name": "Bridger Bowl",
    "aliases": [],
    "city": "Bozeman",
@@ -1697,6 +1748,7 @@
   },
   {
    "id": "banff-sunshine",
+   "ticket": {"from": 175, "currency": "CAD", "url": "https://www.skibanff.com/tickets-passes/lift-tickets/lift-tickets", "asOf": "2026-12-02"},
    "name": "Banff Sunshine",
    "aliases": [
     "Sunshine Village",
@@ -1729,6 +1781,7 @@
   },
   {
    "id": "lake-louise",
+   "ticket": {"from": 160, "currency": "CAD", "url": "https://www.skilouise.com/", "asOf": "2026-12-02"},
    "name": "Lake Louise",
    "aliases": [
     "Banff",
@@ -1760,6 +1813,7 @@
   },
   {
    "id": "norquay",
+   "ticket": {"from": 149, "currency": "CAD", "url": "https://banffnorquay.com/lift-tickets", "asOf": "2026-12-02"},
    "name": "Mt. Norquay",
    "aliases": [
     "Mount Norquay",
@@ -1791,6 +1845,7 @@
   },
   {
    "id": "revelstoke",
+   "ticket": {"from": 179, "currency": "CAD", "url": "https://www.revelstokemountainresort.com/", "asOf": "2026-12-02"},
    "name": "Revelstoke",
    "aliases": [],
    "city": "Revelstoke",
@@ -1819,6 +1874,7 @@
   },
   {
    "id": "red-mountain",
+   "ticket": {"from": 159, "currency": "CAD", "url": "https://www.redresort.com/", "asOf": "2026-12-02"},
    "name": "RED Mountain",
    "aliases": [
     "Rossland"
@@ -1852,6 +1908,7 @@
   },
   {
    "id": "panorama",
+   "ticket": {"from": 179, "currency": "CAD", "url": "https://shop.panoramaresort.com/", "asOf": "2026-12-02"},
    "name": "Panorama",
    "aliases": [],
    "city": "Invermere",
@@ -1880,6 +1937,7 @@
   },
   {
    "id": "sun-peaks",
+   "ticket": {"from": 209, "currency": "CAD", "url": "https://www.sunpeaksresort.com/ski-ride/tickets-passes/compare-ticket-pass-options", "asOf": "2026-12-02"},
    "name": "Sun Peaks",
    "aliases": [],
    "city": "Kamloops",
@@ -1908,6 +1966,7 @@
   },
   {
    "id": "silverstar",
+   "ticket": {"from": 149, "currency": "CAD", "url": "https://www.skisilverstar.com/", "asOf": "2026-12-02"},
    "name": "SilverStar",
    "aliases": [],
    "city": "Vernon",
@@ -1940,6 +1999,7 @@
   },
   {
    "id": "cypress",
+   "ticket": {"from": 119, "currency": "CAD", "url": "https://www.cypressmountain.com/downhill-tickets", "asOf": "2026-12-02"},
    "name": "Cypress Mountain",
    "aliases": [],
    "city": "West Vancouver",
@@ -1972,6 +2032,7 @@
   },
   {
    "id": "tremblant",
+   "ticket": {"from": 156, "currency": "CAD", "url": "https://www.tremblant.ca/plan/tickets-and-passes/winter-lift-tickets", "asOf": "2026-12-02"},
    "name": "Tremblant",
    "aliases": [
     "Mont Tremblant",
@@ -2008,6 +2069,7 @@
   },
   {
    "id": "blue-mountain-on",
+   "ticket": {"from": 59, "currency": "CAD", "url": "https://thebarn.bluemountain.ca/expedia/lift-tickets/", "asOf": "2026-12-02"},
    "name": "Blue Mountain",
    "aliases": [
     "Collingwood"
@@ -2043,6 +2105,7 @@
   },
   {
    "id": "whistler",
+   "ticket": {"from": 202, "currency": "CAD", "url": "https://www.whistler.com/skiing/lift-tickets/", "asOf": "2026-12-02"},
    "name": "Whistler Blackcomb",
    "aliases": [
     "Whistler",
@@ -2079,6 +2142,7 @@
   },
   {
    "id": "fernie",
+   "ticket": {"from": 175, "currency": "CAD", "url": "https://www.skifernie.com/", "asOf": "2026-12-02"},
    "name": "Fernie",
    "aliases": [],
    "city": "Fernie",
@@ -2111,6 +2175,7 @@
   },
   {
    "id": "kicking-horse",
+   "ticket": {"from": 195, "currency": "CAD", "url": "https://www.kickinghorseresort.com/", "asOf": "2026-12-02"},
    "name": "Kicking Horse",
    "aliases": [],
    "city": "Golden",
@@ -2143,6 +2208,7 @@
   },
   {
    "id": "killington",
+   "ticket": {"from": 225, "currency": "USD", "url": "https://killington.com/lift-tickets", "asOf": "2026-12-02"},
    "name": "Killington",
    "aliases": [
     "Pico",
@@ -2173,6 +2239,7 @@
   },
   {
    "id": "sugarbush",
+   "ticket": {"from": 133, "currency": "USD", "url": "https://www.sugarbush.com/plan-your-trip/lift-tickets", "asOf": "2026-12-02"},
    "name": "Sugarbush",
    "aliases": [],
    "city": "Warren",
@@ -2206,6 +2273,7 @@
   },
   {
    "id": "stratton",
+   "ticket": {"from": 127, "currency": "USD", "url": "https://www.stratton.com/plan-your-trip/lift-tickets-season-pass", "asOf": "2026-12-02"},
    "name": "Stratton",
    "aliases": [],
    "city": "Stratton",
@@ -2239,6 +2307,7 @@
   },
   {
    "id": "sunday-river",
+   "ticket": {"from": 69, "currency": "USD", "url": "https://www.sundayriver.com/lift-tickets", "asOf": "2026-12-02"},
    "name": "Sunday River",
    "aliases": [],
    "city": "Newry",
@@ -2271,6 +2340,7 @@
   },
   {
    "id": "sugarloaf",
+   "ticket": {"from": 65, "currency": "USD", "url": "https://www.sugarloaf.com/lift-tickets", "asOf": "2026-12-02"},
    "name": "Sugarloaf",
    "aliases": [],
    "city": "Carrabassett Valley",
@@ -2303,6 +2373,7 @@
   },
   {
    "id": "loon",
+   "ticket": {"from": 159, "currency": "USD", "url": "https://www.loonmtn.com/lift-tickets", "asOf": "2026-12-02"},
    "name": "Loon Mountain",
    "aliases": [],
    "city": "Lincoln",
@@ -2335,6 +2406,7 @@
   },
   {
    "id": "stowe",
+   "ticket": {"from": 169, "currency": "USD", "url": "https://www.stowe.com/plan-your-trip/lift-access/tickets.aspx", "asOf": "2026-12-02"},
    "name": "Stowe",
    "aliases": [],
    "city": "Stowe",
@@ -2368,6 +2440,7 @@
   },
   {
    "id": "okemo",
+   "ticket": {"from": 149, "currency": "USD", "url": "https://www.okemo.com/cart", "asOf": "2026-12-02"},
    "name": "Okemo",
    "aliases": [],
    "city": "Ludlow",
@@ -2401,6 +2474,7 @@
   },
   {
    "id": "mount-snow",
+   "ticket": {"from": 139, "currency": "USD", "url": "https://www.mountsnow.com/cart", "asOf": "2026-12-02"},
    "name": "Mount Snow",
    "aliases": [],
    "city": "West Dover",
@@ -2434,6 +2508,7 @@
   },
   {
    "id": "hunter",
+   "ticket": {"from": 115, "currency": "USD", "url": "https://www.huntermtn.com/plan-your-trip/lift-access/tickets.aspx", "asOf": "2026-12-02"},
    "name": "Hunter Mountain",
    "aliases": [],
    "city": "Hunter",
@@ -2467,6 +2542,7 @@
   },
   {
    "id": "jay-peak",
+   "ticket": {"from": 125, "currency": "USD", "url": "https://jaypeakresort.com/skiing-riding/tickets-passes/202627-lift-tickets", "asOf": "2026-12-02"},
    "name": "Jay Peak",
    "aliases": [],
    "city": "Jay",
@@ -2494,6 +2570,7 @@
   },
   {
    "id": "whiteface",
+   "ticket": {"from": 134, "currency": "USD", "url": "https://whiteface.com/tickets-passes/", "asOf": "2026-12-02"},
    "name": "Whiteface",
    "aliases": [
     "Lake Placid"

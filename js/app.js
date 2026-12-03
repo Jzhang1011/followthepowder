@@ -7,14 +7,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl } from './core.js?v=0e6c00ab2a';
-import { STR, PACK_DEFAULT } from './i18n.js?v=0e6c00ab2a';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=0e6c00ab2a';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=0e6c00ab2a';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=0e6c00ab2a';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=0e6c00ab2a';
-import { wearCard } from './wear.js?v=0e6c00ab2a';
-import { loadParking, renderParking } from './parking.js?v=0e6c00ab2a';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt } from './core.js?v=13e6e5af08';
+import { STR, PACK_DEFAULT } from './i18n.js?v=13e6e5af08';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=13e6e5af08';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=13e6e5af08';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=13e6e5af08';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=13e6e5af08';
+import { wearCard } from './wear.js?v=13e6e5af08';
+import { loadParking, renderParking } from './parking.js?v=13e6e5af08';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -857,6 +857,19 @@ function renderIntel() {
     <p class="note">${t('snow_rep_note', src, esc(snowWhen))}</p>`;
 }
 
+function renderTickets() {
+  const r = resort(); const tk = r.ticket; const el = $('#tickets');
+  if (!el) return;
+  if (!tk?.from) { el.innerHTML = ''; el.style.display = 'none'; return; }
+  el.style.display = '';
+  const price = ticketTxt(tk);
+  const checked = tk.asOf ? t('tix_checked', new Intl.DateTimeFormat(state.lang === 'zh' ? 'zh-CN' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(tk.asOf + 'T12:00:00'))) : '';
+  el.innerHTML = `<div class="sec-h"><h2>🎟️ ${esc(t('tix_h'))} · ${esc(r.short)}</h2></div>
+    <div class="tix"><b>${esc(t('tix_from', price))}</b><span class="muted">${esc(t('tix_adult'))}</span>
+    ${tk.url ? `<a class="btn" href="${esc(tk.url)}" target="_blank" rel="noopener">${esc(t('tix_buy'))} ↗</a>` : ''}</div>
+    <p class="note">${esc(t('tix_note'))}${checked ? ` ${esc(checked)}` : ''}</p>`;
+}
+
 function renderOutlook() {
   const u = U();
   const cur = resort();
@@ -1295,7 +1308,7 @@ function safe(id, fn) {
 function renderAll() {
   safe('nav', renderChrome);
   safe('start', () => { state.startUI?.relabel(); updateStartMsg(); });
-  safe('verdict', renderVerdict); safe('mountains', renderResortCards); safe('intel', renderIntel); safe('outlook', renderOutlook);
+  safe('verdict', renderVerdict); safe('mountains', renderResortCards); safe('intel', renderIntel); safe('tickets', renderTickets); safe('outlook', renderOutlook);
   safe('weather', renderWeather); safe('roads', renderRoads); safe('wear', renderWear); safe('resorts', renderResorts);
   safe('pack', renderPack); safe('alts', () => renderAlts(resort().id, $('#alts'))); safe('sources', renderSources);
 }

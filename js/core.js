@@ -7,6 +7,11 @@ export const EVENT_CLASSES = ['chainLaws', 'roadClosures', 'roadReports', 'winte
 // Canonical resort page: /resorts/<id>/ (the site Worker serves index.html with per-resort meta there).
 export const resortUrl = id => `/resorts/${encodeURIComponent(id)}/`;
 
+/* ---------------- Lift ticket "from" price ---------------- */
+// Ticket price is a researched snapshot (adult day ticket, lowest standard rate),
+// not a live quote. USD shows "$85", CAD shows "C$202".
+export const ticketTxt = t => t?.from != null ? (t.currency === 'CAD' ? `C$${Math.round(t.from)}` : `$${Math.round(t.from)}`) : null;
+
 /* ---------------- Weather (Open-Meteo) ---------------- */
 
 const HOURLY = ['temperature_2m', 'apparent_temperature', 'precipitation', 'rain', 'showers', 'snowfall',

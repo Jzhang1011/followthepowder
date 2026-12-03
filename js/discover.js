@@ -1,10 +1,10 @@
 // Resort discovery (default home) + basic resort view for catalog resorts without a full dashboard.
 // Data: data/catalog.json (static, verified) + api/catalog-conditions.json (Open-Meteo model, refreshed hourly by
 // the ski-data Worker; resort-published base depth / terrain open / lifts / 24 h snow where Follow the Powder reads a public feed) + api/forecast.json?r=<id> (basic view).
-import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl } from './core.js?v=0b0837216c';
-import { STR } from './i18n.js?v=0b0837216c';
-import { getRoute, getTable } from './start.js?v=0b0837216c';
-import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=0b0837216c';
+import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt } from './core.js?v=13e6e5af08';
+import { STR } from './i18n.js?v=13e6e5af08';
+import { getRoute, getTable } from './start.js?v=13e6e5af08';
+import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=13e6e5af08';
 
 const S = {
   en: {
@@ -19,7 +19,7 @@ const S = {
     d_view: 'View conditions', d_addfav: 'Add to favorites', d_remfav: 'Remove from favorites', d_compare: 'Compare', d_compare_n: 'Compare {0}', d_clear: 'Clear',
     d_temp: 'summit now', d_new: 'new 24 h', d_fc72: 'next 72 h', d_drive: 'drive', d_nt: 'no traffic', d_straight: 'straight-line', d_wind: 'summit wind',
     d_open: 'Open', d_closed: 'Closed', d_lifts: '{0}/{1} lifts', d_nolift: 'Lifts not reported', d_upd: 'Updated {0}', d_model: 'Snowfall forecast, temperature and wind: Open-Meteo model estimate. Base depth, terrain open, lifts and ✓ new snow: the resort’s own published report; “Not reported” when it doesn’t publish one Follow the Powder can read.',
-    d_base: 'base depth', d_terrain: 'terrain open', d_nr: 'Not reported', d_acres: '{0}/{1} acres open', d_trails: '{0}/{1} trails open', d_rep_src: 'Resort report: {0}', d_dist_start: 'Distance from start', d_rep: 'resort-reported',
+    d_base: 'base depth', d_terrain: 'terrain open', d_nr: 'Not reported', d_acres: '{0}/{1} acres open', d_trails: '{0}/{1} trails open', d_rep_src: 'Resort report: {0}', d_dist_start: 'Distance from start', d_rep: 'resort-reported', d_tix: 'Lift tickets from {0}',
     d_fav_empty: 'No favorites yet. Tap ☆ on any resort to save it here.', d_none: 'No resorts match these filters.', d_results: 'Results for “{0}”', d_nearby: 'Near {0}',
     d_cond_na: 'Conditions are temporarily unavailable. Resort details still work.', d_nresorts: '{0} resorts', d_full: 'Full dashboard', d_basic: 'Basic',
     d_score: 'Ski-day score', d_score_help: 'Score out of 100. Snow up to 35 pts (new 24 h snow ×4 + next-72 h forecast ×1.5, in inches; the resort’s reported 24 h snow when it has one, otherwise the model). Base depth up to 15 and terrain open up to 20, both resort-reported and scored against the deepest base and the most terrain open that any resort reports today (so early-season 9% open can earn full points). Weather up to 15: summit wind up to 10 (full under 10 mph, zero at 40 mph+) and summit temperature up to 5 (best 15–30°F); temperature is no longer on the card but still counts a little. Distance from your starting point up to 15 (straight-line: full within 100 km / 60 mi, zero beyond 800 km / 500 mi). If a resort doesn’t report base depth or terrain, that part gets half points, so missing data neither lifts nor sinks it. A resort that reports itself closed is scored ×0.3.',
@@ -65,7 +65,7 @@ const S = {
     d_view: '查看雪况', d_addfav: '加入收藏', d_remfav: '取消收藏', d_compare: '对比', d_compare_n: '对比 {0} 个', d_clear: '清除',
     d_temp: '山顶现在', d_new: '24小时新雪', d_fc72: '未来72小时', d_drive: '车程', d_nt: '未计路况', d_straight: '直线距离', d_wind: '山顶风速',
     d_open: '营业中', d_closed: '已关闭', d_lifts: '缆车 {0}/{1}', d_nolift: '缆车未公布', d_upd: '更新于 {0}', d_model: '降雪预报、气温和风：Open-Meteo 模型估算。雪底深度、雪道开放、缆车和带 ✓ 的新雪：来自雪场自己公布的报告；雪场没有可读取的报告时显示“未公布”。',
-    d_base: '雪底深度', d_terrain: '雪道开放', d_nr: '未公布', d_acres: '已开放 {0}/{1} 英亩', d_trails: '已开放 {0}/{1} 条雪道', d_rep_src: '雪场报告：{0}', d_dist_start: '距出发地', d_rep: '雪场公布',
+    d_base: '雪底深度', d_terrain: '雪道开放', d_nr: '未公布', d_acres: '已开放 {0}/{1} 英亩', d_trails: '已开放 {0}/{1} 条雪道', d_rep_src: '雪场报告：{0}', d_dist_start: '距出发地', d_rep: '雪场公布', d_tix: '缆车票 {0} 起',
     d_fav_empty: '还没有收藏。点任意雪场上的 ☆ 即可收藏。', d_none: '没有符合筛选条件的雪场。', d_results: '“{0}” 的搜索结果', d_nearby: '{0} 附近',
     d_cond_na: '雪况暂时无法获取，雪场详情仍可查看。', d_nresorts: '{0} 个雪场', d_full: '完整看板', d_basic: '基础',
     d_score: '滑雪日评分', d_score_help: '满分 100。降雪最高 35 分（24 小时新雪英寸 ×4 + 未来 72 小时预报降雪英寸 ×1.5；有雪场公布的 24 小时新雪就用公布值，否则用模型）。雪底深度最高 15 分、雪道开放最高 20 分，均为雪场公布数据，并与今天所有雪场公布的最深雪底和最高开放比例相比（所以早季开放 9% 也可能拿满分）。天气最高 15 分：山顶风速最高 10 分（10 mph 以下满分，40 mph 以上 0 分），山顶气温最高 5 分（15–30°F 最佳）；气温不再显示在卡片上，但仍占少量分数。距出发地最高 15 分（直线距离：100 公里 / 60 英里内满分，超过 800 公里 / 500 英里为 0）。雪场没有公布雪底或雪道数据时，该项给一半分，既不加分也不拖累。雪场公布关闭则 ×0.3。',
@@ -387,6 +387,7 @@ function card(r, { rank } = {}) {
         <button type="button" class="dfav${f ? ' on' : ''}" data-fav="${r.id}" aria-pressed="${f}" aria-label="${esc(tr(f ? 'd_remfav' : 'd_addfav'))}" title="${esc(tr(f ? 'd_remfav' : 'd_addfav'))}">${f ? '★' : '☆'}</button></div>
       <div class="dfoot">${statusHtml(r)}<span class="dseason">${esc(seasonTxt(r))}</span></div>
       <div class="dstats">${statsHtml(r, u)}</div>
+      ${ticketTxt(r.ticket) ? `<div class="dtix"><a href="${resortUrl(r.id)}" data-open="${r.id}">🎟️ ${esc(tr('d_tix', ticketTxt(r.ticket)))}</a></div>` : ''}
       <div class="dact"><button type="button" class="dgo" data-open="${r.id}">${esc(tr('d_view'))} →</button>
         <label class="dcmp"><input type="checkbox" data-cmp="${r.id}"${D.cmp.includes(r.id) ? ' checked' : ''}${!D.cmp.includes(r.id) && D.cmp.length >= 4 ? ' disabled' : ''}> ${esc(tr('d_compare'))}</label>
         <span class="dupd">${c || report(r) ? esc(cardUpd(r)) : ''}</span></div>
