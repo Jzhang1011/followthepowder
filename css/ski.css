@@ -422,6 +422,7 @@ section{scroll-margin-top:70px}
 .bhero{padding:22px 0 18px}
 .bhead{display:flex;align-items:center;gap:10px;margin-top:14px}
 .bhead .q{margin:0}
+.hero-in .bhead{margin:8px 0 18px}
 .bmeta2{color:#dbe6f0;font-size:14px;margin:6px 0 16px;text-shadow:0 1px 8px rgba(0,0,0,.3)}
 .blimit{position:relative;background:rgba(242,140,56,.16);border:1px solid rgba(242,140,56,.55);color:#ffe3c8;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:12px 0 0}
 .bchart{width:100%;height:auto;display:block}

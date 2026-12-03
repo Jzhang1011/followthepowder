@@ -7,14 +7,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt } from './core.js?v=e49fabfe37';
-import { STR, PACK_DEFAULT } from './i18n.js?v=e49fabfe37';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=e49fabfe37';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=e49fabfe37';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=e49fabfe37';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=e49fabfe37';
-import { wearCard } from './wear.js?v=e49fabfe37';
-import { loadParking, renderParking } from './parking.js?v=e49fabfe37';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt } from './core.js?v=7509cd4c96';
+import { STR, PACK_DEFAULT } from './i18n.js?v=7509cd4c96';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=7509cd4c96';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=7509cd4c96';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=7509cd4c96';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=7509cd4c96';
+import { wearCard } from './wear.js?v=7509cd4c96';
+import { loadParking, renderParking } from './parking.js?v=7509cd4c96';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -672,11 +672,24 @@ function roadCheck(r, route) {
   const segN = id => { const sg = dyn.segments[id]; return sg ? `${sg.key} · ${km(sg.km * 1000)}` : id; };
   return { at: roadsSlot(r).at, reasons: v.reasons.filter(x => GROUP[x.kind] === 'road').map(x => ({ ...x, text: reasonText(x), segLabel: x.seg ? segN(x.seg) : '' })) };
 }
+/** Favorite star next to the dashboard resort name (mirrors the basic view). */
+function renderDashFav() {
+  const b = $('#dash-fav'); if (!b) return;
+  const f = favs().includes(state.resort);
+  b.dataset.fav = state.resort;
+  b.classList.toggle('on', f);
+  b.setAttribute('aria-pressed', String(f));
+  b.textContent = f ? '★' : '☆';
+  const label = f ? 'Remove from favorites' : 'Add to favorites';
+  b.setAttribute('aria-label', label); b.title = label;
+}
+
 function renderVerdict() {
   const r = resort(); const v = verdict(r); const u = U();
   const i = intelFor(r); const days = daysFor(r); const now = nowRow(r, 'base');
   const rec = recommend(r, v, i);
   $$('#dash-q').textContent = t('q_dyn', L(r.name));
+  renderDashFav();
   const hero = $$('#hero'); if (r.photo?.src) hero.style.setProperty('--hero-img', `url('${new URL(r.photo.src, location.href).href}')`);
   $$('#hero-credit').innerHTML = r.photo ? `📷 ${esc(r.photo.credit)} · <a href="${esc(r.photo.page)}" target="_blank" rel="noopener">${esc(r.photo.license)}</a>` : '';
   const bad = [...v.reasons].filter(x => x.level === 'nogo' || x.level === 'caution').sort((a, b) => SEV[a.level] - SEV[b.level]);
@@ -1368,6 +1381,7 @@ function bind() {
     if (e.target.closest('#mnav a:not([data-home-link]):not([data-plan-link])')) closeMenu();
   });
   $('#btn-refresh').onclick = () => { if (state.view === 'dash') refresh(); else { const b = $('#btn-refresh'); b.classList.add('spin'); loadConditions(true).finally(() => { b.classList.remove('spin'); renderView(); }); } };
+  const df = $('#dash-fav'); if (df) df.onclick = e => { e.preventDefault(); toggleFav(state.resort); renderDashFav(); };
   document.addEventListener('click', e => {
     const rc = e.target.closest('[data-resort]');
     if (rc && (!e.target.closest('details') || e.target.closest('.omore'))) { state.resort = rc.dataset.resort; LS.set('resort', state.resort); track('resort_select', state.resort); selectResort(state.resort, 'card'); resetStartForResort(resort()); try { addRecent(state.resort); history.replaceState({ resort: state.resort }, '', resortUrl(state.resort)); } catch {} syncWx(); renderAll(); routeAll(); if (state.view === 'dash') ensureWx(); if (rc.classList.contains('orow') || rc.classList.contains('rcard')) $('#verdict').scrollIntoView({ behavior: 'smooth' }); return; }

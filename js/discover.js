@@ -1,10 +1,10 @@
 // Resort discovery (default home) + basic resort view for catalog resorts without a full dashboard.
 // Data: data/catalog.json (static, verified) + api/catalog-conditions.json (Open-Meteo model, refreshed hourly by
 // the ski-data Worker; resort-published base depth / terrain open / lifts / 24 h snow where Follow the Powder reads a public feed) + api/forecast.json?r=<id> (basic view).
-import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt } from './core.js?v=3953694afb';
-import { STR } from './i18n.js?v=3953694afb';
-import { getRoute, getTable } from './start.js?v=3953694afb';
-import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=3953694afb';
+import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt } from './core.js?v=7509cd4c96';
+import { STR } from './i18n.js?v=7509cd4c96';
+import { getRoute, getTable } from './start.js?v=7509cd4c96';
+import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=7509cd4c96';
 
 const S = {
   en: {
@@ -171,7 +171,7 @@ const LSd = {
   get: (k, d) => { try { const v = JSON.parse(localStorage.getItem('ski.' + k)); return Array.isArray(d) ? (Array.isArray(v) ? v : d) : (v ?? d); } catch { return d; } },
   set: (k, v) => { try { localStorage.setItem('ski.' + k, JSON.stringify(v)); } catch {} }
 };
-const favs = () => LSd.get('favs', []).filter(id => D.byId.has(id));
+export const favs = () => LSd.get('favs', []).filter(id => D.byId.has(id));
 const recents = () => LSd.get('recent', []).filter(id => D.byId.has(id));
 export const catalogResort = id => D.byId.get(id) || null;
 /** The resort's own lift/terrain/snow report as fetched for the catalog (null when none / not loaded). */
@@ -293,7 +293,7 @@ export function resortFromUrl() {
   return new URLSearchParams(location.search).get('resort');
 }
 export function addRecent(id) { const r = [id, ...LSd.get('recent', []).filter(x => x !== id && typeof x === 'string')].slice(0, 8); LSd.set('recent', r); }
-function toggleFav(id) {
+export function toggleFav(id) {
   const f = favs(); const on = f.includes(id);
   LSd.set('favs', on ? f.filter(x => x !== id) : [...f, id]);
   X.track('disc_fav', on ? 'remove' : 'add', { resort_id: id });
