@@ -7,14 +7,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt } from './core.js?v=3953694afb';
-import { STR, PACK_DEFAULT } from './i18n.js?v=3953694afb';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=3953694afb';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=3953694afb';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=3953694afb';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=3953694afb';
-import { wearCard } from './wear.js?v=3953694afb';
-import { loadParking, renderParking } from './parking.js?v=3953694afb';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt } from './core.js?v=e49fabfe37';
+import { STR, PACK_DEFAULT } from './i18n.js?v=e49fabfe37';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=e49fabfe37';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=e49fabfe37';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=e49fabfe37';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=e49fabfe37';
+import { wearCard } from './wear.js?v=e49fabfe37';
+import { loadParking, renderParking } from './parking.js?v=e49fabfe37';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -652,12 +652,12 @@ const UI = {
   tile: (ic, val, label, sub = '', naTxt = t('unavailable_short')) => `<div class="tile"><span class="ti">${ic}</span>${val != null ? `<b>${val}</b>` : `<b class="nr">${esc(naTxt)}</b>`}<span>${esc(label)}</span>${sub ? `<small class="dnote">${sub}</small>` : ''}</div>`,
   grow: (label, val, cls = '', note = '') => `<li class="grow"><span class="gk">${esc(label)}</span><span class="gv${cls ? ` g-${cls}` : ''}">${val}${note ? `<small>${note}</small>` : ''}</span></li>`,
   /** "What you should know before heading out". groups = [{g:'mountain'|'road'|'weather', items:[{level, text, src, det}], empty, note}] */
-  know: (groups, extra = '') => `<h2 class="know-h">${esc(t('know_h'))}</h2>${groups.map(({ g, items, empty, note }) => {
+  know: (groups, extra = '', checkedAt = '') => `<h2 class="know-h">${esc(t('know_h'))}</h2>${groups.map(({ g, items, empty, note }) => {
     const l = [...items].sort((a, b) => SEV[a.level] - SEV[b.level]);
     const issues = l.filter(x => x.level !== 'go'), ok = l.filter(x => x.level === 'go');
     const srcs = [...new Set(l.map(x => x.src).filter(Boolean))].join(' · ');
     const row = x => `<li class="rrow">${sevPill(x.level)}${x.det ? `<details><summary>${esc(x.text)} <small class="rsrc">${esc(x.src || '')}</small></summary><p>${x.det}</p></details>` : `<span>${esc(x.text)} <small class="rsrc">${esc(x.src || '')}</small></span>`}</li>`;
-    const checks = ok.length ? `<li class="rrow rok">${sevPill('go')}<span><b>${esc(t('checked_h'))}:</b> ${ok.map(x => esc(x.text)).join(' · ')} <small class="rsrc">${esc([...new Set(ok.map(x => x.src).filter(Boolean))].join(' · '))}</small></span></li>` : '';
+    const checks = ok.length ? `<li class="rrow rok">${sevPill('go')}<span><b>${esc(t('checked_h'))}${checkedAt ? ` · ${esc(checkedAt)}` : ''}:</b> ${ok.map(x => esc(x.text)).join(' · ')} <small class="rsrc">${esc([...new Set(ok.map(x => x.src).filter(Boolean))].join(' · '))}</small></span></li>` : '';
     const none = !l.length ? `<li class="rrow">${sevPill('unknown')}<span>${esc(empty || t('unavailable'))}</span></li>` : '';
     return `<div class="kgrp"><h3>${esc(t('grp_' + g))}${srcs ? ` <small class="muted">· ${esc(srcs)}</small>` : ''}</h3><ul class="rlist">${issues.map(row).join('')}${checks}${none}</ul>${note ? `<p class="small muted">${esc(note)}</p>` : ''}</div>`;
   }).join('')}${extra}`
@@ -789,7 +789,7 @@ function renderVerdict() {
     det: [x.seg ? `<b>${esc(segName(r, x.seg))}</b>` : '', x.ev?.detail ? esc(wyHtmlDecode(x.ev.detail)) : '', x.alert?.headline ? esc(wyHtmlDecode(x.alert.headline)) : '', x.kind === 'resort' && x.note ? esc(x.note) : ''].filter(Boolean).join('<br>') });
   const groups = ['mountain', 'road', 'weather'].map(g => ({ g, items: v.reasons.filter(x => (GROUP[x.kind] || 'weather') === g).map(item),
     empty: g === 'mountain' ? intelNa(r) : t('unavailable'), note: g === 'weather' ? weatherNote() : '' }));
-  $$('#why').innerHTML = UI.know(groups, v.reasons.some(x => x.kind === 'chain') ? `<details class="more"><summary>ⓘ ${esc(t('more_info'))}</summary><p class="small muted">${esc(t('traction_help'))}</p></details>` : '');
+  $$('#why').innerHTML = UI.know(groups, v.reasons.some(x => x.kind === 'chain') ? `<details class="more"><summary>ⓘ ${esc(t('more_info'))}</summary><p class="small muted">${esc(t('traction_help'))}</p></details>` : '', when);
 }
 const weatherNote = () => t('vis_note');
 /** Count CDOT reasons of some kinds on the route: main vs minor/other-direction. */
@@ -872,6 +872,39 @@ function renderTickets() {
     <p class="note">${esc(t('tix_note'))}${checked ? ` ${esc(checked)}` : ''}</p>`;
 }
 
+/** "Did this help?" — one-tap feedback, stored in the ski-data Worker (KV). */
+function renderFeedback() {
+  const r = resort(); const el = $('#feedback');
+  if (!el) return;
+  const key = `fb:${r.id}`;
+  if (LS.get(key, null)) { el.innerHTML = `<div class="sec-h"><h2>💬 ${esc(t('fb_q'))}</h2></div><p class="muted">${esc(t('fb_again'))}</p>`; return; }
+  el.innerHTML = `<div class="sec-h"><h2>💬 ${esc(t('fb_q'))}</h2></div>
+    <div class="fb-btns">
+      <button type="button" class="btn" data-fb="yes">${esc(t('fb_yes'))}</button>
+      <button type="button" class="btn" data-fb="no">${esc(t('fb_no'))}</button>
+    </div>
+    <div class="fb-note" hidden>
+      <p class="muted">${esc(t('fb_thanks'))}</p>
+      <label class="small muted">${esc(t('fb_note'))}</label>
+      <textarea rows="2" maxlength="500" data-fb-comment></textarea>
+      <button type="button" class="btn" data-fb-send>${esc(t('fb_send'))}</button>
+    </div>`;
+  const send = (helpful, comment) => {
+    fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ helpful, resort: r.id, comment: comment || '', page: location.pathname }) }).catch(() => {});
+  };
+  el.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => {
+    LS.set(key, b.dataset.fb);
+    send(b.dataset.fb, '');
+    el.querySelector('.fb-note').hidden = false;
+    el.querySelectorAll('[data-fb]').forEach(x => x.disabled = true);
+  });
+  el.querySelector('[data-fb-send]').onclick = () => {
+    const c = el.querySelector('[data-fb-comment]').value.trim();
+    if (c) send(LS.get(key, 'yes'), c);
+    el.querySelector('.fb-note').innerHTML = `<p class="muted">${esc(t('fb_sent'))}</p>`;
+  };
+}
+
 function renderOutlook() {
   const u = U();
   const cur = resort();
@@ -895,7 +928,8 @@ function renderOutlook() {
     </div>`;
   });
   const more = rows.length > 3 ? `<details class="more omore"><summary>${esc(t('show_all'))} (${rows.length})</summary>${rows.slice(3).join('')}</details>` : '';
-  $('#outlook').innerHTML = `<h2>${esc(t('outlook_h'))}</h2>${rows.slice(0, 3).join('')}${more}<p class="note">${esc(t('outlook_src'))}</p>`;
+  const upd = state.wx.at ? ` · ${esc(t('b_forecast', ago(state.wx.at)))}` : '';
+  $('#outlook').innerHTML = `<h2>${esc(t('outlook_h'))}</h2>${rows.slice(0, 3).join('')}${more}<p class="note">${esc(t('outlook_src'))}${upd}</p>`;
 }
 
 function segCtl(name, opts, cur) {
@@ -1293,7 +1327,7 @@ function renderSources() {
   const fi = freshness('intel', r);
   const roadsItem = r?.region === 'CA' ? item('src_roads_ca', 'roads', r) : r?.region === 'NE' ? item('src_roads_ne', 'roads', r) : r?.region === 'RK' ? item(rkMeta(r)?.srcRoads || 'src_roads', 'roads', r) : r?.region === 'PNW' ? item(pnwMeta(r)?.srcRoads || 'src_roads', 'roads', r) : r?.region === 'CAN' ? item(canMeta(r)?.srcRoads || 'src_roads', 'roads', r) : item(r?.region === 'UT' ? 'src_roads_ut' : 'src_roads', 'roads', r);
   $('#sources').innerHTML = roadsItem + item('src_weather', 'wx') + item('src_alerts', 'alerts')
-    + `<span class="${cls(fi)}">${esc(t('intel_h'))}: ${esc(fi.text)}${state.intel.at ? ` · ${esc(fmtTime(state.intel.at))} · ${esc(via(state.intel.mode))}` : ''}</span>`
+    + `<span class="${cls(fi)}">${esc(t('intel_h'))}: ${esc(fi.text)}${(() => { const ii = intelFor(r); const at = ii?.asOf || ii?.fetchedAt || state.intel.at; return at ? ` · ${esc(fmtTime(at))} · ${esc(via(state.intel.mode))}` : ''; })()}</span>`
     + (state.camsAt ? `<span class="${ageMin(state.camsAt) > 60 ? 'snap' : 'ok'}">${esc(t('cameras'))}: ${esc(t('cam_list'))} ${esc(ago(state.camsAt))}</span>` : '');
   $('#credits').innerHTML = state.cfg.resorts.filter(r => r.photo).map(r => `${esc(r.short)} ${esc(t('photo_by', r.photo.credit))}, <a href="${esc(r.photo.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="${esc(r.photo.licenseUrl)}" target="_blank" rel="noopener">${esc(r.photo.license)}</a>`).join(' · ');
 }
@@ -1312,7 +1346,7 @@ function renderAll() {
   safe('start', () => { state.startUI?.relabel(); updateStartMsg(); });
   safe('verdict', renderVerdict); safe('mountains', renderResortCards); safe('intel', renderIntel); safe('tickets', renderTickets); safe('outlook', renderOutlook);
   safe('weather', renderWeather); safe('roads', renderRoads); safe('wear', renderWear); safe('resorts', renderResorts);
-  safe('pack', renderPack); safe('alts', () => renderAlts(resort().id, $('#alts'))); safe('sources', renderSources);
+  safe('pack', renderPack); safe('alts', () => renderAlts(resort().id, $('#alts'))); safe('feedback', renderFeedback); safe('sources', renderSources);
 }
 
 function bind() {

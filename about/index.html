@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WQH2HB5M');</script>
+  <!-- End Google Tag Manager -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>About — Follow the Powder</title>
+  <meta name="description" content="What Follow the Powder is, who runs it, where the data comes from, how the ski-day score works, and what the site cannot tell you." />
+  <link rel="canonical" href="https://followthepowder.com/about/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Follow the Powder" />
+  <meta property="og:title" content="About — Follow the Powder" />
+  <meta property="og:description" content="An independent ski-conditions site: our data sources, how the ski-day score works, and the limits of what we can tell you." />
+  <meta property="og:url" content="https://followthepowder.com/about/" />
+  <meta name="theme-color" content="#14283F" />
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="../img/favicon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../css/ski.css?v=e49fabfe37" />
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQH2HB5M"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/"><img class="logo" src="../img/logo.svg" width="32" height="32" alt="" aria-hidden="true"><b data-i18n="title">Follow the Powder</b></a>
+      <nav class="mainnav" id="mainnav" aria-label="Follow the Powder">
+        <a href="/" data-i18n="nav_resorts">Resorts</a>
+        <a href="/what-to-wear/" data-i18n="nav_wear">What to Wear</a>
+        <a href="/learn/" data-i18n="nav_learn">Learn</a>
+      </nav>
+      <div class="toggles">
+        <button class="pill" type="button" data-lang-toggle data-i18n="lang" aria-label="Language">中文</button>
+        <button class="pill" type="button" data-units-toggle data-units-label aria-label="Units">°F</button>
+        <a class="plan-cta" href="/?plan=1"><span data-i18n="nav_plan">Plan My Ski Day</span> →</a>
+        <button id="btn-menu" class="pill icon hamb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">☰</button>
+      </div>
+    </div>
+    <div class="mnav wrap" id="mnav" hidden>
+      <a href="/" data-i18n="nav_resorts">Resorts</a>
+      <a href="/what-to-wear/" data-i18n="nav_wear">What to Wear</a>
+      <a href="/learn/" data-i18n="nav_learn">Learn</a>
+      <a href="/?plan=1" class="mnav-cta"><span data-i18n="nav_plan">Plan My Ski Day</span> →</a>
+      <div class="mnav-toggles">
+        <button class="pill" type="button" data-units-toggle data-units-label aria-label="Units">°F</button>
+        <button class="pill" type="button" data-lang-toggle data-i18n="lang" aria-label="Language">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="sub-hero">
+      <h1 class="q">About Follow the Powder</h1>
+      <p class="note">Last updated: December 3, 2026</p>
+    </div>
+
+    <section class="block">
+      <p>Follow the Powder helps skiers decide where to ski, what conditions to expect, and what to wear — before leaving home. It covers 77 resorts across Colorado, Utah, California, the Northeast, the Rockies, the Pacific Northwest, and Canada, and it is free to use. It is built by <a href="https://madeformyfamily.com/">MadeForMyKids</a>, a family project. If you have questions, contact us at <a href="mailto:admin@followthepowder.com">admin@followthepowder.com</a>.</p>
+    </section>
+
+    <section class="block">
+      <h2>Independent</h2>
+      <p>Follow the Powder is independent. It is not affiliated with any resort, ski pass (Ikon, Epic, Indy), tourism board, or gear brand, and no resort pays to be listed or to rank higher. There are no sponsored placements. The ranking is driven by data — snow, base depth, terrain open, weather, and distance — not by commercial relationships. If that ever changes, we will say so on this page.</p>
+    </section>
+
+    <section class="block">
+      <h2>Where the data comes from</h2>
+      <p>Every number on the site comes from one of these sources, and each resort dashboard names its own source:</p>
+      <ul>
+        <li><b>Resort snow reports.</b> The resort&rsquo;s own published report — lifts open, trails open, base depth, and snowfall — read from the resort&rsquo;s official website or API. Each dashboard says which report it used and when the resort published it. Two resorts (Alyeska and Whiteface) do not publish a report our server can read, so they show &ldquo;Not reported&rdquo; for those numbers.</li>
+        <li><b>Weather forecasts.</b> The Open-Meteo weather model, at summit and mid-mountain grid points. Forecasts are model estimates, not measurements, and they are labelled as such wherever they appear.</li>
+        <li><b>Road conditions.</b> State sources — CDOT COtrip, UDOT, Caltrans, Tri-State 511, 511NY, MassDOT, WYDOT, MDT, Idaho 511, NMRoads, WSDOT, ODOT TripCheck, Alaska 511, DriveBC, 511 Alberta, Qu&eacute;bec 511, and Ontario 511 — plus National Weather Service alerts.</li>
+        <li><b>Drive times.</b> OpenStreetMap and OSRM routing from your starting point. These are estimates with no live traffic.</li>
+        <li><b>Resort facts.</b> Wikipedia and the pass sites (ikonpass.com, epicpass.com, indypass.com) for resort details such as passes and elevation.</li>
+        <li><b>Lift ticket prices.</b> Researched from each resort&rsquo;s official ticket page. They are a snapshot — checked December 2, 2026 — not a live quote, and they move with date and demand. Always confirm with the resort before you buy.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>How the ski-day score works</h2>
+      <p>Each resort gets a ski-day score from 0 to 100. It is our recommendation — a synthesis of the numbers below — not a measurement. Tap the &#9432; on any resort card to see its breakdown.</p>
+      <ul>
+        <li><b>Snow, up to 35 points.</b> New snow in the last 24 hours (&times;4) plus forecast snow over the next 72 hours (&times;1.5), in inches. We use the resort&rsquo;s reported 24-hour snow when it has one, otherwise the model estimate.</li>
+        <li><b>Base depth, up to 15 points,</b> and <b>terrain open, up to 20 points</b> — both resort-reported, scored against the deepest base and the most terrain open that any resort reports that day.</li>
+        <li><b>Weather, up to 15 points.</b> Summit wind up to 10 (full marks under 10 mph, zero at 40 mph and above) and summit temperature up to 5 (best between 15 and 30&deg;F).</li>
+        <li><b>Distance, up to 15 points,</b> from your starting point (straight line: full marks within 100 km / 60 mi, zero beyond 800 km / 500 mi).</li>
+      </ul>
+      <p>If a resort does not report base depth or terrain, that part gets half points, so missing data neither lifts nor sinks it. A resort that reports itself closed is scored &times;0.3. The verdict on each dashboard (GO, CAUTION, or NO-GO) is derived from the same data — road conditions, the resort&rsquo;s report, and the forecast — and the page lists the reasons behind it.</p>
+      <p>The what-to-wear recommendations come from the summit feels-like temperature: mild, cold, very cold, or extreme cold, each with its own base, mid, and outer layers plus extras.</p>
+    </section>
+
+    <section class="block">
+      <h2>What the site cannot tell you</h2>
+      <ul>
+        <li><b>Forecasts can be wrong.</b> They are model estimates, and snowfall especially varies by elevation and microclimate.</li>
+        <li><b>Resort reports are self-reported</b> and can be delayed. A resort&rsquo;s numbers are only as fresh as its last update, and the site shows that time on every dashboard.</li>
+        <li><b>Data can be up to 2 hours old.</b> We refresh on a schedule; the site shows the last-updated time so you can judge for yourself.</li>
+        <li><b>Lift ticket prices drift.</b> They are a researched snapshot, not a live price.</li>
+        <li><b>Drive times ignore traffic and closures.</b> Check the state road source before you leave.</li>
+        <li><b>Coverage is not complete.</b> A few resorts do not publish a report we can read, and some feeds go down. When we have no data, we say so rather than guessing.</li>
+      </ul>
+      <p>Follow the Powder is a planning aid. Always confirm conditions with the resort and the state road source before you go.</p>
+    </section>
+
+    <section class="block">
+      <h2>Feedback</h2>
+      <p>This site is new, and the recommendations are only useful if they actually help you pick a better ski day. On any resort dashboard you can tap &ldquo;Did this help?&rdquo; to tell us whether it did, and add a note about what was right or wrong. You can also email <a href="mailto:admin@followthepowder.com">admin@followthepowder.com</a> any time.</p>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer class="foot">
+      <div class="foot-grid">
+        <div class="foot-brand" id="foot-about">
+          <a class="brand" href="/"><img class="logo" src="../img/logo.svg" width="32" height="32" alt="" aria-hidden="true"><b>Follow the Powder</b></a>
+          <p data-i18n="foot_about">Follow the Powder helps skiers decide where to ski, what conditions to expect, and what to wear — before leaving home.</p>
+        </div>
+        <nav class="foot-col" aria-label="Product">
+          <h3 data-i18n="foot_product">Product</h3>
+          <a href="/" data-i18n="nav_resorts">Resorts</a>
+          <a href="/what-to-wear/" data-i18n="nav_wear">What to Wear</a>
+          <a href="/learn/" data-i18n="nav_learn">Learn</a>
+          <a href="/?plan=1" data-i18n="nav_plan">Plan My Ski Day</a>
+        </nav>
+        <nav class="foot-col" aria-label="Company">
+          <h3 data-i18n="foot_company">Company</h3>
+          <a href="/about/" data-i18n="nav_about">About</a>
+          <a href="mailto:admin@followthepowder.com" data-i18n="nav_contact">Contact</a>
+          <a href="/privacy/" data-i18n="nav_privacy">Privacy Policy</a>
+          <a href="/terms/" data-i18n="nav_terms">Terms of Use</a>
+        </nav>
+      </div>
+      <p data-i18n="footer"></p>
+      <p data-i18n="footer_disc"></p>
+      <p class="small" data-i18n="privacy_note" id="privacy-note"></p>
+      <p class="small" id="foot-terms" data-i18n="foot_terms"></p>
+    </footer>
+  </div>
+
+  <script type="module" src="../js/site.js?v=e49fabfe37"></script>
+</body>
+</html>

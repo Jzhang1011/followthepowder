@@ -15,5 +15,6 @@ const stamp = (f, re) => { const p = join(root, f); const s = readFileSync(p, 'u
 stamp('index.html', /((?:href|src)="(?:css\/ski\.css|js\/app\.js))(?:\?v=[A-Za-z0-9]+)?(")/g);
 stamp('what-to-wear/index.html', /((?:href|src)="\.\.\/(?:css\/ski\.css|js\/(?:site|wear-page)\.js))(?:\?v=[A-Za-z0-9]+)?(")/g);
 stamp('learn/index.html', /((?:href|src)="\.\.\/(?:css\/ski\.css|js\/site\.js))(?:\?v=[A-Za-z0-9]+)?(")/g);
+stamp('about/index.html', /((?:href|src)="\.\.\/(?:css\/ski\.css|js\/site\.js))(?:\?v=[A-Za-z0-9]+)?(")/g);
 for (const f of files.filter(f => f.endsWith('.js'))) stamp(f, /(from '\.\/[a-z0-9]+\.js)(?:\?v=[A-Za-z0-9]+)?(')/g);
 console.log('stamped', v);
