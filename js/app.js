@@ -7,14 +7,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt } from './core.js?v=4caba634b1';
-import { STR, PACK_DEFAULT } from './i18n.js?v=4caba634b1';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=4caba634b1';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=4caba634b1';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=4caba634b1';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=4caba634b1';
-import { wearCard } from './wear.js?v=4caba634b1';
-import { loadParking, renderParking } from './parking.js?v=4caba634b1';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt } from './core.js?v=3953694afb';
+import { STR, PACK_DEFAULT } from './i18n.js?v=3953694afb';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=3953694afb';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=3953694afb';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=3953694afb';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=3953694afb';
+import { wearCard } from './wear.js?v=3953694afb';
+import { loadParking, renderParking } from './parking.js?v=3953694afb';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -606,8 +606,8 @@ function reasonText(x) {
     case 'r_vis_low': case 'r_vis_some': case 'r_vis_ok': return t(x.key, fmt.vis(x.val, u));
     case 'r_nws': return t(x.key, x.alert.event);
     case 'r_resort_closed': return t(x.key, x.note ? ` · ${x.note}` : '');
-    case 'r_limited': { const pc = intelFor(resort())?.terrain?.pct; return pc != null ? t('r_limited_t', `${x.val.open}/${x.val.total}`, `${pc}%`) : t(x.key, `${x.val.open}/${x.val.total}`); }
-    case 'r_lifts_ok': return t(x.key, `${x.val.open}/${x.val.total}`);
+    case 'r_limited': { const pc = intelFor(resort())?.terrain?.pct; const lv = x.val.total != null ? `${x.val.open}/${x.val.total}` : `${x.val.open}`; return pc != null ? t('r_limited_t', lv, `${pc}%`) : t(x.key, lv); }
+    case 'r_lifts_ok': return t(x.key, x.val.total != null ? `${x.val.open}/${x.val.total}` : `${x.val.open}`);
     default: return t(x.key, ev) + (x.ev?.oppDir ? ` (${t('opp_dir')})` : '');
   }
 }

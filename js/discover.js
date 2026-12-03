@@ -1,10 +1,10 @@
 // Resort discovery (default home) + basic resort view for catalog resorts without a full dashboard.
 // Data: data/catalog.json (static, verified) + api/catalog-conditions.json (Open-Meteo model, refreshed hourly by
 // the ski-data Worker; resort-published base depth / terrain open / lifts / 24 h snow where Follow the Powder reads a public feed) + api/forecast.json?r=<id> (basic view).
-import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt } from './core.js?v=13e6e5af08';
-import { STR } from './i18n.js?v=13e6e5af08';
-import { getRoute, getTable } from './start.js?v=13e6e5af08';
-import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=13e6e5af08';
+import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt } from './core.js?v=3953694afb';
+import { STR } from './i18n.js?v=3953694afb';
+import { getRoute, getTable } from './start.js?v=3953694afb';
+import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=3953694afb';
 
 const S = {
   en: {
@@ -359,7 +359,7 @@ function statsHtml(r, u) {
     + cell(b != null ? baseTxt(b, u) : null, tr('d_base'), b != null ? tr('d_rep') : '')
     + cell(pt, tr('d_terrain'), terrainTip(p))
     + cell(c?.summit?.s72 != null ? fmt.snow(c.summit.s72, u) : null, tr('d_fc72'))
-    + cell(p?.lifts?.total ? `${p.lifts.open}<small>/${p.lifts.total}</small>` : null, tr('c_lifts_s'));
+    + cell(p?.lifts ? (p.lifts.total ? `${p.lifts.open}<small>/${p.lifts.total}</small>` : `${p.lifts.open}`) : null, tr('c_lifts_s'));
 }
 /** Score breakdown (ⓘ): what lifts the score and what holds it back. Scoring itself is unchanged (see score()). */
 const SCORE_MAX = { snow: 35, base: 15, terrain: 20, weather: 15, dist: 15 };
@@ -809,7 +809,7 @@ export function renderBasic() {
   const basis = rec.key === 'rec_noreport' ? T('rec_noreport_sub') : T('rec_basis', `${T('rec_src_rep', `${repSrc}, ${when}`)}, ${tr(co ? 'b_rest_co' : 'b_rest')}`);
   const why = all.filter(x => x.level === 'nogo' || x.level === 'caution').sort((a, b) => (a.level === 'nogo' ? 0 : 1) - (b.level === 'nogo' ? 0 : 1)).map(x => x.text);
   // Mountain conditions tiles ("Not reported" for what the resort doesn't publish)
-  const NR = tr('d_nr'), frac = o => o?.total ? `${o.open}<small>/${o.total}</small>` : null, s24 = snow24(r);
+  const NR = tr('d_nr'), frac = o => o ? (o.total ? `${o.open}<small>/${o.total}</small>` : `${o.open}`) : null, s24 = snow24(r);
   const tiles = `<div class="tiles t6">
       ${UI.tile('❄️', s24 != null ? fmt.snow(s24, u) : null, tr(rep24(p) != null ? 'b_new_rep' : 'b_new_mod'), '', NR)}
       ${UI.tile('🌡️', c?.summit?.t != null ? fmt.temp(c.summit.t, u) : null, tr('b_temp_now'), '', '—')}
