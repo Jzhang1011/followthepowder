@@ -7,14 +7,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt } from './core.js?v=7509cd4c96';
-import { STR, PACK_DEFAULT } from './i18n.js?v=7509cd4c96';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=7509cd4c96';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=7509cd4c96';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=7509cd4c96';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=7509cd4c96';
-import { wearCard } from './wear.js?v=7509cd4c96';
-import { loadParking, renderParking } from './parking.js?v=7509cd4c96';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt, shareRow } from './core.js?v=91e5e2b6ef';
+import { STR, PACK_DEFAULT } from './i18n.js?v=91e5e2b6ef';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=91e5e2b6ef';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=91e5e2b6ef';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=91e5e2b6ef';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=91e5e2b6ef';
+import { wearCard } from './wear.js?v=91e5e2b6ef';
+import { loadParking, renderParking } from './parking.js?v=91e5e2b6ef';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -672,6 +672,26 @@ function roadCheck(r, route) {
   const segN = id => { const sg = dyn.segments[id]; return sg ? `${sg.key} · ${km(sg.km * 1000)}` : id; };
   return { at: roadsSlot(r).at, reasons: v.reasons.filter(x => GROUP[x.kind] === 'road').map(x => ({ ...x, text: reasonText(x), segLabel: x.seg ? segN(x.seg) : '' })) };
 }
+/** Small transient message (used by the share copy-link fallback). */
+function showToast(msg) {
+  let el = document.getElementById('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/** Share text for a dashboard: resort name + today's numbers + verdict. */
+function dashShareText(r, i, v, u) {
+  const name = L(r.name);
+  if (!i?.ok) return `${name} on Follow the Powder — today's snow, terrain, and what to wear.`;
+  const parts = [];
+  if (i.snow?.h24 != null) parts.push(`${fmt.snow(i.snow.h24, u)} new snow`);
+  if (i.baseCm != null) parts.push(`${fmt.snow(i.baseCm, u)} base`);
+  if (i.terrain?.pct != null) parts.push(`${i.terrain.pct}% terrain`);
+  const level = { go: 'GO', caution: 'CAUTION', nogo: 'NO-GO' }[v.level] || '';
+  return parts.length ? `${name}: ${parts.join(', ')}. ${level} today — Follow the Powder` : `${name} on Follow the Powder — today's snow, terrain, and what to wear.`;
+}
+
 /** Favorite star next to the dashboard resort name (mirrors the basic view). */
 function renderDashFav() {
   const b = $('#dash-fav'); if (!b) return;
@@ -690,6 +710,7 @@ function renderVerdict() {
   const rec = recommend(r, v, i);
   $$('#dash-q').textContent = t('q_dyn', L(r.name));
   renderDashFav();
+  $$('#dash-share').innerHTML = shareRow(location.origin + resortUrl(r.id), dashShareText(r, i, v, u));
   const hero = $$('#hero'); if (r.photo?.src) hero.style.setProperty('--hero-img', `url('${new URL(r.photo.src, location.href).href}')`);
   $$('#hero-credit').innerHTML = r.photo ? `📷 ${esc(r.photo.credit)} · <a href="${esc(r.photo.page)}" target="_blank" rel="noopener">${esc(r.photo.license)}</a>` : '';
   const bad = [...v.reasons].filter(x => x.level === 'nogo' || x.level === 'caution').sort((a, b) => SEV[a.level] - SEV[b.level]);
@@ -1382,6 +1403,18 @@ function bind() {
   });
   $('#btn-refresh').onclick = () => { if (state.view === 'dash') refresh(); else { const b = $('#btn-refresh'); b.classList.add('spin'); loadConditions(true).finally(() => { b.classList.remove('spin'); renderView(); }); } };
   const df = $('#dash-fav'); if (df) df.onclick = e => { e.preventDefault(); toggleFav(state.resort); renderDashFav(); };
+  document.addEventListener('click', async e => {
+    const sb = e.target.closest('[data-share]'); if (!sb) return;
+    e.preventDefault(); e.stopPropagation();
+    const url = sb.dataset.url, text = sb.dataset.text, kind = sb.dataset.share;
+    const copyLink = async msg => { try { await navigator.clipboard.writeText(url); } catch { const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch {} ta.remove(); } showToast(msg); };
+    if (kind === 'x') { window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank', 'noopener,width=600,height=500'); track('share', 'x'); return; }
+    if (kind === 'fb') { window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank', 'noopener,width=600,height=500'); track('share', 'facebook'); return; }
+    // Instagram has no web share URL: use the native sheet (which lists
+    // Instagram on mobile) and fall back to copy-link.
+    if (navigator.share) { try { await navigator.share({ title: 'Follow the Powder', text, url }); track('share', kind); } catch (err) { if (err?.name !== 'AbortError') copyLink(kind === 'ig' ? 'Link copied — paste it into Instagram' : 'Link copied'); } return; }
+    copyLink(kind === 'ig' ? 'Link copied — paste it into Instagram' : 'Link copied');
+  });
   document.addEventListener('click', e => {
     const rc = e.target.closest('[data-resort]');
     if (rc && (!e.target.closest('details') || e.target.closest('.omore'))) { state.resort = rc.dataset.resort; LS.set('resort', state.resort); track('resort_select', state.resort); selectResort(state.resort, 'card'); resetStartForResort(resort()); try { addRecent(state.resort); history.replaceState({ resort: state.resort }, '', resortUrl(state.resort)); } catch {} syncWx(); renderAll(); routeAll(); if (state.view === 'dash') ensureWx(); if (rc.classList.contains('orow') || rc.classList.contains('rcard')) $('#verdict').scrollIntoView({ behavior: 'smooth' }); return; }

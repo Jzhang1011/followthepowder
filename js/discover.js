@@ -1,10 +1,10 @@
 // Resort discovery (default home) + basic resort view for catalog resorts without a full dashboard.
 // Data: data/catalog.json (static, verified) + api/catalog-conditions.json (Open-Meteo model, refreshed hourly by
 // the ski-data Worker; resort-published base depth / terrain open / lifts / 24 h snow where Follow the Powder reads a public feed) + api/forecast.json?r=<id> (basic view).
-import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt } from './core.js?v=7509cd4c96';
-import { STR } from './i18n.js?v=7509cd4c96';
-import { getRoute, getTable } from './start.js?v=7509cd4c96';
-import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=7509cd4c96';
+import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt, shareRow } from './core.js?v=91e5e2b6ef';
+import { STR } from './i18n.js?v=91e5e2b6ef';
+import { getRoute, getTable } from './start.js?v=91e5e2b6ef';
+import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=91e5e2b6ef';
 
 const S = {
   en: {
@@ -434,6 +434,7 @@ function renderShell() {
         <div class="dsearch"><span aria-hidden="true">🔎</span><input id="dq" type="search" autocomplete="off" enterkeyhint="search" aria-autocomplete="list" aria-controls="dq-ac"><button type="button" class="dqx" id="dq-x" hidden aria-label="Clear">✕</button><ul class="ac" id="dq-ac" role="listbox" hidden></ul></div>
         <p class="dsec" id="d-sec"></p>
         <div class="dhero-a"><p class="dfrom" id="d-from"></p><a class="dplan" id="d-plan" href="?plan=1" data-plan></a></div>
+        <div id="d-share"></div>
         <div class="dtabs-row"><div class="dtabs" id="d-tabs" role="tablist"></div></div>
       </div></div>
       <div class="wrap dwrap">
@@ -453,6 +454,7 @@ function renderShell() {
   }
   $('#d-title').textContent = tr('d_title');
   $('#d-sub').textContent = tr('d_sub');
+  $('#d-share').innerHTML = shareRow(location.origin + '/', 'Follow the Powder — today\'s best snow, best mountain, and what to wear. 77 resorts.');
   $('#d-sec').textContent = tr('d_sec');
   $('#dq').placeholder = tr('d_search');
   if ($('#dq').value !== D.q) $('#dq').value = D.q;
