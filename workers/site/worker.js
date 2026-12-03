@@ -116,7 +116,7 @@ function buildSummary(r, rep, wxDay, wx7) {
     parts.push(tr.open !== undefined && tr.total ? `${rep.pct}% of terrain open (${tr.open} of ${tr.total} trails)` : `${rep.pct}% of terrain open`);
   }
   const li = rep.lifts || {};
-  if (rep.status === 'open' && li.open !== undefined) parts.push(`${li.open} of ${li.total} lifts running`);
+  if (rep.status === 'open' && li.open !== undefined) parts.push(li.total ? `${li.open} of ${li.total} lifts running` : `${li.open} lifts running`);
   else if (li.total) {
     const h = rep.hours || {};
     const short = s => String(s || '').replace(':00', '');
