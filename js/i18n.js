@@ -43,10 +43,10 @@ export const STR = {
     pack_h: 'Bring from home', pack_sub: 'Only things that are hard to find or pricey in mountain towns. Tap to check off; edits save on this device.',
     add_item: 'Add item', reset: 'Reset list', add: 'Add',
     d_back_all: 'All resorts',
-    footer_disc: 'Data: Open-Meteo weather model (hourly, summit and mid-mountain estimates), resort snow reports where Follow the Powder has a feed (the full-dashboard resorts), OpenStreetMap + OSRM drive estimates (no traffic), resort facts from Wikipedia and ikonpass.com / epicpass.com / indypass.com. Always confirm with the resort before driving. Built by MadeForMyKids.',
+    footer_disc: 'Data: Open-Meteo weather model (hourly, summit and mid-mountain estimates), resort snow reports where Follow the Powder has a feed (the full-dashboard resorts), OpenStreetMap + OSRM drive estimates (no traffic), resort facts from Wikipedia and ikonpass.com / epicpass.com / indypass.com. Always confirm with the resort before driving.',
     privacy_note: 'Privacy: we use Google Tag Manager and Google Analytics to understand how the site is used (pages and resorts viewed, tabs, forecast and what-to-wear sections opened, outbound links clicked, searches without the search text, favorites); Google sets cookies for this. We also keep our own anonymous daily counts, with no cookies or IDs. Your location (an approximate one from your network, refined by your browser if you allow it) stays in your browser to measure distances and drive times; it is not stored on our servers and is never sent to analytics.',
     approx_loc: 'Approximate location (from your network). Pick a start or use your location for exact drive times.',
-    footer: 'Data: Open-Meteo, CDOT COtrip, UDOT, Caltrans, Tri-State 511, 511NY, MassDOT, National Weather Service, resort webcams. Always confirm with the state road source (COtrip / UDOT / Caltrans QuickMap / New England 511 / 511NY) and the resort before driving. Built by MadeForMyKids.',
+    footer: 'Data: Open-Meteo, CDOT COtrip, UDOT, Caltrans, Tri-State 511, 511NY, MassDOT, National Weather Service, resort webcams. Always confirm with the state road source (COtrip / UDOT / Caltrans QuickMap / New England 511 / 511NY) and the resort before driving.',
     lang: '中文', units_imperial: '°F · in', units_metric: '°C · cm', shop_soon: 'Gear shop — coming soon',
     more_days: 'Days 4–7', loading: 'Loading…', never: 'never', ago: '{0} ago', minutes: '{0} min', hours: '{0} h'
   },
@@ -94,10 +94,10 @@ export const STR = {
     pack_h: '从家带去', pack_sub: '只记山里难买或很贵的东西。点一下打勾；修改保存在本设备。',
     add_item: '添加物品', reset: '恢复默认', add: '添加',
     d_back_all: '全部雪场',
-    footer_disc: '数据：Open-Meteo 天气模型（每小时更新，山顶和半山估算）、Follow the Powder 已接入的雪场官方雪况（全部完整看板雪场）、OpenStreetMap + OSRM 车程估算（未计路况）、维基百科及 ikonpass.com / epicpass.com / indypass.com 的雪场资料。出发前请向雪场确认。MadeForMyKids 出品。',
+    footer_disc: '数据：Open-Meteo 天气模型（每小时更新，山顶和半山估算）、Follow the Powder 已接入的雪场官方雪况（全部完整看板雪场）、OpenStreetMap + OSRM 车程估算（未计路况）、维基百科及 ikonpass.com / epicpass.com / indypass.com 的雪场资料。出发前请向雪场确认。',
     privacy_note: '隐私：我们使用 Google 跟踪代码管理器（Google Tag Manager）和 Google Analytics 了解网站的使用情况（浏览的页面和雪场、标签切换、打开的天气预报和穿衣板块、点击的外部链接、搜索（不含搜索内容）、收藏），Google 会为此设置 Cookie。我们另有自己的匿名每日计数，不使用 Cookie 或 ID。你的位置（根据网络得到的大致位置；若你允许，再由浏览器精确定位）只留在你的浏览器里用于计算距离和车程，不会存储在我们的服务器上，也绝不会发送给分析服务。',
     approx_loc: '大致位置（根据你的网络）。选择出发地或使用你的位置可获得更准确的车程。',
-    footer: '数据来源：Open-Meteo、CDOT COtrip、UDOT、Caltrans、Tri-State 511、511NY、MassDOT、美国国家气象局、雪场官方摄像头。开车前请再次确认州路况来源（COtrip / UDOT / Caltrans QuickMap / New England 511 / 511NY）和雪场官网。MadeForMyKids 出品。',
+    footer: '数据来源：Open-Meteo、CDOT COtrip、UDOT、Caltrans、Tri-State 511、511NY、MassDOT、美国国家气象局、雪场官方摄像头。开车前请再次确认州路况来源（COtrip / UDOT / Caltrans QuickMap / New England 511 / 511NY）和雪场官网。',
     lang: 'EN', units_imperial: '°F · in', units_metric: '°C · cm', shop_soon: '雪具商店——即将上线',
     more_days: '第 4–7 天', loading: '加载中…', never: '从未', ago: '{0}前', minutes: '{0} 分钟', hours: '{0} 小时'
   }
