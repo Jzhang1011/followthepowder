@@ -509,6 +509,15 @@ section{scroll-margin-top:70px}
   .tiles.t6 .tile:nth-child(3n){border-right:1px solid rgba(255,255,255,.1)}
   .tiles.t6 .tile:nth-child(6n){border-right:0}
 }
+.tiles.t5{grid-template-columns:repeat(3,1fr)}
+.tiles.t5 .tile{border-bottom:1px solid rgba(255,255,255,.1)} .tiles.t5 .tile:nth-child(3n){border-right:0} .tiles.t5 .tile:nth-child(n+4){border-bottom:0}
+.tiles.t5 .tile b{font-size:24px}
+@media (min-width:861px){
+  .tiles.t5{grid-template-columns:repeat(5,1fr)}
+  .tiles.t5 .tile{border-bottom:0}
+  .tiles.t5 .tile:nth-child(3n){border-right:1px solid rgba(255,255,255,.1)}
+  .tiles.t5 .tile:nth-child(5n){border-right:0}
+}
 .hp-src{font-size:11.5px;color:#9fb3c8;margin:8px 16px 10px;line-height:1.4} .getthere .hp-src{margin:8px 0 12px} .hp-src a{color:#ffd2a8}
 .glist{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
 .grow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1)} .grow:last-child{border:0}

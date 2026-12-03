@@ -7,14 +7,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt } from './core.js?v=13e6e5af08';
-import { STR, PACK_DEFAULT } from './i18n.js?v=13e6e5af08';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=13e6e5af08';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=13e6e5af08';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=13e6e5af08';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=13e6e5af08';
-import { wearCard } from './wear.js?v=13e6e5af08';
-import { loadParking, renderParking } from './parking.js?v=13e6e5af08';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt } from './core.js?v=4caba634b1';
+import { STR, PACK_DEFAULT } from './i18n.js?v=4caba634b1';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=4caba634b1';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=4caba634b1';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=4caba634b1';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort } from './discover.js?v=4caba634b1';
+import { wearCard } from './wear.js?v=4caba634b1';
+import { loadParking, renderParking } from './parking.js?v=4caba634b1';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -689,11 +689,12 @@ function renderVerdict() {
   const newSnow = rep && i.snow?.h24 != null ? { v: fmt.snow(i.snow.h24, u), k: 'm_new_rep' } : { v: days ? fmt.snow(days[0].summit.snow, u) : null, k: 'm_new_fc' };
   const frac = o => o ? (o.total ? `${o.open}<small>/${o.total}</small>` : `${o.open}`) : null;
   const ter = i?.terrain;
-  $$('#mtn-now').innerHTML = `<h2 class="hp-h">🏔️ ${esc(t('mtn_h'))}</h2><div class="tiles t6">
+  const runsTile = rep && i.trails ? UI.tile('⛷️', frac(i.trails), t('m_runs')) : '';
+  $$('#mtn-now').innerHTML = `<h2 class="hp-h">🏔️ ${esc(t('mtn_h'))}</h2><div class="tiles ${runsTile ? 't6' : 't5'}">
       ${UI.tile('❄️', newSnow.v, t(newSnow.k))}
       ${UI.tile('🌡️', now ? fmt.temp(now.t, u) : null, t('m_temp'))}
       ${UI.tile('🚡', rep ? frac(i.lifts) : null, t('m_lifts'), rep && freshness('intel', r).cls === 'stale' ? esc(freshness('intel', r).text) : '')}
-      ${UI.tile('⛷️', rep ? frac(i.trails) : null, t('m_runs'))}
+      ${runsTile}
       ${UI.tile('🗺️', rep && ter?.pct != null ? `${ter.pct}<small>%</small>` : null, t('m_terrain'), ter?.totalAcres ? esc(t('i_terrain_ac', ter.openAcres ?? '—', ter.totalAcres.toLocaleString(locale()))) : '')}
       ${UI.tile('📏', rep && i.baseCm != null ? fmt.snow(i.baseCm, u) : null, t('m_base'))}
     </div><p class="hp-src">${esc(rep ? t('m_src', i.source?.name || r.short, when, fmt.elev(r.baseElevM, u)) : t('m_src_fc'))}</p>`;
@@ -836,8 +837,9 @@ function renderIntel() {
   const frac = o => o ? (o.total ? `${o.open}<small> / ${o.total}</small>` : `${o.open}`) : na;
   const status = i.status ? `<span class="pill-s p-${i.status === 'open' ? 'pass' : 'fail'}">${esc(t('status_' + i.status))}</span>` : na;
   const sn = i.snow || {};
-  const snowTiles = [['p24', sn.h24], ['p48', sn.h48], ['p7', sn.d7], ['pseason', sn.season]];
-  const smax = Math.max(0.1, ...snowTiles.map(x => x[1] ?? 0));
+  const snowTiles = [['p24', sn.h24], ['p48', sn.h48], ['p7', sn.d7], ['pseason', sn.season]].filter(([, v]) => v != null);
+  const smax = Math.max(0.1, ...snowTiles.map(x => x[1]));
+  const runsTile = i.trails ? `<div class="itile"><span class="il">⛷️ ${esc(t('runs'))}</span><b>${frac(i.trails)}</b>${i.trails?.total ? `${meter(i.trails.open, i.trails.total)}<span class="sub">${esc(t('i_runs', i.trails.open, i.trails.total))}</span>` : ''}</div>` : '';
   const src = `<a href="${esc(i.source?.url || r.links.report)}" target="_blank" rel="noopener">${esc(i.source?.name || r.short)}</a>`;
   const when = i.asOf ? t('as_of', fmtTime(i.asOf)) : t('checked', fmtTime(i.fetchedAt));
   const snowWhen = i.snowAsOf ? t('as_of', fmtTime(i.snowAsOf)) : when;
@@ -846,14 +848,14 @@ function renderIntel() {
   el.innerHTML = `${head}<p class="small muted isrc">${t('i_by', src, esc(when))}</p>
     <div class="igrid">
       <div class="itile"><span class="il">🚡 ${esc(t('lifts'))}</span><b>${frac(i.lifts)}</b>${i.lifts?.total ? `${meter(i.lifts.open, i.lifts.total)}<span class="sub">${esc(t('i_lifts', i.lifts.open, i.lifts.total))}</span>` : ''}</div>
-      <div class="itile"><span class="il">⛷️ ${esc(t('runs'))}</span><b>${frac(i.trails)}</b>${i.trails?.total ? `${meter(i.trails.open, i.trails.total)}<span class="sub">${esc(t('i_runs', i.trails.open, i.trails.total))}</span>` : ''}</div>
+      ${runsTile}
       <div class="itile"><span class="il">🗺️ ${esc(t('m_terrain'))}</span><b>${ter?.pct != null ? `${ter.pct}<small>%</small>` : na}</b>${ter?.pct != null ? meter(ter.pct, 100) : ''}${ter?.totalAcres ? `<span class="sub">${esc(t('i_terrain_ac', ter.openAcres ?? '—', ter.totalAcres.toLocaleString(locale())))}</span>` : ''}</div>
       <div class="itile"><span class="il">📏 ${esc(t('base_depth'))}</span><b>${i.baseCm != null ? esc(fmt.snow(i.baseCm, u)) : na}</b><span class="sub">${esc(t('source'))}: ${src}${i.surface ? ` · ${esc(t('surface'))}: ${esc(i.surface)}` : ''}</span></div>
       <div class="itile"><span class="il">📅 ${esc(t('i_season_h'))}</span><b class="sm">${status}</b>${i.note ? `<span class="sub">${esc(i.note)}</span>` : ''}</div>
       <div class="itile"><span class="il">🕘 ${esc(t('hours'))}</span><b class="sm">${hrs || na}</b>${hrs ? `<span class="sub">${esc(i.hours.scheduled ? t('hours_sched') : t('i_hours_today'))}</span>` : ''}</div>
     </div>
-    <h3>${esc(t('snow_rep_h'))}</h3>
-    <div class="sbars">${snowTiles.map(([k, v]) => `<div class="sbar"><div class="sb"><span style="height:${v ? Math.max(4, v / smax * 100) : 0}%"></span></div><b>${v != null ? esc(fmt.snow(v, u)) : na}</b><span>${esc(t(k))}</span></div>`).join('')}</div>
+    ${snowTiles.length ? `<h3>${esc(t('snow_rep_h'))}</h3>
+    <div class="sbars">${snowTiles.map(([k, v]) => `<div class="sbar"><div class="sb"><span style="height:${v ? Math.max(4, v / smax * 100) : 0}%"></span></div><b>${esc(fmt.snow(v, u))}</b><span>${esc(t(k))}</span></div>`).join('')}</div>` : ''}
     <p class="note">${t('snow_rep_note', src, esc(snowWhen))}</p>`;
 }
 
