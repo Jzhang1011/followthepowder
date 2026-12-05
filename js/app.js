@@ -7,14 +7,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt, shareRow } from './core.js?v=735960b911';
-import { STR, PACK_DEFAULT } from './i18n.js?v=735960b911';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=735960b911';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=735960b911';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=735960b911';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=735960b911';
-import { wearCard } from './wear.js?v=735960b911';
-import { loadParking, renderParking } from './parking.js?v=735960b911';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt, shareRow } from './core.js?v=13b1f65eac';
+import { STR, PACK_DEFAULT } from './i18n.js?v=13b1f65eac';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=13b1f65eac';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=13b1f65eac';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=13b1f65eac';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=13b1f65eac';
+import { wearCard } from './wear.js?v=13b1f65eac';
+import { loadParking, renderParking } from './parking.js?v=13b1f65eac';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -1468,11 +1468,26 @@ async function showDash(id) {
   if (d0) { const band = outfitFor(d0).band; forecastViewed(); clothingWidgetViewed(band); clothingRecommendationGenerated(band); }
   packingListViewed();
 }
+/* The Worker injects a server-rendered "Today at <resort>" summary into the
+ * page shell for the resort in the URL at full page load. SPA navigation
+ * re-renders the dashboard without touching it, so it would keep naming the
+ * first resort loaded (e.g. Mammoth on every dashboard after it). Drop it
+ * whenever it doesn't name the resort now on screen; a full page load
+ * re-injects the right one. */
+function syncGlance(target) {
+  const g = document.getElementById('today-glance');
+  if (!g) return;
+  const h = g.querySelector('h2');
+  const named = h ? h.textContent.replace(/^today at\s+/i, '').trim().toLowerCase() : '';
+  const cur = target ? String(target.name || '').trim().toLowerCase() : '';
+  if (!target || !named || named !== cur) g.remove();
+}
 /** Route from the URL (/resorts/<slug>/ or ?resort=<id|name>); push=true adds a history entry. */
 async function route(push) {
   const q = resortFromUrl();
   const full = q && state.cfg.resorts.find(r => r.id === q);
   const cr = !full && q ? resolveResort(q) : null;
+  syncGlance(full || cr || null);
   window.scrollTo(0, 0);
   if (full || cr?.detail === 'full') { const id = full ? full.id : cr.id; resetStartForResort(full || cr); addRecent(id); await showDash(id); pageView('resort_full', id); resortDetailView(id, 'resort_full'); }
   else if (cr) { resetStartForResort(cr); addRecent(cr.id); setBodyView('basic'); safe('nav', renderChrome); await showBasic(cr.id); pageView('resort_basic', cr.id); resortDetailView(cr.id, 'resort_basic'); }
