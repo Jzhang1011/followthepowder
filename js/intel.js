@@ -20,7 +20,7 @@
 const IN = v => { const n = parseFloat(v); return Number.isFinite(n) ? n * 2.54 : null; };
 const NUM = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
 const ENT = { nbsp: ' ', amp: '&', quot: '"', ndash: '–', mdash: '—', ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’', hellip: '…', deg: '°' };
-const strip = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&(#\d+|[a-z]+);/gi, (_, e) => e[0] === '#' ? String.fromCodePoint(+e.slice(1)) : (ENT[e.toLowerCase()] ?? `&${e};`)).replace(/\s+/g, ' ').trim();
+const strip = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&(#x[0-9a-fA-F]+|#\d+|[a-z]+);/gi, (_, e) => e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : +e.slice(1)) : (ENT[e.toLowerCase()] ?? `&${e};`)).replace(/\s+/g, ' ').trim();
 const blank = v => v == null || v === '' || v === '--';
 const pct = (a, b) => (a != null && b) ? Math.round(a / b * 100) : null;
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -970,30 +970,88 @@ export async function fetchSunPeaks(cfg, tz, getText) {
 }
 
 /* ---------- Killington (server-rendered HTML) — Node only ---------- */
-export async function fetchKillington(cfg, tz, getText) {
-  const out = empty({ name: 'killington.com mountain report', url: cfg.page });
-  const h = await getText(cfg.page);
+/** True when an ISO timestamp falls on today's date in the resort's time zone. */
+function sameLocalDay(iso, tz) {
+  if (!iso) return false;
+  const fmt = d => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  return fmt(new Date(iso)) === fmt(new Date());
+}
+
+/* OnTheSnow republishes Killington's own resort report once a day. Server-rendered HTML,
+   no bot wall as of Dec 2026. Trustworthy fields: lifts/runs open, percent open, base depth,
+   and the last 5 daily snowfall bars (last bar = today, so 24h; last two summed = 48h).
+   No 7-day or season total on the page, so those stay null (never guessed). */
+const OTS_KILLINGTON_URL = 'https://www.onthesnow.com/vermont/killington-resort/skireport';
+export async function fetchKillingtonOnTheSnow(cfg, tz, getText) {
+  const out = empty({ name: 'OnTheSnow resort report', url: OTS_KILLINGTON_URL });
+  const h = await getText(OTS_KILLINGTON_URL);
   const text = strip(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' '));
   const m = re => { const x = text.match(re); return x ? x.slice(1) : null; };
-  const lifts = m(/Open Lifts\s+(\d+)\s*\/\s*(\d+)/i), trails = m(/Open Trails\s+(\d+)\s*\/\s*(\d+)/i);
-  const s24 = m(/24 Hour\s+(\d+(?:\.\d+)?)\s*[”"]/i), s48 = m(/48 Hour\s+(\d+(?:\.\d+)?)\s*[”"]/i);
-  const d7 = m(/7 Day\s+(\d+(?:\.\d+)?)\s*[”"]/i), season = m(/Season\s+(\d+(?:\.\d+)?)\s*[”"]/i);
-  const upd = m(/Snow Report Updated\s+([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})\s+(\d{1,2}):(\d{2})\s*([AP])M/i)
-    || m(/Daily Report\s+([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})\s+(\d{1,2}):(\d{2})\s*([AP])M/i);
-  if (!lifts && !trails && !s24) throw new Error('Killington report markup not found');
+  const lifts = m(/Lifts Open\s+(\d+)\s*\/\s*(\d+)/i), trails = m(/Runs Open\s+(\d+)\s*\/\s*(\d+)/i);
+  const pctOpen = m(/Percent open\s+(\d+)/i);
+  // Snow depth section reads "Base 1,165' 12" Summit 4,241' 22"" — base depth is the first inch figure.
+  const snowAt = text.indexOf('Snow depth');
+  const base = snowAt >= 0 ? text.slice(snowAt, snowAt + 200).match(/Base\s+[\d,]+'\s+(\d+(?:\.\d+)?)\s*"/i) : null;
+  const upd = m(/Last Updated:\s*([A-Za-z]+)\s+(\d{1,2})/i);
+  // Recent Snowfall daily bars, oldest -> newest, ending with Today: value" Label pairs.
+  // Bound the section before "Forecasted Snow" so the 5-day forecast figures can't leak in.
+  const fallAt = text.indexOf('Recent Snowfall');
+  const fallEnd = fallAt >= 0 ? text.indexOf('Forecasted Snow', fallAt) : -1;
+  const fallText = fallAt >= 0 ? text.slice(fallAt, fallEnd >= 0 ? fallEnd : fallAt + 200) : '';
+  const daily = [...fallText.matchAll(/(\d+(?:\.\d+)?)\s*"\s*(Mon|Tue|Wed|Thu|Fri|Sat|Sun|Today)/gi)];
+  if (!lifts && !trails && !base) throw new Error('OnTheSnow Killington report markup not found');
   out.ok = true;
-  // The snow figures lag the lifts/trails (snow header dated Nov 29, the daily
-  // narrative is Dec 2); asOf is the snow header's Updated timestamp, per the brief.
-  if (upd) out.asOf = tzDateIso(tz, +upd[2], MON3[upd[0].slice(0, 3)], +upd[1], (+upd[3] % 12) + (upd[5] === 'P' ? 12 : 0), +upd[4]);
+  // Report is dated by day only; noon local is the marker (the dashboard shows the date).
+  if (upd) out.asOf = tzIso(tz, MON3[upd[0].slice(0, 3)], +upd[1], 12, 0);
   out.lifts = lifts ? { open: +lifts[0], total: +lifts[1] } : null;
   out.trails = trails ? { open: +trails[0], total: +trails[1] } : null;
   out.status = out.lifts ? (out.lifts.open > 0 ? 'open' : 'closed') : null;
-  // Killington publishes no acres, so the terrain % is the trails % (site rule: trails-based).
-  out.terrain = trails ? { pct: pct(+trails[0], +trails[1]) } : null;
-  out.baseCm = null; // no base depth anywhere on the page
-  out.snow = { h24: s24 ? IN(s24[0]) : null, h48: s48 ? IN(s48[0]) : null, d7: d7 ? IN(d7[0]) : null, season: season ? IN(season[0]) : null };
+  // Killington publishes no acres, so the terrain % is the trails % (site rule: trails-based);
+  // prefer OnTheSnow's own percent when present.
+  out.terrain = pctOpen ? { pct: +pctOpen[0] } : (trails ? { pct: pct(+trails[0], +trails[1]) } : null);
+  out.baseCm = base ? IN(base[1]) : null;
+  const vals = daily.map(d => +d[1]);
+  const h24 = vals.length ? vals[vals.length - 1] : null;
+  const h48 = vals.length > 1 ? vals[vals.length - 1] + vals[vals.length - 2] : h24;
+  out.snow = { h24: h24 != null ? IN(h24) : null, h48: h48 != null ? IN(h48) : null, d7: null, season: null };
   // No lift hours are published on the page, so hours stays null.
+  out.note = 'Updated daily';
   return out;
+}
+
+export async function fetchKillington(cfg, tz, getText, prev) {
+  // Primary: killington.com. killington.com has 403'd us since Dec 3; on any failure fall
+  // back to OnTheSnow — but the report is a daily snapshot, so only fetch the fallback once
+  // a day: reuse today's OnTheSnow entry when we already have it.
+  try {
+    const out = empty({ name: 'killington.com mountain report', url: cfg.page });
+    const h = await getText(cfg.page);
+    const text = strip(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' '));
+    const m = re => { const x = text.match(re); return x ? x.slice(1) : null; };
+    const lifts = m(/Open Lifts\s+(\d+)\s*\/\s*(\d+)/i), trails = m(/Open Trails\s+(\d+)\s*\/\s*(\d+)/i);
+    const s24 = m(/24 Hour\s+(\d+(?:\.\d+)?)\s*[”"]/i), s48 = m(/48 Hour\s+(\d+(?:\.\d+)?)\s*[”"]/i);
+    const d7 = m(/7 Day\s+(\d+(?:\.\d+)?)\s*[”"]/i), season = m(/Season\s+(\d+(?:\.\d+)?)\s*[”"]/i);
+    const upd = m(/Snow Report Updated\s+([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})\s+(\d{1,2}):(\d{2})\s*([AP])M/i)
+      || m(/Daily Report\s+([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})\s+(\d{1,2}):(\d{2})\s*([AP])M/i);
+    if (!lifts && !trails && !s24) throw new Error('Killington report markup not found');
+    out.ok = true;
+    // The snow figures lag the lifts/trails (snow header dated Nov 29, the daily
+    // narrative is Dec 2); asOf is the snow header's Updated timestamp, per the brief.
+    if (upd) out.asOf = tzDateIso(tz, +upd[2], MON3[upd[0].slice(0, 3)], +upd[1], (+upd[3] % 12) + (upd[5] === 'P' ? 12 : 0), +upd[4]);
+    out.lifts = lifts ? { open: +lifts[0], total: +lifts[1] } : null;
+    out.trails = trails ? { open: +trails[0], total: +trails[1] } : null;
+    out.status = out.lifts ? (out.lifts.open > 0 ? 'open' : 'closed') : null;
+    // Killington publishes no acres, so the terrain % is the trails % (site rule: trails-based).
+    out.terrain = trails ? { pct: pct(+trails[0], +trails[1]) } : null;
+    out.baseCm = null; // no base depth anywhere on the page
+    out.snow = { h24: s24 ? IN(s24[0]) : null, h48: s48 ? IN(s48[0]) : null, d7: d7 ? IN(d7[0]) : null, season: season ? IN(season[0]) : null };
+    // No lift hours are published on the page, so hours stays null.
+    out.note = 'Updated daily';
+    return out;
+  } catch (e) {
+    if (prev?.ok && prev?.source?.name === 'OnTheSnow resort report' && sameLocalDay(prev.fetchedAt, tz)) return prev;
+    return fetchKillingtonOnTheSnow(cfg, tz, getText);
+  }
 }
 
 /* ---------- Jay Peak (embedded digital report) — Node only ---------- */
@@ -1026,8 +1084,10 @@ export async function fetchJayPeak(cfg, tz, getText) {
   return out;
 }
 
-/** Node-side: fetch every resort's intel. */
-export async function fetchAllIntel(cfg, { getJson, getText }) {
+/** Node-side: fetch every resort's intel. prevData is the previous intel resorts map
+ *  (from KV / the last snapshot) — providers that fall back to a daily source use it to
+ *  avoid re-fetching a report we already have for today. */
+export async function fetchAllIntel(cfg, { getJson, getText }, prevData) {
   const res = {};
   for (const r of cfg.resorts) {
     const c = r.intel; if (!c) continue;
@@ -1057,7 +1117,7 @@ export async function fetchAllIntel(cfg, { getJson, getText }) {
       else if (c.provider === 'revelstoke') res[r.id] = await fetchRevelstoke(c, tz, getText);
       else if (c.provider === 'panorama') res[r.id] = await fetchPanorama(c, tz, getText);
       else if (c.provider === 'sun-peaks') res[r.id] = await fetchSunPeaks(c, tz, getText);
-      else if (c.provider === 'killington') res[r.id] = await fetchKillington(c, tz, getText);
+      else if (c.provider === 'killington') res[r.id] = await fetchKillington(c, tz, getText, prevData?.[r.id]);
       else if (c.provider === 'jay-peak') res[r.id] = await fetchJayPeak(c, tz, getText);
       res[r.id].fetchedAt = new Date().toISOString();
     } catch (e) {

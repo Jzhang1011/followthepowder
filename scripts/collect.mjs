@@ -139,7 +139,7 @@ export const collectors = {
     }
     return { route, all };
   },
-  async intel(cfg, http) { return fetchAllIntel(cfg, http); },
+  async intel(cfg, http, keys, prev) { return fetchAllIntel(cfg, http, prev?.intel?.data); },
   /**
    * Utah roads: {events, cameras, passes}. Events always come from the keyless ArcGIS UDOT feed
    * (or the keyed ibi511 /event feed when a key is present, with ArcGIS as fallback). When
@@ -515,7 +515,7 @@ export async function runSources(names, cfg, prev, keys = {}, log = console) {
   const http = makeHttp(); const rec = {}; const failures = [];
   for (const name of names) {
     try {
-      const data = await collectors[name](cfg, http, keys);
+      const data = await collectors[name](cfg, http, keys, prev);
       if (name === 'intel') { rec.intel = mergeIntel(prev.intel, data); if (rec.intel.error) failures.push(`intel: ${rec.intel.error}`); }
       else if (name === 'cameras') { rec.cameras = mergeSource(prev.cameras, { ok: true, data: data.route }); rec.camsall = mergeSource(prev.camsall, { ok: true, data: data.all }); }
       else rec[name] = mergeSource(prev[name], { ok: true, data });
