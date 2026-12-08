@@ -186,33 +186,60 @@ section{scroll-margin-top:70px}
 .wi i{font-style:normal;font-size:15px} .wi.n{background:var(--glacier);border-color:var(--glacier)}
 .wnotes{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
 
-/* outfit customizer (what-to-wear): flat-lay of real products + colour swatches */
+/* outfit customizer v2 (what-to-wear): composed flat-lay + category browser */
 .wcustom{margin:26px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
 .wcustom-head h2{margin-bottom:6px}
 .wcustom-sub{margin:0 0 16px;color:var(--mut);font-size:14px;max-width:640px}
-.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.wslot{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.wslot[data-cat="ski jacket"]{grid-column:span 2}
-.wslot.st-skip{opacity:.62}
-.wimg{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
-.wimg-missing{display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:22px}
-.wslot.wimg-broken .wimg{display:none}
-.wslot-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.wslot-head{display:flex;align-items:center;gap:8px}
-.wslot-head b{font-size:14px}
-.wskip,.wopt{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--glacier);color:var(--mut)}
+.wsec{margin:20px 0 10px}
+/* composed flat-lay: fixed three-column template — worn column left, small
+   accessories centre, hero jacket + helmet right. Each cell is a fixed slot;
+   the photo fills it with object-fit:contain on white. */
+.wflat{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;aspect-ratio:16/10}
+.wflat-col{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+.wflat-right{flex:1.15}
+.wcell{position:relative;margin:0;flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.wflat-right .wcell[data-cat="ski jacket"]{flex:2.4}
+.wcell.st-skip{opacity:.62}
+.wcell-img{flex:1;min-height:0;width:100%;object-fit:contain;background:#fff}
+.wcell-missing{flex:1;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:22px}
+.wcell.wcell-broken .wcell-img{display:none}
+.wcell-cap{display:flex;flex-direction:column;gap:1px;padding:6px 9px 7px;border-top:1px solid var(--line)}
+.wcell-head{display:flex;align-items:center;gap:6px;min-width:0}
+.wcell-head b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wcell-brand{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wskip,.wopt{flex:none;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:var(--glacier);color:var(--mut)}
 .wopt{background:#fdf0d8;color:#8a5a12}
-.wprod{margin:0;font-size:12.5px;color:var(--mut)}
-.wswatches{display:flex;flex-wrap:wrap;gap:7px}
-.wsw{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);background:var(--sw,#999);cursor:pointer;padding:0;min-width:28px;min-height:28px}
-.wsw:hover{box-shadow:0 0 0 1px var(--ink-soft)}
-.wsw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent)}
-.wtip{margin:0;font-size:13px;color:var(--ink-soft);line-height:1.45}
+/* category browser: chips, then the open category's pieces grouped by colour */
+.wchips{display:flex;flex-wrap:wrap;gap:8px}
+.wchip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;color:var(--ink-soft);cursor:pointer}
+.wchip:hover{border-color:var(--ink-soft)}
+.wchip[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.wchip-n{font-weight:500;opacity:.65;font-size:12px}
+.wbrowser{margin-top:14px}
+.wtip{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft);line-height:1.5;max-width:640px}
+.wgroup{margin:0 0 16px}
+.wgroup h4{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--navy)}
+.wthumbs{display:flex;flex-wrap:wrap;gap:10px}
+.wthumb{position:relative;width:104px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px 6px 8px;cursor:pointer;text-align:left}
+.wthumb:hover{border-color:var(--ink-soft)}
+.wthumb img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.wthumb-brand{display:block;margin-top:4px;font-size:12px;font-weight:650;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wthumb-color{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wthumb[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.wthumb-badge{display:none;position:absolute;top:6px;right:6px;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:999px;padding:2px 7px}
+.wthumb[aria-pressed="true"] .wthumb-badge{display:block}
 .wcustom-note{margin:14px 0 0;font-size:12.5px;color:var(--mut)}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:980px){
+  /* tablet: flat-lay cells are short — keep label + status, drop the brand line */
+  .wcell-brand{display:none}
+}
 @media (max-width:760px){
-  .wgrid{grid-template-columns:repeat(2,1fr)}
-  .wslot[data-cat="ski jacket"]{grid-column:span 2}
+  /* mobile flat-lay: jacket full-width on top, then a 3-column grid of the rest */
+  .wflat{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:210px repeat(3,118px);aspect-ratio:auto;padding:10px}
+  .wflat-col{display:contents}
+  .wcell[data-cat="ski jacket"]{order:-1;grid-column:1/-1}
+  .wchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .wchip{flex:none}
 }
 
 /* pack */

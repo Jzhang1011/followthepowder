@@ -1,12 +1,14 @@
-// What to Wear outfit customizer: a flat-lay of real Backcountry products with colour
-// swatches. Pick a colour, see that garment's real product photo change. Not a game —
-// no points or goals. Data: data/wardrobe.json (affiliate-ready catalog; prices and
-// affiliate links are intentionally null/hidden — affiliate is on hold). The wardrobe
-// spec extends core.js outfitFor: the band for the selected day decides which pieces
-// are core / optional / skippable and what each piece should do. Copy is English only
-// (site is English-only); the rest of the page still uses i18n for its own strings.
-import { outfitFor } from './core.js?v=0380991dcb';
-import { outfitColorChanged } from './analytics.js?v=0380991dcb';
+// What to Wear outfit customizer v2: a composed flat-lay outfit + a category
+// browser. Pick a category, browse its pieces grouped by colour, tap one — the
+// composed outfit updates live and the choice persists in localStorage.
+// Not a game — no points or goals. Data: data/wardrobe.json (affiliate-ready
+// catalog; prices and affiliate links are intentionally null/hidden — affiliate
+// is on hold). The wardrobe spec extends core.js outfitFor: the band for the
+// selected day decides which pieces are core / optional / skippable and what
+// each piece should do. Copy is English only (site is English-only); the rest
+// of the page still uses i18n for its own strings.
+import { outfitFor } from './core.js?v=1db235c7b4';
+import { outfitColorChanged } from './analytics.js?v=1db235c7b4';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -23,6 +25,17 @@ export const SLOTS = [
   { cat: 'socks', label: 'Socks' },
   { cat: 'neck gaiter', label: 'Neck gaiter' },
 ];
+
+// Composed flat-lay template (mirrors the reference flat-lay): left column is the
+// "worn" column (base layers + pants), centre column is the small accessories,
+// right column is the hero jacket on top with the helmet below. Each slot has a
+// fixed position and size, so any combination of pieces looks coherent.
+const FLATLAY = {
+  left: ['base layer top', 'base layer leggings', 'ski pants'],
+  centre: ['mid layer', 'gloves/mittens', 'goggles', 'socks', 'neck gaiter'],
+  right: ['ski jacket', 'helmet'],
+};
+const SLOT_BY_CAT = Object.fromEntries(SLOTS.map(s => [s.cat, s]));
 
 // Per-band wardrobe spec: for each slot, whether it is core / optional / skip today,
 // and a one-line actionable tip. `skip` pieces stay visible (so the customizer is
@@ -90,6 +103,11 @@ const SPEC = {
   },
 };
 
+// Band labels + the article that goes with them ("an extreme cold outfit",
+// "a cold outfit"). Kept as data so the intro reads correctly for every band.
+const BAND_LABEL = { mild: 'mild', cold: 'cold', verycold: 'very cold', extreme: 'extreme cold', unknown: 'unknown' };
+const BAND_ARTICLE = { mild: 'a', cold: 'a', verycold: 'a', extreme: 'an', unknown: 'an' };
+
 /** Wardrobe spec for a temperature band. Returns { cat: { status, tip } }. */
 export function wardrobeFor(band) {
   const spec = SPEC[band] || SPEC.unknown;
@@ -108,6 +126,23 @@ export function groupByCategory(products) {
   return g;
 }
 
+/**
+ * Group one category's products by colour, keeping first-seen colour order and
+ * catalog order inside each colour. Returns [{ color, products }].
+ * Works for the 40-product catalog and the ~80-product expansion alike.
+ */
+export function groupByColor(products) {
+  const groups = [];
+  const byColor = new Map();
+  for (const p of products || []) {
+    if (!p) continue;
+    let g = byColor.get(p.color);
+    if (!g) { g = { color: p.color, products: [] }; byColor.set(p.color, g); groups.push(g); }
+    g.products.push(p);
+  }
+  return groups;
+}
+
 const LS_KEY = 'ski.wardrobe';
 function loadChoices() {
   try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch { return {}; }
@@ -116,31 +151,78 @@ function saveChoices(c) {
   try { localStorage.setItem(LS_KEY, JSON.stringify(c)); } catch {}
 }
 
-function swatchBtn(p, selected) {
-  const label = `${p.brand} ${p.product_name} — ${p.color}`;
-  return `<button type="button" class="wsw" data-cat="${esc(p.category)}" data-pid="${esc(p.product_id)}" data-color="${esc(p.color)}" title="${esc(label)}" aria-label="${esc(label)}" aria-pressed="${selected ? 'true' : 'false'}" style="--sw:${esc(p.swatch || '#999')}"><span class="sr-only">${esc(p.color)}</span></button>`;
+// Stored choice if that product still exists in the catalog, else the first product.
+function chosenFor(list, choices, cat) {
+  return (list || []).find(p => p.product_id === choices[cat]) || list?.[0] || null;
 }
 
-function slotHtml(slot, products, chosen, spec, band) {
-  const list = products || [];
-  const cur = list.find(p => p.product_id === chosen) || list[0];
-  const s = spec[slot.cat] || { status: 'core', tip: '' };
-  const statusTag = s.status === 'skip' ? `<span class="wskip">Skip today</span>`
-    : s.status === 'optional' ? `<span class="wopt">Optional</span>` : '';
+function statusTag(status) {
+  return status === 'skip' ? `<span class="wskip">Skip today</span>`
+    : status === 'optional' ? `<span class="wopt">Optional</span>` : '';
+}
+
+// One cell of the composed flat-lay: the currently selected piece for a category,
+// in its fixed template position. `cur` may be null (empty category).
+function cellHtml(slot, products, chosen, specEntry) {
+  const cur = chosen;
+  const s = specEntry || { status: 'core', tip: '' };
   const img = cur
-    ? `<img class="wimg" src="${esc(cur.image_url)}" alt="${esc(cur.brand + ' ' + cur.product_name + ' — ' + cur.color)}" loading="lazy" decoding="async" onerror="this.closest('.wslot').classList.add('wimg-broken');this.remove()">`
-    : `<div class="wimg wimg-missing" aria-hidden="true">—</div>`;
-  const name = cur ? `<p class="wprod">${esc(cur.brand)} · ${esc(cur.color)}</p>` : '';
-  const swatches = list.map(p => swatchBtn(p, cur && p.product_id === cur.product_id)).join('');
-  return `<div class="wslot st-${s.status}" data-cat="${esc(slot.cat)}" data-band="${esc(band)}">
+    ? `<img class="wcell-img" src="${esc(cur.image_url)}" alt="${esc(cur.brand + ' ' + cur.product_name + ' — ' + cur.color)}" loading="lazy" decoding="async" onerror="this.closest('.wcell').classList.add('wcell-broken');this.remove()">`
+    : `<div class="wcell-img wcell-missing" aria-hidden="true">—</div>`;
+  const brand = cur ? `<span class="wcell-brand">${esc(cur.brand)} · ${esc(cur.color)}</span>` : '';
+  return `<figure class="wcell st-${s.status}" data-cat="${esc(slot.cat)}">
     ${img}
-    <div class="wslot-body">
-      <div class="wslot-head"><b>${esc(slot.label)}</b>${statusTag}</div>
-      ${name}
-      <div class="wswatches" role="group" aria-label="${esc(slot.label)} colours">${swatches}</div>
-      <p class="wtip">${esc(s.tip)}</p>
-    </div>
+    <figcaption class="wcell-cap">
+      <span class="wcell-head"><b>${esc(slot.label)}</b>${statusTag(s.status)}</span>
+      ${brand}
+    </figcaption>
+  </figure>`;
+}
+
+// The composed outfit: all 10 slots in the fixed three-column template.
+function flatLayHtml(catalog, choices, spec) {
+  const col = cats => cats.map(cat => {
+    const slot = SLOT_BY_CAT[cat];
+    return cellHtml(slot, catalog[cat], chosenFor(catalog[cat], choices, cat), spec[cat]);
+  }).join('');
+  return `<div class="wflat" role="group" aria-label="Your outfit">
+    <div class="wflat-col wflat-left">${col(FLATLAY.left)}</div>
+    <div class="wflat-col wflat-centre">${col(FLATLAY.centre)}</div>
+    <div class="wflat-col wflat-right">${col(FLATLAY.right)}</div>
   </div>`;
+}
+
+function chipsHtml(catalog, openCat) {
+  return SLOTS.map(slot => {
+    const n = (catalog[slot.cat] || []).length;
+    return `<button type="button" class="wchip" role="tab" data-cat="${esc(slot.cat)}" aria-selected="${slot.cat === openCat ? 'true' : 'false'}">${esc(slot.label)} <span class="wchip-n">${n}</span></button>`;
+  }).join('');
+}
+
+function thumbHtml(p, selected) {
+  const label = `${p.brand} ${p.product_name} — ${p.color}`;
+  return `<button type="button" class="wthumb" data-cat="${esc(p.category)}" data-pid="${esc(p.product_id)}" data-color="${esc(p.color)}" aria-label="${esc(label)}" aria-pressed="${selected ? 'true' : 'false'}">
+    <img src="${esc(p.image_url)}" alt="" loading="lazy" decoding="async">
+    <span class="wthumb-brand">${esc(p.brand)}</span>
+    <span class="wthumb-color">${esc(p.color)}</span>
+    <span class="wthumb-badge" aria-hidden="true">In outfit</span>
+  </button>`;
+}
+
+// The browser panel for the open category: its tip, then its pieces grouped by colour.
+function browserHtml(catalog, choices, spec, openCat) {
+  const slot = SLOT_BY_CAT[openCat] || SLOTS[0];
+  const list = catalog[slot.cat] || [];
+  const cur = chosenFor(list, choices, slot.cat);
+  const s = spec[slot.cat] || { status: 'core', tip: '' };
+  const groups = groupByColor(list);
+  const groupsHtml = groups.length
+    ? groups.map(g => `<section class="wgroup">
+        <h4>${esc(g.color)} · ${g.products.length}</h4>
+        <div class="wthumbs">${g.products.map(p => thumbHtml(p, cur && p.product_id === cur.product_id)).join('')}</div>
+      </section>`).join('')
+    : `<p class="muted">No pieces in this category yet.</p>`;
+  return `<p class="wtip">${esc(s.tip)}</p>${groupsHtml}`;
 }
 
 /**
@@ -155,44 +237,85 @@ export function renderWardrobe(el, day, catalog, ctx = {}) {
   const band = (day ? outfitFor(day).band : 'unknown');
   const spec = wardrobeFor(band);
   const choices = loadChoices();
-  const bandLabel = { mild: 'Mild', cold: 'Cold', verycold: 'Very cold', extreme: 'Extreme cold', unknown: 'Unknown' }[band] || band;
+  const bandLabel = BAND_LABEL[band] || band;
+  const article = BAND_ARTICLE[band] || 'a';
+  const openCat = 'ski jacket';
   el.innerHTML = `<div class="wcustom">
     <div class="wcustom-head">
       <h2>Build your outfit</h2>
-      <p class="wcustom-sub">Tap a colour to see that piece change. Today’s mountain calls for a <b>${esc(bandLabel.toLowerCase())}</b> outfit — pieces marked “Skip today” or “Optional” are still here to play with.</p>
+      <p class="wcustom-sub">Today’s mountain calls for ${article} <b>${esc(bandLabel)}</b> outfit — tap a category below to swap a piece, and watch the outfit change. Pieces marked “Skip today” or “Optional” are still here to play with.</p>
     </div>
-    <div class="wgrid">${SLOTS.map(slot => slotHtml(slot, catalog[slot.cat], choices[slot.cat], spec, band)).join('')}</div>
+    <h3 class="wsec">Your outfit</h3>
+    ${flatLayHtml(catalog, choices, spec)}
+    <h3 class="wsec">Pick a piece</h3>
+    <div class="wchips" role="tablist" aria-label="Clothing categories">${chipsHtml(catalog, openCat)}</div>
+    <div class="wbrowser" data-cat="${esc(openCat)}">${browserHtml(catalog, choices, spec, openCat)}</div>
     <p class="wcustom-note">Photos are real products from Backcountry, shown so you can see the colours — this is a wardrobe guide, not a shop. No prices or buy links here.</p>
   </div>`;
-  el._wardrobe = { catalog, band };
+  el._wardrobe = { catalog, band, spec, openCat };
   return band;
 }
 
-/** Click handling for swatches. Call once on the customizer root. */
+/** Update one composed-outfit cell after a piece is picked. Restores the photo
+ *  if it was previously removed by a load error. */
+function updateCell(wrap, cat, prod) {
+  const cell = wrap.querySelector(`.wcell[data-cat="${cat}"]`);
+  if (!cell) return;
+  const alt = `${prod.brand} ${prod.product_name} — ${prod.color}`;
+  const img = cell.querySelector('.wcell-img');
+  if (img && img.tagName === 'IMG') {
+    img.src = prod.image_url;
+    img.alt = alt;
+    cell.classList.remove('wcell-broken');
+  } else {
+    // No photo element: either the placeholder div (empty category) or a photo
+    // removed earlier by a load error — (re)create it in front of the caption.
+    const fresh = document.createElement('img');
+    fresh.className = 'wcell-img';
+    fresh.src = prod.image_url;
+    fresh.alt = alt;
+    fresh.loading = 'lazy';
+    fresh.decoding = 'async';
+    fresh.onerror = () => { cell.classList.add('wcell-broken'); fresh.remove(); };
+    if (img) img.replaceWith(fresh);
+    else cell.prepend(fresh);
+    cell.classList.remove('wcell-broken');
+  }
+  const brand = cell.querySelector('.wcell-brand');
+  if (brand) brand.textContent = `${prod.brand} · ${prod.color}`;
+}
+
+/** Click handling for category chips and piece thumbnails. Call once on the customizer root. */
 export function bindWardrobe(root = document) {
   root.addEventListener('click', e => {
-    const sw = e.target.closest('.wsw');
-    if (!sw) return;
-    const slot = sw.closest('.wslot');
-    if (!slot) return;
-    const cat = sw.dataset.cat;
-    const state = slot.parentElement?.closest('#wp-wardrobe')?._wardrobe
-      || document.querySelector('#wp-wardrobe')?._wardrobe;
+    const chip = e.target.closest('.wchip');
+    const thumb = e.target.closest('.wthumb');
+    if (!chip && !thumb) return;
+    const wrap = document.querySelector('#wp-wardrobe');
+    const state = wrap?._wardrobe;
     if (!state) return;
-    const list = state.catalog[cat] || [];
-    const prod = list.find(p => p.product_id === sw.dataset.pid);
-    if (!prod) return;
-    // Persist choice, update this slot's photo/name/swatch states, fire analytics.
-    const choices = loadChoices(); choices[cat] = prod.product_id; saveChoices(choices);
-    const img = slot.querySelector('.wimg');
-    if (img && img.tagName === 'IMG') {
-      img.src = prod.image_url;
-      img.alt = `${prod.brand} ${prod.product_name} — ${prod.color}`;
-      slot.classList.remove('wimg-broken');
+    if (chip) {
+      // Open a category: swap the browser panel, keep the outfit as-is.
+      const cat = chip.dataset.cat;
+      if (!cat || cat === state.openCat) return;
+      state.openCat = cat;
+      wrap.querySelectorAll('.wchip').forEach(c => c.setAttribute('aria-selected', String(c.dataset.cat === cat)));
+      const browser = wrap.querySelector('.wbrowser');
+      if (browser) {
+        browser.dataset.cat = cat;
+        browser.innerHTML = browserHtml(state.catalog, loadChoices(), state.spec, cat);
+      }
+      return;
     }
-    const name = slot.querySelector('.wprod');
-    if (name) name.textContent = `${prod.brand} · ${prod.color}`;
-    slot.querySelectorAll('.wsw').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pid === prod.product_id)));
+    // Pick a piece: persist, update the composed outfit + thumbnail states, fire analytics.
+    const cat = thumb.dataset.cat;
+    const list = state.catalog[cat] || [];
+    const prod = list.find(p => p.product_id === thumb.dataset.pid);
+    if (!prod) return;
+    const choices = loadChoices(); choices[cat] = prod.product_id; saveChoices(choices);
+    updateCell(wrap, cat, prod);
+    const browser = thumb.closest('.wbrowser');
+    if (browser) browser.querySelectorAll('.wthumb').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pid === prod.product_id)));
     outfitColorChanged(cat, prod.color, state.band, prod.product_id);
   });
 }
