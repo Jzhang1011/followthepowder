@@ -3,10 +3,11 @@
 // splitOpenMeteo / dailyRows), the recommendation rules in core.js outfitFor, and the
 // shared card renderer in js/wear.js. No duplicated weather or recommendation code.
 import './site.js';
-import { lang, units, t } from './site.js?v=2a36986305';
-import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl } from './core.js?v=2a36986305';
-import { wearCard, bindWearExpand } from './wear.js?v=2a36986305';
-import { initAnalytics, selectResort, clothingWidgetViewed, clothingRecommendationGenerated } from './analytics.js?v=2a36986305';
+import { lang, units, t } from './site.js?v=6aee598cad';
+import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl } from './core.js?v=6aee598cad';
+import { wearCard, bindWearExpand } from './wear.js?v=6aee598cad';
+import { renderWardrobe, bindWardrobe, groupByCategory } from './wardrobe.js?v=6aee598cad';
+import { initAnalytics, selectResort, clothingWidgetViewed, clothingRecommendationGenerated } from './analytics.js?v=6aee598cad';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -21,6 +22,7 @@ const dayLabel = (date, opts = { weekday: 'short', month: 'numeric', day: 'numer
 
 let cat = null, byId = new Map(), wxUrl = 'https://api.open-meteo.com/v1/forecast';
 let resort = null, days = null, viewedKey = '';
+let wardrobe = null; // grouped wardrobe catalog (groupByCategory output), or null if it failed to load
 
 function resolveResort(v) {
   if (!v || !cat) return null;
@@ -38,7 +40,12 @@ function render() {
   $('#wp-meta').textContent = `${resort.city}, ${resort.state} · ${fmt.elevRange(resort.baseElevM, resort.summitElevM, u)}`;
   $('#wp-dash').href = resortUrl(resort.id);
   if (!days) { el.innerHTML = `<p class="muted">${esc(t('wp_loading'))}</p>`; return; }
+  if (!days.length) { el.innerHTML = `<p class="muted">${esc(t('wp_unavailable'))}</p>`; const wEl0 = $('#wp-wardrobe'); if (wEl0) wEl0.innerHTML = ''; return; }
   el.innerHTML = `<div class="scroll"><div class="wtrack">${days.slice(0, 7).map((d, i) => wearCard(d, i, { t, fmt, u, dayLabel })).join('')}</div></div>`;
+  // Outfit customizer: flat-lay of real products for today's band. Re-renders when the
+  // resort/day changes; colour choices persist in localStorage (see js/wardrobe.js).
+  const wEl = $('#wp-wardrobe');
+  if (wEl && wardrobe) renderWardrobe(wEl, days[0], wardrobe);
   // Phase 1 analytics: widget view + recommendation generation, once per resort forecast.
   const vk = resort.id + ':' + days.length;
   if (vk !== viewedKey) { viewedKey = vk; const band = days[0] ? outfitFor(days[0]).band : null; clothingWidgetViewed(band); clothingRecommendationGenerated(band); }
@@ -71,13 +78,16 @@ function pick(v, push = true) {
 
 async function main() {
   bindWearExpand(document);
+  bindWardrobe(document);
   try {
-    const [c, cfg] = await Promise.all([
+    const [c, cfg, w] = await Promise.all([
       fetch('/data/catalog.json').then(r => r.json()),
-      fetch('/data/resorts.json').then(r => r.json()).catch(() => null)
+      fetch('/data/resorts.json').then(r => r.json()).catch(() => null),
+      fetch('/data/wardrobe.json').then(r => r.json()).catch(() => null)
     ]);
     cat = c; cat.resorts.forEach(r => byId.set(r.id, r));
     if (cfg?.sources?.weather) wxUrl = cfg.sources.weather;
+    if (w?.products?.length) wardrobe = groupByCategory(w.products);
   } catch (e) { console.warn('[wear] catalog failed:', e); }
   initAnalytics({ nameOf: id => byId.get(id)?.name || id, currentId: () => resort?.id || null });
   const list = $('#wp-list');
