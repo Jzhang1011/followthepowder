@@ -1,13 +1,16 @@
 // Standalone What to Wear page (/what-to-wear/): the full outfit guide for one resort.
-// Reuses the dashboard's own logic — Open-Meteo fetch via core.js (openMeteoUrl /
-// splitOpenMeteo / dailyRows), the recommendation rules in core.js outfitFor, and the
-// shared card renderer in js/wear.js. No duplicated weather or recommendation code.
+// Forecast comes from the site's own weather API (ski-data Worker: /api/latest.json for
+// wxGroup 0, /api/weather.json?g=N otherwise) — direct Open-Meteo fetches from the
+// browser are rate-limited per IP. Reuses the dashboard's own logic — core.js
+// (splitOpenMeteo / dailyRows) for the forecast shape, the recommendation rules in
+// core.js outfitFor, and the shared card renderer in js/wear.js. No duplicated weather
+// or recommendation code. Direct Open-Meteo remains only as a fail-open fallback.
 import './site.js';
-import { lang, units, t } from './site.js?v=6aee598cad';
-import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl } from './core.js?v=6aee598cad';
-import { wearCard, bindWearExpand } from './wear.js?v=6aee598cad';
-import { renderWardrobe, bindWardrobe, groupByCategory } from './wardrobe.js?v=6aee598cad';
-import { initAnalytics, selectResort, clothingWidgetViewed, clothingRecommendationGenerated } from './analytics.js?v=6aee598cad';
+import { lang, units, t } from './site.js?v=0380991dcb';
+import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=0380991dcb';
+import { wearCard, bindWearExpand } from './wear.js?v=0380991dcb';
+import { renderWardrobe, bindWardrobe, groupByCategory } from './wardrobe.js?v=0380991dcb';
+import { initAnalytics, selectResort, clothingWidgetViewed, clothingRecommendationGenerated } from './analytics.js?v=0380991dcb';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -51,16 +54,43 @@ function render() {
   if (vk !== viewedKey) { viewedKey = vk; const band = days[0] ? outfitFor(days[0]).band : null; clothingWidgetViewed(band); clothingRecommendationGenerated(band); }
 }
 
+/** Forecast from the site's own weather API (ski-data Worker, cached server-side):
+ *  group 0 rides inside /api/latest.json, other groups come from /api/weather.json?g=N.
+ *  Absolute /api/ paths — the page lives at /what-to-wear/, so a relative 'api/' would
+ *  resolve under /what-to-wear/ and 404. Returns the same {base, summit} shape the
+ *  dashboard consumes, so dailyRows applies unchanged. */
+async function loadWorkerWx(r) {
+  const g = wxGroupOf(r);
+  const bust = Math.floor(Date.now() / 60000);
+  const url = g === 0 ? `/api/latest.json?v=${bust}` : `/api/weather.json?g=${g}&v=${bust}`;
+  const res = await fetch(url, { cache: 'no-store' });
+  if (!res.ok) throw new Error('worker weather ' + res.status);
+  const j = await res.json();
+  if (g === 0 && j.sources?.weather?.ok === false) throw new Error('worker weather not ok');
+  if (g > 0 && j.source?.ok === false) throw new Error('worker weather not ok');
+  const wx = j.weather?.[r.id];
+  if (!wx?.base?.hourly || !wx?.summit?.hourly) throw new Error('no worker weather for ' + r.id);
+  return wx;
+}
+
 async function loadForecast(r) {
   resort = r; days = null; render();
   try {
-    const cfg = { resorts: [r], sources: { weather: wxUrl }, trip: { timezone: r.tz || 'America/Denver' } };
-    const res = await fetch(openMeteoUrl(cfg));
-    if (!res.ok) throw new Error('forecast ' + res.status);
-    const wx = splitOpenMeteo(cfg, await res.json())[r.id];
-    days = wx ? dailyRows(wx, r) : null;
-    if (!days) throw new Error('no forecast rows');
-  } catch (e) { console.warn('[wear] forecast failed:', e); days = []; }
+    days = dailyRows(await loadWorkerWx(r), r);
+    if (!days?.length) throw new Error('no forecast rows');
+  } catch (e) {
+    // Fail-open: the Worker is the primary source (direct Open-Meteo is rate-limited
+    // per IP from browsers), but if it is down, fall back to a direct fetch.
+    console.warn('[wear] worker forecast failed, trying Open-Meteo:', e);
+    try {
+      const cfg = { resorts: [r], sources: { weather: wxUrl }, trip: { timezone: r.tz || 'America/Denver' } };
+      const res = await fetch(openMeteoUrl(cfg));
+      if (!res.ok) throw new Error('forecast ' + res.status);
+      const wx = splitOpenMeteo(cfg, await res.json())[r.id];
+      days = wx ? dailyRows(wx, r) : null;
+      if (!days) throw new Error('no forecast rows');
+    } catch (e2) { console.warn('[wear] forecast failed:', e2); days = []; }
+  }
   if (days && !days.length) $('#wp-guide').innerHTML = `<p class="muted">${esc(t('wp_unavailable'))}</p>`;
   else render();
 }
