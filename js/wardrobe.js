@@ -8,8 +8,8 @@
 // selected day decides which pieces are core / optional / skippable and what
 // each piece should do. Copy is English only (site is English-only); the rest
 // of the page still uses i18n for its own strings.
-import { outfitFor } from './core.js?v=ac0f9c3488';
-import { outfitColorChanged } from './analytics.js?v=ac0f9c3488';
+import { outfitFor } from './core.js?v=f956dad1d3';
+import { outfitColorChanged } from './analytics.js?v=f956dad1d3';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -35,13 +35,16 @@ export const SLOTS = [
 const HIDDEN_CATS = new Set(['gloves/mittens', 'socks', 'neck gaiter']);
 const VISIBLE_SLOTS = SLOTS.filter(s => !HIDDEN_CATS.has(s.cat));
 
-// Composed flat-lay template: jacket + pants share the left column, the base
-// and mid layers fill the centre, helmet + goggles sit right. Each slot has a
-// fixed position and size, so any combination of pieces looks coherent.
+// Composed flat-lay template, modelled on the Pic 1 reference (top-left
+// outfit): left column is a large jacket over large pants — both fill the
+// column and are proportionally aligned; the middle column is a narrow stack
+// of smaller pieces (mid layer, goggles, helmet); the right column stacks the
+// base layer top over the leggings the same way as jacket + pants. Each slot
+// has a fixed position and size, so any combination of pieces looks coherent.
 const FLATLAY = {
   left: ['ski jacket', 'ski pants'],
-  centre: ['base layer top', 'base layer leggings', 'mid layer'],
-  right: ['helmet', 'goggles'],
+  centre: ['mid layer', 'goggles', 'helmet'],
+  right: ['base layer top', 'base layer leggings'],
 };
 const SLOT_BY_CAT = Object.fromEntries(SLOTS.map(s => [s.cat, s]));
 
@@ -164,27 +167,18 @@ function chosenFor(list, choices, cat) {
   return (list || []).find(p => p.product_id === choices[cat]) || list?.[0] || null;
 }
 
-function statusTag(status) {
-  return status === 'skip' ? `<span class="wskip">Skip today</span>`
-    : status === 'optional' ? `<span class="wopt">Optional</span>` : '';
-}
-
 // One cell of the composed flat-lay: the currently selected piece for a category,
-// in its fixed template position. `cur` may be null (empty category).
+// in its fixed template position. Pure garment photo — no text labels on the
+// clothes (no category, brand, colour, or status text), like the reference
+// flat-lay. The img alt still carries brand + product + colour for screen
+// readers, and the status class (st-skip) still mutes skipped pieces.
 function cellHtml(slot, products, chosen, specEntry) {
   const cur = chosen;
   const s = specEntry || { status: 'core', tip: '' };
   const img = cur
     ? `<img class="wcell-img" src="${esc(cur.image_url)}" alt="${esc(cur.brand + ' ' + cur.product_name + ' — ' + cur.color)}" loading="lazy" decoding="async" onerror="this.closest('.wcell').classList.add('wcell-broken');this.remove()">`
     : `<div class="wcell-img wcell-missing" aria-hidden="true">—</div>`;
-  const brand = cur ? `<span class="wcell-brand">${esc(cur.brand)} · ${esc(cur.color)}</span>` : '';
-  return `<figure class="wcell st-${s.status}" data-cat="${esc(slot.cat)}">
-    ${img}
-    <figcaption class="wcell-cap">
-      <span class="wcell-head"><b>${esc(slot.label)}</b>${statusTag(s.status)}</span>
-      ${brand}
-    </figcaption>
-  </figure>`;
+  return `<figure class="wcell st-${s.status}" data-cat="${esc(slot.cat)}">${img}</figure>`;
 }
 
 // The composed outfit: all 10 slots in the fixed three-column template.
@@ -208,12 +202,12 @@ function chipsHtml(catalog, openCat) {
 }
 
 function thumbHtml(p, selected) {
+  // Pure product image — no brand / colour text labels. The selected state is
+  // purely visual (the accent ring on [aria-pressed="true"]); the aria-label
+  // still carries brand + product + colour for screen readers.
   const label = `${p.brand} ${p.product_name} — ${p.color}`;
   return `<button type="button" class="wthumb" data-cat="${esc(p.category)}" data-pid="${esc(p.product_id)}" data-color="${esc(p.color)}" aria-label="${esc(label)}" aria-pressed="${selected ? 'true' : 'false'}">
     <img src="${esc(p.image_url)}" alt="" loading="lazy" decoding="async">
-    <span class="wthumb-brand">${esc(p.brand)}</span>
-    <span class="wthumb-color">${esc(p.color)}</span>
-    <span class="wthumb-badge" aria-hidden="true">In outfit</span>
   </button>`;
 }
 
@@ -286,8 +280,6 @@ function updateCell(wrap, cat, prod) {
     else cell.prepend(fresh);
     cell.classList.remove('wcell-broken');
   }
-  const brand = cell.querySelector('.wcell-brand');
-  if (brand) brand.textContent = `${prod.brand} · ${prod.color}`;
 }
 
 /** Click handling for category chips and piece thumbnails. Call once on the customizer root. */
