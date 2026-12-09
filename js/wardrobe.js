@@ -8,8 +8,8 @@
 // selected day decides which pieces are core / optional / skippable and what
 // each piece should do. Copy is English only (site is English-only); the rest
 // of the page still uses i18n for its own strings.
-import { outfitFor } from './core.js?v=28d5393c45';
-import { outfitColorChanged } from './analytics.js?v=28d5393c45';
+import { outfitFor } from './core.js?v=9c4a1814e9';
+import { outfitColorChanged, outfitAudienceChanged } from './analytics.js?v=9c4a1814e9';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -34,6 +34,40 @@ export const SLOTS = [
 // they can be restored later). The 7-day outfit cards still recommend them.
 const HIDDEN_CATS = new Set(['gloves/mittens', 'socks', 'neck gaiter']);
 const VISIBLE_SLOTS = SLOTS.filter(s => !HIDDEN_CATS.has(s.cat));
+
+// Audience toggle: Kids / Women / Men. Each product in data/wardrobe.json
+// carries an `audience` field (kids / women / men / unisex); unisex items
+// (helmet, goggles) are shown to all three audiences. Default is Men: the
+// jacket — the largest, most prominent piece in the flat-lay — is men's, and
+// men is the plurality of the visible garment categories, so the default
+// outfit a first-time visitor sees is coherent (all men's + unisex).
+export const AUDIENCES = [
+  { id: 'kids', label: 'Kids' },
+  { id: 'women', label: 'Women' },
+  { id: 'men', label: 'Men' },
+];
+const DEFAULT_AUDIENCE = 'men';
+const LS_AUD_KEY = 'ski.audience';
+export function loadAudience() {
+  try { const v = localStorage.getItem(LS_AUD_KEY); return AUDIENCES.some(a => a.id === v) ? v : DEFAULT_AUDIENCE; } catch { return DEFAULT_AUDIENCE; }
+}
+function saveAudience(a) {
+  try { localStorage.setItem(LS_AUD_KEY, a); } catch {}
+}
+
+/** Products for one audience: exact audience match, plus unisex (helmet,
+// goggles) which serve all audiences. A product with no audience field
+// (legacy) is shown to all, so the customizer never comes up empty. */
+export function audienceMatches(p, audience) {
+  return !!p && (p.audience === audience || p.audience === 'unisex' || !p.audience);
+}
+
+/** Filter a grouped catalog (groupByCategory output) down to one audience. */
+export function filterCatalogByAudience(catalog, audience) {
+  const out = {};
+  for (const cat of Object.keys(catalog || {})) out[cat] = (catalog[cat] || []).filter(p => audienceMatches(p, audience));
+  return out;
+}
 
 // Composed flat-lay template, modelled on the Pic 1 reference (top-left
 // outfit): left column is a large jacket over large pants — both fill the
@@ -120,12 +154,36 @@ const BAND_LABEL = { mild: 'mild', cold: 'cold', verycold: 'very cold', extreme:
 const BAND_ARTICLE = { mild: 'a', cold: 'a', verycold: 'a', extreme: 'an', unknown: 'an' };
 
 /** Wardrobe spec for a temperature band. Returns { cat: { status, tip } }. */
-export function wardrobeFor(band) {
+export function wardrobeFor(band, audience) {
   const spec = SPEC[band] || SPEC.unknown;
   const out = {};
   for (const s of SLOTS) { const [status, tip] = spec[s.cat]; out[s.cat] = { status, tip }; }
+  if (audience === 'kids') {
+    // Kids run colder than adults: at a given band the kids' recommendation is
+    // one step warmer (core.js outfitFor: kid lists use a heavier base layer
+    // and a core mid layer where adults get a light base / optional mid).
+    // Only the mild and cold bands differ for the visible pieces — in
+    // verycold/extreme both get the warmest base + puffy mid already, and the
+    // remaining kid extras (spare gloves, toe warmers, facemask) are in the
+    // hidden categories.
+    const delta = SPEC_KIDS[band] || {};
+    for (const [cat, [status, tip]] of Object.entries(delta)) if (out[cat]) out[cat] = { status, tip };
+  }
   return out;
 }
+
+// Kids' warmth overrides per band (see wardrobeFor): [status, tip] per slot.
+const SPEC_KIDS = {
+  mild: {
+    'base layer top': ['core', 'Midweight merino crew for kids — they run colder than adults, so skip the lightweight.'],
+    'base layer leggings': ['core', 'Midweight merino leggings for kids — they run colder than adults.'],
+    'mid layer': ['core', 'A fleece mid layer is core for kids today — they need the extra warmth.'],
+  },
+  cold: {
+    'base layer top': ['core', 'Heavyweight merino crew for kids — one step warmer than the adult pick.'],
+    'base layer leggings': ['core', 'Heavyweight merino leggings for kids — one step warmer than the adult pick.'],
+  },
+};
 
 /** Group catalog products by category, keeping catalog order (first = default colour). */
 export function groupByCategory(products) {
@@ -226,15 +284,21 @@ function browserHtml(catalog, choices, spec, openCat) {
 
 /**
  * Render the customizer into `el` for the given forecast day.
- * `catalog` is the grouped wardrobe catalog (groupByCategory output).
- * `ctx` = { band } — the temperature band for the day (from outfitFor).
- * Returns the band used. Safe to call again when the resort/day changes: colour
- * choices persist in localStorage and are kept across re-renders.
+ * `catalog` is the FULL grouped wardrobe catalog (groupByCategory output);
+ * it is filtered to the saved audience (localStorage `ski.audience`, default
+ * Men) before rendering, and the outfit follows that audience's warmth rules
+ * (kids get the warmer spec — see wardrobeFor).
+ * Returns the band used. Safe to call again when the resort/day changes:
+ * colour choices and the audience persist in localStorage and are kept
+ * across re-renders.
  */
 export function renderWardrobe(el, day, catalog, ctx = {}) {
   if (!el) return null;
   const band = (day ? outfitFor(day).band : 'unknown');
-  const spec = wardrobeFor(band);
+  const audience = loadAudience();
+  const audLabel = (AUDIENCES.find(a => a.id === audience) || {}).label || 'Men';
+  const view = filterCatalogByAudience(catalog, audience);
+  const spec = wardrobeFor(band, audience);
   const choices = loadChoices();
   const bandLabel = BAND_LABEL[band] || band;
   const article = BAND_ARTICLE[band] || 'a';
@@ -242,16 +306,20 @@ export function renderWardrobe(el, day, catalog, ctx = {}) {
   el.innerHTML = `<div class="wcustom">
     <div class="wcustom-head">
       <h2>Build your outfit</h2>
-      <p class="wcustom-sub">Today’s mountain calls for <b>${article} ${esc(bandLabel)} outfit</b> — tap a category below to swap a piece, and watch the outfit change. Pieces marked “Skip today” or “Optional” are still here to play with.</p>
+      <p class="wcustom-sub">Today’s mountain calls for <b>${article} ${esc(bandLabel)} outfit for ${esc(audLabel.toLowerCase())}</b> — tap a category below to swap a piece, and watch the outfit change. Pieces marked “Skip today” or “Optional” are still here to play with.</p>
+      <div class="waud" role="group" aria-label="Who is this outfit for?">
+        <span class="waud-label">For:</span>
+        ${AUDIENCES.map(a => `<button type="button" class="waud-btn" data-aud="${a.id}" aria-pressed="${a.id === audience ? 'true' : 'false'}">${a.label}</button>`).join('')}
+      </div>
     </div>
     <h3 class="wsec">Your outfit</h3>
-    ${flatLayHtml(catalog, choices, spec)}
+    ${flatLayHtml(view, choices, spec)}
     <h3 class="wsec">Pick a piece</h3>
-    <div class="wchips" role="tablist" aria-label="Clothing categories">${chipsHtml(catalog, openCat)}</div>
-    <div class="wbrowser" data-cat="${esc(openCat)}">${browserHtml(catalog, choices, spec, openCat)}</div>
+    <div class="wchips" role="tablist" aria-label="Clothing categories">${chipsHtml(view, openCat)}</div>
+    <div class="wbrowser" data-cat="${esc(openCat)}">${browserHtml(view, choices, spec, openCat)}</div>
     <p class="wcustom-note">Photos are real products from Backcountry, shown so you can see the colours — this is a wardrobe guide, not a shop. No prices or buy links here.</p>
   </div>`;
-  el._wardrobe = { catalog, band, spec, openCat };
+  el._wardrobe = { catalog: view, fullCatalog: catalog, band, spec, openCat, audience, day };
   return band;
 }
 
@@ -282,15 +350,29 @@ function updateCell(wrap, cat, prod) {
   }
 }
 
-/** Click handling for category chips and piece thumbnails. Call once on the customizer root. */
+/** Click handling for the audience toggle, category chips and piece thumbnails. Call once on the customizer root. */
 export function bindWardrobe(root = document) {
   root.addEventListener('click', e => {
+    const audBtn = e.target.closest('.waud-btn');
     const chip = e.target.closest('.wchip');
     const thumb = e.target.closest('.wthumb');
-    if (!chip && !thumb) return;
+    if (!audBtn && !chip && !thumb) return;
     const wrap = document.querySelector('#wp-wardrobe');
     const state = wrap?._wardrobe;
     if (!state) return;
+    if (audBtn) {
+      // Switch audience: persist, re-render the outfit + browser with that
+      // audience's products and warmth rules, fire analytics. Saved piece
+      // choices are per-category and survive the switch — a choice that
+      // belongs to the new audience is restored, otherwise that audience's
+      // default is shown (see chosenFor).
+      const aud = audBtn.dataset.aud;
+      if (!aud || aud === state.audience) return;
+      saveAudience(aud);
+      renderWardrobe(wrap, state.day, state.fullCatalog);
+      outfitAudienceChanged(aud, state.band);
+      return;
+    }
     if (chip) {
       // Open a category: swap the browser panel, keep the outfit as-is.
       const cat = chip.dataset.cat;

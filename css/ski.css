@@ -193,6 +193,13 @@ section{scroll-margin-top:70px}
 .wcustom{margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
 .wcustom-head h2{margin-bottom:6px}
 .wcustom-sub{margin:0 0 10px;color:var(--mut);font-size:14px;max-width:640px}
+/* audience toggle: compact segmented control (Kids / Women / Men) — same pill
+   language as the category chips, one row under the intro. */
+.waud{display:flex;align-items:center;gap:8px;margin:0 0 2px}
+.waud-label{font-size:13px;font-weight:600;color:var(--ink-soft)}
+.waud-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--ink-soft);cursor:pointer}
+.waud-btn:hover{border-color:var(--ink-soft)}
+.waud-btn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .wsec{margin:12px 0 8px}
 /* composed flat-lay: three-column template modelled on the Pic 1 reference
    — left: large jacket over large pants, proportionally aligned (equal
@@ -269,6 +276,7 @@ section{scroll-margin-top:70px}
   .wcell[data-cat="helmet"]{order:7;grid-column:span 2}
   .wchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .wchip{flex:none;padding:7px 11px;font-size:12.5px}
+  .waud-btn{padding:6px 11px;font-size:12.5px}
   .wbrowser{margin-top:8px}
   .wtip{font-size:12.5px;margin-bottom:8px}
   .wthumbs{gap:8px}

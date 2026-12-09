@@ -33,6 +33,7 @@ export function forecastViewed() { dl({ event: 'forecast_viewed', resort_name: c
 export function clothingWidgetViewed(band) { dl({ event: 'clothing_widget_viewed', resort_name: curName(), resort_id: ctx.currentId(), temperature_band: band || null }); }
 export function clothingRecommendationGenerated(band) { dl({ event: 'clothing_recommendation_generated', resort_name: curName(), resort_id: ctx.currentId(), temperature_band: band || null }); }
 export function outfitColorChanged(category, color, band, productId) { dl({ event: 'outfit_color_changed', resort_name: curName(), resort_id: ctx.currentId(), clothing_category: category, color: color || null, temperature_band: band || null, product_id: productId || null }); }
+export function outfitAudienceChanged(audience, band) { dl({ event: 'outfit_audience_changed', resort_name: curName(), resort_id: ctx.currentId(), audience: audience || null, temperature_band: band || null }); }
 export function packingListViewed() { dl({ event: 'packing_list_viewed', resort_name: curName(), resort_id: ctx.currentId() }); }
 export function packingItemChecked(item, checked) { dl({ event: 'packing_item_checked', resort_name: curName(), resort_id: ctx.currentId(), item, action: checked ? 'check' : 'uncheck' }); }
 export function forecast(type, action) { dl({ event: 'forecast_interaction', resort_name: curName(), forecast_type: type, action }); }
