@@ -1,14 +1,15 @@
 // What to Wear outfit customizer v2: a composed flat-lay outfit + a category
-// browser. Pick a category, browse its pieces grouped by colour, tap one — the
-// composed outfit updates live and the choice persists in localStorage.
+// browser. Pick a category, browse its pieces in a horizontal wrapping row,
+// tap one — the composed outfit updates live and the choice persists in
+// localStorage.
 // Not a game — no points or goals. Data: data/wardrobe.json (affiliate-ready
 // catalog; prices and affiliate links are intentionally null/hidden — affiliate
 // is on hold). The wardrobe spec extends core.js outfitFor: the band for the
 // selected day decides which pieces are core / optional / skippable and what
 // each piece should do. Copy is English only (site is English-only); the rest
 // of the page still uses i18n for its own strings.
-import { outfitFor } from './core.js?v=19f62b1bba';
-import { outfitColorChanged } from './analytics.js?v=19f62b1bba';
+import { outfitFor } from './core.js?v=6a5bc782ba';
+import { outfitColorChanged } from './analytics.js?v=6a5bc782ba';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -209,20 +210,17 @@ function thumbHtml(p, selected) {
   </button>`;
 }
 
-// The browser panel for the open category: its tip, then its pieces grouped by colour.
+// The browser panel for the open category: its tip, then all its pieces in
+// one horizontal wrapping row of thumbnails (colour shown on each tile).
 function browserHtml(catalog, choices, spec, openCat) {
   const slot = SLOT_BY_CAT[openCat] || SLOTS[0];
   const list = catalog[slot.cat] || [];
   const cur = chosenFor(list, choices, slot.cat);
   const s = spec[slot.cat] || { status: 'core', tip: '' };
-  const groups = groupByColor(list);
-  const groupsHtml = groups.length
-    ? groups.map(g => `<section class="wgroup">
-        <h4>${esc(g.color)} · ${g.products.length}</h4>
-        <div class="wthumbs">${g.products.map(p => thumbHtml(p, cur && p.product_id === cur.product_id)).join('')}</div>
-      </section>`).join('')
+  const thumbsHtml = list.length
+    ? `<div class="wthumbs">${list.map(p => thumbHtml(p, cur && p.product_id === cur.product_id)).join('')}</div>`
     : `<p class="muted">No pieces in this category yet.</p>`;
-  return `<p class="wtip">${esc(s.tip)}</p>${groupsHtml}`;
+  return `<p class="wtip">${esc(s.tip)}</p>${thumbsHtml}`;
 }
 
 /**

@@ -209,7 +209,8 @@ section{scroll-margin-top:70px}
 .wcell-brand{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wskip,.wopt{flex:none;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:var(--glacier);color:var(--mut)}
 .wopt{background:#fdf0d8;color:#8a5a12}
-/* category browser: chips, then the open category's pieces grouped by colour */
+/* category browser: chips, then the open category's pieces in one horizontal
+   wrapping row of thumbnails (colour shown on each tile) */
 .wchips{display:flex;flex-wrap:wrap;gap:8px}
 .wchip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;color:var(--ink-soft);cursor:pointer}
 .wchip:hover{border-color:var(--ink-soft)}
@@ -217,8 +218,6 @@ section{scroll-margin-top:70px}
 .wchip-n{font-weight:500;opacity:.65;font-size:12px}
 .wbrowser{margin-top:14px}
 .wtip{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft);line-height:1.5;max-width:640px}
-.wgroup{margin:0 0 16px}
-.wgroup h4{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--navy)}
 .wthumbs{display:flex;flex-wrap:wrap;gap:10px}
 .wthumb{position:relative;width:104px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px 6px 8px;cursor:pointer;text-align:left}
 .wthumb:hover{border-color:var(--ink-soft)}
