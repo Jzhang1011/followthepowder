@@ -8,8 +8,8 @@
 // selected day decides which pieces are core / optional / skippable and what
 // each piece should do. Copy is English only (site is English-only); the rest
 // of the page still uses i18n for its own strings.
-import { outfitFor } from './core.js?v=187385580e';
-import { outfitColorChanged, outfitAudienceChanged } from './analytics.js?v=187385580e';
+import { outfitFor } from './core.js?v=9ff4951bdf';
+import { outfitColorChanged, outfitAudienceChanged } from './analytics.js?v=9ff4951bdf';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -225,6 +225,24 @@ function chosenFor(list, choices, cat) {
   return (list || []).find(p => p.product_id === choices[cat]) || list?.[0] || null;
 }
 
+// Hover-reveal label: "Brand — Style — Colour", brand exactly once.
+// product_name usually already starts with the brand (e.g. "Patagonia
+// Synchilla …"), so prepend the brand only when it isn't already there;
+// the trailing gender suffix (" - Women's" / " - Men's" / " - Kids'") is
+// dropped — the audience toggle already shows who the outfit is for.
+// The img alt / aria-label keep the full original line for screen readers.
+function hoverLabel(p) {
+  if (!p) return '';
+  const brand = (p.brand || '').trim();
+  let style = p.product_name || '';
+  if (brand && style.toLowerCase().startsWith(brand.toLowerCase())) {
+    style = style.slice(brand.length).trim();
+  }
+  style = style.replace(/\s*-\s*(women's|men's|kids'|women|men|kids)\s*$/i, '');
+  if (!style) return brand ? `${brand} — ${p.color}` : `${p.color}`;
+  return brand ? `${brand} — ${style} — ${p.color}` : `${style} — ${p.color}`;
+}
+
 // One cell of the composed flat-lay: the currently selected piece for a category,
 // in its fixed template position. Pure garment photo by default — no text labels
 // on the clothes (no category, brand, colour, or status text), like the reference
@@ -236,10 +254,11 @@ function cellHtml(slot, products, chosen, specEntry) {
   const cur = chosen;
   const s = specEntry || { status: 'core', tip: '' };
   const label = cur ? `${cur.brand} ${cur.product_name} — ${cur.color}` : '';
+  const hover = cur ? hoverLabel(cur) : '';
   const img = cur
     ? `<img class="wcell-img" src="${esc(cur.image_url)}" alt="${esc(label)}" loading="lazy" decoding="async" onerror="this.closest('.wcell').classList.add('wcell-broken');this.remove()">`
     : `<div class="wcell-img wcell-missing" aria-hidden="true">—</div>`;
-  const hov = cur ? `<span class="whover" aria-hidden="true">${esc(label)}</span>` : '';
+  const hov = cur ? `<span class="whover" aria-hidden="true">${esc(hover)}</span>` : '';
   return `<figure class="wcell st-${s.status}" data-cat="${esc(slot.cat)}">${img}${hov}</figure>`;
 }
 
@@ -270,9 +289,10 @@ function thumbHtml(p, selected) {
   // the same line lives in a .whover overlay that is hidden (opacity 0) until
   // the thumbnail is hovered or focused.
   const label = `${p.brand} ${p.product_name} — ${p.color}`;
+  const hover = hoverLabel(p);
   return `<button type="button" class="wthumb" data-cat="${esc(p.category)}" data-pid="${esc(p.product_id)}" data-color="${esc(p.color)}" aria-label="${esc(label)}" aria-pressed="${selected ? 'true' : 'false'}">
     <img src="${esc(p.image_url)}" alt="" loading="lazy" decoding="async">
-    <span class="whover" aria-hidden="true">${esc(label)}</span>
+    <span class="whover" aria-hidden="true">${esc(hover)}</span>
   </button>`;
 }
 
@@ -338,6 +358,7 @@ function updateCell(wrap, cat, prod) {
   const cell = wrap.querySelector(`.wcell[data-cat="${cat}"]`);
   if (!cell) return;
   const label = `${prod.brand} ${prod.product_name} — ${prod.color}`;
+  const hover = hoverLabel(prod);
   const setHover = () => {
     let hov = cell.querySelector('.whover');
     if (!hov) {
@@ -346,7 +367,7 @@ function updateCell(wrap, cat, prod) {
       hov.setAttribute('aria-hidden', 'true');
       cell.appendChild(hov);
     }
-    hov.textContent = label;
+    hov.textContent = hover;
   };
   const img = cell.querySelector('.wcell-img');
   if (img && img.tagName === 'IMG') {
