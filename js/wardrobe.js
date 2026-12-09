@@ -8,8 +8,8 @@
 // selected day decides which pieces are core / optional / skippable and what
 // each piece should do. Copy is English only (site is English-only); the rest
 // of the page still uses i18n for its own strings.
-import { outfitFor } from './core.js?v=9c4a1814e9';
-import { outfitColorChanged, outfitAudienceChanged } from './analytics.js?v=9c4a1814e9';
+import { outfitFor } from './core.js?v=187385580e';
+import { outfitColorChanged, outfitAudienceChanged } from './analytics.js?v=187385580e';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -226,17 +226,21 @@ function chosenFor(list, choices, cat) {
 }
 
 // One cell of the composed flat-lay: the currently selected piece for a category,
-// in its fixed template position. Pure garment photo — no text labels on the
-// clothes (no category, brand, colour, or status text), like the reference
-// flat-lay. The img alt still carries brand + product + colour for screen
-// readers, and the status class (st-skip) still mutes skipped pieces.
+// in its fixed template position. Pure garment photo by default — no text labels
+// on the clothes (no category, brand, colour, or status text), like the reference
+// flat-lay; the brand/product/colour line lives in a .whover overlay that is
+// hidden (opacity 0) until the cell is hovered. The img alt still carries
+// brand + product + colour for screen readers, and the status class (st-skip)
+// still mutes skipped pieces.
 function cellHtml(slot, products, chosen, specEntry) {
   const cur = chosen;
   const s = specEntry || { status: 'core', tip: '' };
+  const label = cur ? `${cur.brand} ${cur.product_name} — ${cur.color}` : '';
   const img = cur
-    ? `<img class="wcell-img" src="${esc(cur.image_url)}" alt="${esc(cur.brand + ' ' + cur.product_name + ' — ' + cur.color)}" loading="lazy" decoding="async" onerror="this.closest('.wcell').classList.add('wcell-broken');this.remove()">`
+    ? `<img class="wcell-img" src="${esc(cur.image_url)}" alt="${esc(label)}" loading="lazy" decoding="async" onerror="this.closest('.wcell').classList.add('wcell-broken');this.remove()">`
     : `<div class="wcell-img wcell-missing" aria-hidden="true">—</div>`;
-  return `<figure class="wcell st-${s.status}" data-cat="${esc(slot.cat)}">${img}</figure>`;
+  const hov = cur ? `<span class="whover" aria-hidden="true">${esc(label)}</span>` : '';
+  return `<figure class="wcell st-${s.status}" data-cat="${esc(slot.cat)}">${img}${hov}</figure>`;
 }
 
 // The composed outfit: all 10 slots in the fixed three-column template.
@@ -260,12 +264,15 @@ function chipsHtml(catalog, openCat) {
 }
 
 function thumbHtml(p, selected) {
-  // Pure product image — no brand / colour text labels. The selected state is
-  // purely visual (the accent ring on [aria-pressed="true"]); the aria-label
-  // still carries brand + product + colour for screen readers.
+  // Pure product image by default — no brand / colour text labels. The selected
+  // state is purely visual (the accent ring on [aria-pressed="true"]); the
+  // aria-label still carries brand + product + colour for screen readers, and
+  // the same line lives in a .whover overlay that is hidden (opacity 0) until
+  // the thumbnail is hovered or focused.
   const label = `${p.brand} ${p.product_name} — ${p.color}`;
   return `<button type="button" class="wthumb" data-cat="${esc(p.category)}" data-pid="${esc(p.product_id)}" data-color="${esc(p.color)}" aria-label="${esc(label)}" aria-pressed="${selected ? 'true' : 'false'}">
     <img src="${esc(p.image_url)}" alt="" loading="lazy" decoding="async">
+    <span class="whover" aria-hidden="true">${esc(label)}</span>
   </button>`;
 }
 
@@ -324,29 +331,43 @@ export function renderWardrobe(el, day, catalog, ctx = {}) {
 }
 
 /** Update one composed-outfit cell after a piece is picked. Restores the photo
- *  if it was previously removed by a load error. */
+ *  if it was previously removed by a load error. Also updates the hover
+ *  reveal (.whover) text — and creates it if the cell had none (placeholder
+ *  or load-error path) — so the label always matches the shown piece. */
 function updateCell(wrap, cat, prod) {
   const cell = wrap.querySelector(`.wcell[data-cat="${cat}"]`);
   if (!cell) return;
-  const alt = `${prod.brand} ${prod.product_name} — ${prod.color}`;
+  const label = `${prod.brand} ${prod.product_name} — ${prod.color}`;
+  const setHover = () => {
+    let hov = cell.querySelector('.whover');
+    if (!hov) {
+      hov = document.createElement('span');
+      hov.className = 'whover';
+      hov.setAttribute('aria-hidden', 'true');
+      cell.appendChild(hov);
+    }
+    hov.textContent = label;
+  };
   const img = cell.querySelector('.wcell-img');
   if (img && img.tagName === 'IMG') {
     img.src = prod.image_url;
-    img.alt = alt;
+    img.alt = label;
     cell.classList.remove('wcell-broken');
+    setHover();
   } else {
     // No photo element: either the placeholder div (empty category) or a photo
     // removed earlier by a load error — (re)create it in front of the caption.
     const fresh = document.createElement('img');
     fresh.className = 'wcell-img';
     fresh.src = prod.image_url;
-    fresh.alt = alt;
+    fresh.alt = label;
     fresh.loading = 'lazy';
     fresh.decoding = 'async';
     fresh.onerror = () => { cell.classList.add('wcell-broken'); fresh.remove(); };
     if (img) img.replaceWith(fresh);
     else cell.prepend(fresh);
     cell.classList.remove('wcell-broken');
+    setHover();
   }
 }
 
