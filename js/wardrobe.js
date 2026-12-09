@@ -8,12 +8,15 @@
 // selected day decides which pieces are core / optional / skippable and what
 // each piece should do. Copy is English only (site is English-only); the rest
 // of the page still uses i18n for its own strings.
-import { outfitFor } from './core.js?v=d1c9ff1d62';
-import { outfitColorChanged } from './analytics.js?v=d1c9ff1d62';
+import { outfitFor } from './core.js?v=ac0f9c3488';
+import { outfitColorChanged } from './analytics.js?v=ac0f9c3488';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// The 10 garment slots, in flat-lay order. `cat` matches data/wardrobe.json category.
+// The 10 garment slots in the catalog. The customizer shows 7 of them —
+// gloves/mittens, socks and neck gaiter are hidden from the outfit grid and
+// the browser (kept in data/wardrobe.json, restorable later); `cat` matches
+// data/wardrobe.json category.
 export const SLOTS = [
   { cat: 'ski jacket', label: 'Ski jacket' },
   { cat: 'ski pants', label: 'Ski pants' },
@@ -27,14 +30,18 @@ export const SLOTS = [
   { cat: 'neck gaiter', label: 'Neck gaiter' },
 ];
 
-// Composed flat-lay template (mirrors the reference flat-lay): left column is the
-// "worn" column (base layers + pants), centre column is the small accessories,
-// right column is the hero jacket on top with the helmet below. Each slot has a
+// Categories hidden from the customizer display (kept in data/wardrobe.json so
+// they can be restored later). The 7-day outfit cards still recommend them.
+const HIDDEN_CATS = new Set(['gloves/mittens', 'socks', 'neck gaiter']);
+const VISIBLE_SLOTS = SLOTS.filter(s => !HIDDEN_CATS.has(s.cat));
+
+// Composed flat-lay template: jacket + pants share the left column, the base
+// and mid layers fill the centre, helmet + goggles sit right. Each slot has a
 // fixed position and size, so any combination of pieces looks coherent.
 const FLATLAY = {
-  left: ['base layer top', 'base layer leggings', 'ski pants'],
-  centre: ['mid layer', 'gloves/mittens', 'goggles', 'socks', 'neck gaiter'],
-  right: ['ski jacket', 'helmet'],
+  left: ['ski jacket', 'ski pants'],
+  centre: ['base layer top', 'base layer leggings', 'mid layer'],
+  right: ['helmet', 'goggles'],
 };
 const SLOT_BY_CAT = Object.fromEntries(SLOTS.map(s => [s.cat, s]));
 
@@ -194,7 +201,7 @@ function flatLayHtml(catalog, choices, spec) {
 }
 
 function chipsHtml(catalog, openCat) {
-  return SLOTS.map(slot => {
+  return VISIBLE_SLOTS.map(slot => {
     const n = (catalog[slot.cat] || []).length;
     return `<button type="button" class="wchip" role="tab" data-cat="${esc(slot.cat)}" aria-selected="${slot.cat === openCat ? 'true' : 'false'}">${esc(slot.label)} <span class="wchip-n">${n}</span></button>`;
   }).join('');
@@ -213,7 +220,7 @@ function thumbHtml(p, selected) {
 // The browser panel for the open category: its tip, then all its pieces in
 // one horizontal wrapping row of thumbnails (colour shown on each tile).
 function browserHtml(catalog, choices, spec, openCat) {
-  const slot = SLOT_BY_CAT[openCat] || SLOTS[0];
+  const slot = SLOT_BY_CAT[openCat] || VISIBLE_SLOTS[0];
   const list = catalog[slot.cat] || [];
   const cur = chosenFor(list, choices, slot.cat);
   const s = spec[slot.cat] || { status: 'core', tip: '' };

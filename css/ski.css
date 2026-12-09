@@ -194,15 +194,16 @@ section{scroll-margin-top:70px}
 .wcustom-head h2{margin-bottom:6px}
 .wcustom-sub{margin:0 0 10px;color:var(--mut);font-size:14px;max-width:640px}
 .wsec{margin:12px 0 8px}
-/* composed flat-lay: fixed three-column template — worn column left, small
-   accessories centre, hero jacket + helmet right. Each cell is a fixed slot;
-   the photo fills it with object-fit:contain on white. Height is capped at
-   360px (not aspect-ratio) so the outfit + browser fit one screen. */
-.wflat{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;height:360px}
+/* composed flat-lay: three-column template — jacket + pants left, base and mid
+   layers centre, helmet + goggles right. Each cell is a fixed slot; the photo
+   fills it with object-fit:contain on white. Height is capped at 300px (7
+   pieces, not 10) so the outfit + browser fit one screen. */
+.wflat{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;height:300px}
 .wflat-col{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
-.wflat-right{flex:1.15}
+.wflat-left{flex:1.15}
+.wflat-right{flex:0.9}
+.wflat-left .wcell[data-cat="ski jacket"]{flex:1.7}
 .wcell{position:relative;margin:0;flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.wflat-right .wcell[data-cat="ski jacket"]{flex:2.4}
 .wcell.st-skip{opacity:.62}
 .wcell-img{flex:1;min-height:0;width:100%;object-fit:contain;background:#fff}
 .wcell-missing{flex:1;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:22px}
@@ -237,24 +238,22 @@ section{scroll-margin-top:70px}
   .wcell-brand{display:none}
 }
 @media (max-width:760px){
-  /* compact one-screen layout: hide the intro sub, outfit as a 5x2 grid of
-     equal cells (jacket first, then body layers, then accessories), thumbnails
-     in a tight horizontal wrapping row — outfit + browser fit one viewport */
+  /* compact one-screen layout: hide the intro sub, outfit as a 4x2 grid of
+     equal cells (jacket, pants, base layers, mid layer, helmet, goggles),
+     thumbnails in a tight horizontal wrapping row — outfit + browser fit one
+     viewport */
   .wcustom{margin:10px 0 8px;padding-top:8px}
   .wcustom-sub{display:none}
   .wsec{margin:10px 0 6px}
-  .wflat{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,96px);gap:8px;padding:8px;height:auto;aspect-ratio:auto}
+  .wflat{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,96px);gap:8px;padding:8px;height:auto;aspect-ratio:auto}
   .wflat-col{display:contents}
   .wcell[data-cat="ski jacket"]{order:1}
-  .wcell[data-cat="mid layer"]{order:2}
+  .wcell[data-cat="ski pants"]{order:2}
   .wcell[data-cat="base layer top"]{order:3}
   .wcell[data-cat="base layer leggings"]{order:4}
-  .wcell[data-cat="ski pants"]{order:5}
+  .wcell[data-cat="mid layer"]{order:5}
   .wcell[data-cat="helmet"]{order:6}
   .wcell[data-cat="goggles"]{order:7}
-  .wcell[data-cat="gloves/mittens"]{order:8}
-  .wcell[data-cat="socks"]{order:9}
-  .wcell[data-cat="neck gaiter"]{order:10}
   .wcell-cap{padding:4px 6px 5px}
   .wcell-head b{font-size:11px}
   /* status pill overlays the photo corner — too wide to fit beside the label
