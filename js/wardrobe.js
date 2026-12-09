@@ -7,8 +7,8 @@
 // selected day decides which pieces are core / optional / skippable and what
 // each piece should do. Copy is English only (site is English-only); the rest
 // of the page still uses i18n for its own strings.
-import { outfitFor } from './core.js?v=1db235c7b4';
-import { outfitColorChanged } from './analytics.js?v=1db235c7b4';
+import { outfitFor } from './core.js?v=19f62b1bba';
+import { outfitColorChanged } from './analytics.js?v=19f62b1bba';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -243,7 +243,7 @@ export function renderWardrobe(el, day, catalog, ctx = {}) {
   el.innerHTML = `<div class="wcustom">
     <div class="wcustom-head">
       <h2>Build your outfit</h2>
-      <p class="wcustom-sub">Today’s mountain calls for ${article} <b>${esc(bandLabel)}</b> outfit — tap a category below to swap a piece, and watch the outfit change. Pieces marked “Skip today” or “Optional” are still here to play with.</p>
+      <p class="wcustom-sub">Today’s mountain calls for <b>${article} ${esc(bandLabel)} outfit</b> — tap a category below to swap a piece, and watch the outfit change. Pieces marked “Skip today” or “Optional” are still here to play with.</p>
     </div>
     <h3 class="wsec">Your outfit</h3>
     ${flatLayHtml(catalog, choices, spec)}
