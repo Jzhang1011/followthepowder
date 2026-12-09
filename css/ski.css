@@ -186,15 +186,19 @@ section{scroll-margin-top:70px}
 .wi i{font-style:normal;font-size:15px} .wi.n{background:var(--glacier);border-color:var(--glacier)}
 .wnotes{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
 
-/* outfit customizer v2 (what-to-wear): composed flat-lay + category browser */
-.wcustom{margin:26px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+/* outfit customizer v2 (what-to-wear): composed flat-lay + category browser.
+   Compact one-screen layout: the flat-lay height is capped (not aspect-ratio)
+   and the vertical rhythm is tight, so the outfit + the category browser fit
+   in one viewport — the outfit change is visible while picking a piece. */
+.wcustom{margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
 .wcustom-head h2{margin-bottom:6px}
-.wcustom-sub{margin:0 0 16px;color:var(--mut);font-size:14px;max-width:640px}
-.wsec{margin:20px 0 10px}
+.wcustom-sub{margin:0 0 10px;color:var(--mut);font-size:14px;max-width:640px}
+.wsec{margin:12px 0 8px}
 /* composed flat-lay: fixed three-column template — worn column left, small
    accessories centre, hero jacket + helmet right. Each cell is a fixed slot;
-   the photo fills it with object-fit:contain on white. */
-.wflat{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;aspect-ratio:16/10}
+   the photo fills it with object-fit:contain on white. Height is capped at
+   360px (not aspect-ratio) so the outfit + browser fit one screen. */
+.wflat{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;height:360px}
 .wflat-col{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
 .wflat-right{flex:1.15}
 .wcell{position:relative;margin:0;flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -216,10 +220,10 @@ section{scroll-margin-top:70px}
 .wchip:hover{border-color:var(--ink-soft)}
 .wchip[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .wchip-n{font-weight:500;opacity:.65;font-size:12px}
-.wbrowser{margin-top:14px}
-.wtip{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft);line-height:1.5;max-width:640px}
+.wbrowser{margin-top:10px}
+.wtip{margin:0 0 10px;font-size:13.5px;color:var(--ink-soft);line-height:1.5;max-width:640px}
 .wthumbs{display:flex;flex-wrap:wrap;gap:10px}
-.wthumb{position:relative;width:104px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px 6px 8px;cursor:pointer;text-align:left}
+.wthumb{position:relative;width:88px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px 6px 8px;cursor:pointer;text-align:left}
 .wthumb:hover{border-color:var(--ink-soft)}
 .wthumb img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
 .wthumb-brand{display:block;margin-top:4px;font-size:12px;font-weight:650;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -227,18 +231,44 @@ section{scroll-margin-top:70px}
 .wthumb[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 .wthumb-badge{display:none;position:absolute;top:6px;right:6px;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:999px;padding:2px 7px}
 .wthumb[aria-pressed="true"] .wthumb-badge{display:block}
-.wcustom-note{margin:14px 0 0;font-size:12.5px;color:var(--mut)}
+.wcustom-note{margin:10px 0 0;font-size:12.5px;color:var(--mut)}
 @media (max-width:980px){
   /* tablet: flat-lay cells are short — keep label + status, drop the brand line */
   .wcell-brand{display:none}
 }
 @media (max-width:760px){
-  /* mobile flat-lay: jacket full-width on top, then a 3-column grid of the rest */
-  .wflat{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:210px repeat(3,118px);aspect-ratio:auto;padding:10px}
+  /* compact one-screen layout: hide the intro sub, outfit as a 5x2 grid of
+     equal cells (jacket first, then body layers, then accessories), thumbnails
+     in a tight horizontal wrapping row — outfit + browser fit one viewport */
+  .wcustom{margin:10px 0 8px;padding-top:8px}
+  .wcustom-sub{display:none}
+  .wsec{margin:10px 0 6px}
+  .wflat{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,96px);gap:8px;padding:8px;height:auto;aspect-ratio:auto}
   .wflat-col{display:contents}
-  .wcell[data-cat="ski jacket"]{order:-1;grid-column:1/-1}
+  .wcell[data-cat="ski jacket"]{order:1}
+  .wcell[data-cat="mid layer"]{order:2}
+  .wcell[data-cat="base layer top"]{order:3}
+  .wcell[data-cat="base layer leggings"]{order:4}
+  .wcell[data-cat="ski pants"]{order:5}
+  .wcell[data-cat="helmet"]{order:6}
+  .wcell[data-cat="goggles"]{order:7}
+  .wcell[data-cat="gloves/mittens"]{order:8}
+  .wcell[data-cat="socks"]{order:9}
+  .wcell[data-cat="neck gaiter"]{order:10}
+  .wcell-cap{padding:4px 6px 5px}
+  .wcell-head b{font-size:11px}
+  /* status pill overlays the photo corner — too wide to fit beside the label
+     in a ~62px cell */
+  .wskip,.wopt{position:absolute;top:5px;right:5px;z-index:2}
   .wchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-  .wchip{flex:none}
+  .wchip{flex:none;padding:7px 11px;font-size:12.5px}
+  .wbrowser{margin-top:8px}
+  .wtip{font-size:12.5px;margin-bottom:8px}
+  .wthumbs{gap:8px}
+  .wthumb{width:64px;padding:5px 5px 6px}
+  .wthumb-brand{display:none}
+  .wthumb-color{font-size:11px}
+  .wcustom-note{font-size:11.5px;margin-top:8px}
 }
 
 /* pack */
