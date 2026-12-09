@@ -192,7 +192,7 @@ section{scroll-margin-top:70px}
    in one viewport — the outfit change is visible while picking a piece. */
 .wcustom{margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
 .wcustom-head h2{margin-bottom:6px}
-.wcustom-sub{margin:0 0 10px;color:var(--mut);font-size:14px;max-width:640px}
+.wcustom-sub{margin:0 0 10px;color:var(--mut);font-size:14px;max-width:920px}
 /* audience toggle: compact segmented control (Kids / Women / Men) — same pill
    language as the category chips, one row under the intro. */
 .waud{display:flex;align-items:center;gap:8px;margin:0 0 2px}
@@ -210,18 +210,23 @@ section{scroll-margin-top:70px}
    rattling in bordered cards with tiny images. No text labels on the clothes
    at all — no category, brand, colour, or status text on the tiles (the img
    alt still carries it for screen readers, and the status class still mutes
-   skipped pieces). The panel is capped at 560px wide and centred: the
-   Backcountry shots are square, so in a full-width panel the images are
-   capped by the short cell height and each garment fills only ~a third of
-   its column; narrowing the columns to the photo scale makes the garments
-   fill ~three quarters of their column width. Height is 380px so the
-   garments are large and recognisable while the outfit + browser still fit
-   one screen. Middle column is a touch wider than before (0.85) and its
-   goggles/helmet cells are sized up so the small accessories read clearly.
-   Left column: the jacket cell is a touch smaller than the pants cell
-   (0.95 vs 1.05) so the pants sit proportionally closer to the jacket,
-   which stays the hero piece. */
-.wflat{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;height:380px;max-width:560px;margin-left:auto;margin-right:auto}
+   skipped pieces). The panel is 920px wide and centred: the page wrap is
+   1120px, so the panel now fills most of the content width instead of
+   sitting in a 560px card with wide beige margins. Height is 500px — a
+   ~380px main row (jacket cell ≈176px tall, up from ≈164px) plus a compact
+   84px bottom row for mittens + socks, side by side and centred (socks-only
+   for women/kids, still centred so it reads as intentional, not missing).
+   One-screen arithmetic, desktop 1440x900: fixed parts above/below the
+   panel ≈437px (head 36 + intro 52 at the 920px sub cap + audience 38 +
+   section heads 82 + chips 38 + tip 40 + one thumb row 88 + note 29 +
+   customizer margins 34) + panel 500 = ≈937px — the outfit + chips + tip +
+   thumbnails end ≈908px, i.e. a ~8px sliver below a 900px fold and fully
+   fitting viewports ≥940px tall; at 758px-tall viewports the thumbnails
+   need a small scroll (the old 380px panel measured ≈770px total there). */
+.wflat{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;height:500px;max-width:920px;margin-left:auto;margin-right:auto}
+.wflat-main{display:flex;gap:10px;flex:1;min-height:0}
+.wflat-row{display:flex;gap:10px;justify-content:center;flex:none;height:84px}
+.wflat-row .wcell{flex:0 1 200px}
 .wflat-col{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
 .wflat-left{flex:1.25}
 .wflat-centre{flex:0.85}
@@ -264,23 +269,33 @@ section{scroll-margin-top:70px}
      the flat-lay (it lives on the browser thumbnails), so nothing to drop */
 }
 @media (max-width:760px){
-  /* compact one-screen layout: hide the intro sub, outfit as a 4x2 grid
-     (jacket + pants paired first, then base layers, then mid layer,
-     goggles, helmet) — the helmet spans the last two columns so the 7
-     pieces fill all 8 slots with no dangling empty cell. Thumbnails in a
-     tight horizontal wrapping row — outfit + browser fit one viewport */
+  /* compact one-screen layout: hide the intro sub; the outfit is a 2-column
+     grid with the pairs stacked — jacket above pants in the left column,
+     base top above leggings in the right — then mid layer / goggles, and
+     the accessories below: helmet spans two rows on the left while mittens
+     sit above socks on the right (stacked vertically, never side by side).
+     Where the audience has no mittens (women/kids) the row is socks-only:
+     helmet takes one row and socks sits beside it, so there is never a
+     dangling empty cell. Rows are 76px: 5 rows x 76 + gaps + padding = a
+     430px panel; outfit + browser end ≈828px on a 390x844 phone (the
+     footer note's last lines sit just below the fold), while smaller
+     phones (667-740px tall) need a small scroll to the thumbnails. */
   .wcustom{margin:10px 0 8px;padding-top:8px}
   .wcustom-sub{display:none}
   .wsec{margin:10px 0 6px}
-  .wflat{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,104px);gap:8px;padding:8px;height:auto;aspect-ratio:auto}
-  .wflat-col{display:contents}
-  .wcell[data-cat="ski jacket"]{order:1}
-  .wcell[data-cat="ski pants"]{order:2}
-  .wcell[data-cat="base layer top"]{order:3}
-  .wcell[data-cat="base layer leggings"]{order:4}
-  .wcell[data-cat="mid layer"]{order:5}
-  .wcell[data-cat="goggles"]{order:6}
-  .wcell[data-cat="helmet"]{order:7;grid-column:span 2}
+  .wflat{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:76px;gap:8px;padding:8px;height:auto;aspect-ratio:auto}
+  .wflat-main,.wflat-row,.wflat-col{display:contents}
+  .wcell[data-cat="ski jacket"]{grid-column:1;grid-row:1}
+  .wcell[data-cat="ski pants"]{grid-column:1;grid-row:2}
+  .wcell[data-cat="base layer top"]{grid-column:2;grid-row:1}
+  .wcell[data-cat="base layer leggings"]{grid-column:2;grid-row:2}
+  .wcell[data-cat="mid layer"]{grid-column:1;grid-row:3}
+  .wcell[data-cat="goggles"]{grid-column:2;grid-row:3}
+  .wcell[data-cat="helmet"]{grid-column:1;grid-row:4}
+  .wcell[data-cat="gloves/mittens"]{grid-column:2;grid-row:4}
+  .wcell[data-cat="socks"]{grid-column:2;grid-row:5}
+  .wflat-acc2 .wcell[data-cat="helmet"]{grid-row:4/6}
+  .wflat-acc1 .wcell[data-cat="socks"]{grid-column:2;grid-row:4}
   .wchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .wchip{flex:none;padding:7px 11px;font-size:12.5px}
   .waud-btn{padding:6px 11px;font-size:12.5px}

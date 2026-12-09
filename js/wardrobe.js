@@ -8,15 +8,18 @@
 // selected day decides which pieces are core / optional / skippable and what
 // each piece should do. Copy is English only (site is English-only); the rest
 // of the page still uses i18n for its own strings.
-import { outfitFor } from './core.js?v=9ff4951bdf';
-import { outfitColorChanged, outfitAudienceChanged } from './analytics.js?v=9ff4951bdf';
+import { outfitFor } from './core.js?v=6d36c002c1';
+import { outfitColorChanged, outfitAudienceChanged } from './analytics.js?v=6d36c002c1';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// The 10 garment slots in the catalog. The customizer shows 7 of them —
-// gloves/mittens, socks and neck gaiter are hidden from the outfit grid and
-// the browser (kept in data/wardrobe.json, restorable later); `cat` matches
-// data/wardrobe.json category.
+// The 10 garment slots in the catalog. The customizer shows 9 of them for
+// men (7 core pieces + gloves/mittens + socks) and 8 for women/kids —
+// gloves/mittens exist only for men in the catalog, so that chip and cell
+// are omitted (not left empty) for audiences with no mittens; only the neck
+// gaiter stays hidden from the outfit grid and the browser (kept in
+// data/wardrobe.json, restorable later); `cat` matches data/wardrobe.json
+// category.
 export const SLOTS = [
   { cat: 'ski jacket', label: 'Ski jacket' },
   { cat: 'ski pants', label: 'Ski pants' },
@@ -32,7 +35,7 @@ export const SLOTS = [
 
 // Categories hidden from the customizer display (kept in data/wardrobe.json so
 // they can be restored later). The 7-day outfit cards still recommend them.
-const HIDDEN_CATS = new Set(['gloves/mittens', 'socks', 'neck gaiter']);
+const HIDDEN_CATS = new Set(['neck gaiter']);
 const VISIBLE_SLOTS = SLOTS.filter(s => !HIDDEN_CATS.has(s.cat));
 
 // Audience toggle: Kids / Women / Men. Each product in data/wardrobe.json
@@ -75,11 +78,16 @@ export function filterCatalogByAudience(catalog, audience) {
 // of smaller pieces (mid layer, goggles, helmet); the right column stacks the
 // base layer top over the leggings the same way as jacket + pants. Each slot
 // has a fixed position and size, so any combination of pieces looks coherent.
+// Gloves/mittens + socks sit in a compact bottom row (FLATLAY_ROW), side by
+// side on desktop and stacked on mobile. A row category is rendered ONLY
+// when the current audience has at least one product in it — for women/kids
+// (no mittens in the catalog) the row is socks-only, never an empty cell.
 const FLATLAY = {
   left: ['ski jacket', 'ski pants'],
   centre: ['mid layer', 'goggles', 'helmet'],
   right: ['base layer top', 'base layer leggings'],
 };
+const FLATLAY_ROW = ['gloves/mittens', 'socks'];
 const SLOT_BY_CAT = Object.fromEntries(SLOTS.map(s => [s.cat, s]));
 
 // Per-band wardrobe spec: for each slot, whether it is core / optional / skip today,
@@ -164,8 +172,8 @@ export function wardrobeFor(band, audience) {
     // and a core mid layer where adults get a light base / optional mid).
     // Only the mild and cold bands differ for the visible pieces — in
     // verycold/extreme both get the warmest base + puffy mid already, and the
-    // remaining kid extras (spare gloves, toe warmers, facemask) are in the
-    // hidden categories.
+    // remaining kid extras (spare gloves, toe warmers, facemask) need no
+    // separate spec entry here.
     const delta = SPEC_KIDS[band] || {};
     for (const [cat, [status, tip]] of Object.entries(delta)) if (out[cat]) out[cat] = { status, tip };
   }
@@ -262,21 +270,38 @@ function cellHtml(slot, products, chosen, specEntry) {
   return `<figure class="wcell st-${s.status}" data-cat="${esc(slot.cat)}">${img}${hov}</figure>`;
 }
 
-// The composed outfit: all 10 slots in the fixed three-column template.
+// The composed outfit: the three-column template on top, then the compact
+// accessories row (mittens + socks, or socks only where the audience has no
+// mittens). `wflat-accN` records how many accessories the row holds so the
+// mobile grid can place the helmet correctly (spanning two rows only when
+// both accessories are present). Categories with no products in the current
+// audience view are filtered out everywhere — no empty placeholder cell and
+// no chip the user can open onto an empty browser.
 function flatLayHtml(catalog, choices, spec) {
-  const col = cats => cats.map(cat => {
+  const hasProducts = cat => (catalog[cat] || []).length > 0;
+  const col = cats => cats.filter(hasProducts).map(cat => {
     const slot = SLOT_BY_CAT[cat];
     return cellHtml(slot, catalog[cat], chosenFor(catalog[cat], choices, cat), spec[cat]);
   }).join('');
-  return `<div class="wflat" role="group" aria-label="Your outfit">
-    <div class="wflat-col wflat-left">${col(FLATLAY.left)}</div>
-    <div class="wflat-col wflat-centre">${col(FLATLAY.centre)}</div>
-    <div class="wflat-col wflat-right">${col(FLATLAY.right)}</div>
+  const rowCats = FLATLAY_ROW.filter(hasProducts);
+  const row = rowCats.length
+    ? `<div class="wflat-row">${rowCats.map(cat => {
+        const slot = SLOT_BY_CAT[cat];
+        return cellHtml(slot, catalog[cat], chosenFor(catalog[cat], choices, cat), spec[cat]);
+      }).join('')}</div>`
+    : '';
+  return `<div class="wflat wflat-acc${rowCats.length}" role="group" aria-label="Your outfit">
+    <div class="wflat-main">
+      <div class="wflat-col wflat-left">${col(FLATLAY.left)}</div>
+      <div class="wflat-col wflat-centre">${col(FLATLAY.centre)}</div>
+      <div class="wflat-col wflat-right">${col(FLATLAY.right)}</div>
+    </div>
+    ${row}
   </div>`;
 }
 
 function chipsHtml(catalog, openCat) {
-  return VISIBLE_SLOTS.map(slot => {
+  return VISIBLE_SLOTS.filter(slot => (catalog[slot.cat] || []).length > 0).map(slot => {
     const n = (catalog[slot.cat] || []).length;
     return `<button type="button" class="wchip" role="tab" data-cat="${esc(slot.cat)}" aria-selected="${slot.cat === openCat ? 'true' : 'false'}">${esc(slot.label)} <span class="wchip-n">${n}</span></button>`;
   }).join('');
