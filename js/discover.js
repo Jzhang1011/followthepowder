@@ -1,10 +1,10 @@
 // Resort discovery (default home) + basic resort view for catalog resorts without a full dashboard.
 // Data: data/catalog.json (static, verified) + api/catalog-conditions.json (Open-Meteo model, refreshed hourly by
 // the ski-data Worker; resort-published base depth / terrain open / lifts / 24 h snow where Follow the Powder reads a public feed) + api/forecast.json?r=<id> (basic view).
-import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt, shareRow } from './core.js?v=6a5bc782ba';
-import { STR } from './i18n.js?v=6a5bc782ba';
-import { getRoute, getTable } from './start.js?v=6a5bc782ba';
-import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=6a5bc782ba';
+import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt, shareRow } from './core.js?v=8e0ba0366f';
+import { STR } from './i18n.js?v=8e0ba0366f';
+import { getRoute, getTable } from './start.js?v=8e0ba0366f';
+import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=8e0ba0366f';
 
 const S = {
   en: {
@@ -271,7 +271,7 @@ export async function loadCatalog() {
 }
 export async function loadConditions(force) {
   if (!force && D.cond && Date.now() - D.condAt < 5 * 60e3) return D.cond;
-  try { D.cond = await X.getJson(`api/catalog-conditions.json?v=${Math.floor(Date.now() / 60000)}`, 15000); D.condAt = Date.now(); }
+  try { D.cond = await X.getJson(`/api/catalog-conditions.json?v=${Math.floor(Date.now() / 60000)}`, 15000); D.condAt = Date.now(); }
   catch (e) { console.warn('[ski] catalog conditions unavailable', e); }
   return D.cond;
 }
@@ -915,7 +915,7 @@ export async function showBasic(id) {
   const jobs = [];
   if (!D.cond) jobs.push(loadConditions(true).finally(() => { if (D.basic.id === id && X.view() === 'basic') renderBasic(); }));
   if (r.state === 'CO' && !X.state.roads?.data && X.loadRoads) jobs.push(X.loadRoads().finally(() => { if (D.basic.id === id && X.view() === 'basic') renderBasic(); }));
-  if (!B.fc) jobs.push(X.getJson(`api/forecast.json?r=${encodeURIComponent(id)}`, 20000).then(j => { if (D.basic.id === id) B.fc = j; }).catch(() => { if (D.basic.id === id) B.fcErr = true; }).finally(() => { if (D.basic.id === id && X.view() === 'basic') renderBasic(); }));
+  if (!B.fc) jobs.push(X.getJson(`/api/forecast.json?r=${encodeURIComponent(id)}`, 20000).then(j => { if (D.basic.id === id) B.fc = j; }).catch(() => { if (D.basic.id === id) B.fcErr = true; }).finally(() => { if (D.basic.id === id && X.view() === 'basic') renderBasic(); }));
   if (!parkingData()) jobs.push(loadParking(X.getJson).catch(() => {}).finally(() => { if (D.basic.id === id && X.view() === 'basic') renderBasic(); }));
   await Promise.allSettled(jobs);
 }
