@@ -8,8 +8,8 @@
 // selected day decides which pieces are core / optional / skippable and what
 // each piece should do. Copy is English only (site is English-only); the rest
 // of the page still uses i18n for its own strings.
-import { outfitFor } from './core.js?v=83436d0e95';
-import { outfitColorChanged, outfitAudienceChanged } from './analytics.js?v=83436d0e95';
+import { outfitFor } from './core.js?v=9375fa4715';
+import { outfitColorChanged, outfitAudienceChanged } from './analytics.js?v=9375fa4715';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

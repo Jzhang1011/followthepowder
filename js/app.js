@@ -7,23 +7,26 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt, shareRow } from './core.js?v=83436d0e95';
-import { STR, PACK_DEFAULT } from './i18n.js?v=83436d0e95';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=83436d0e95';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=83436d0e95';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=83436d0e95';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=83436d0e95';
-import { wearCard } from './wear.js?v=83436d0e95';
-import { loadParking, renderParking } from './parking.js?v=83436d0e95';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt, shareRow } from './core.js?v=9375fa4715';
+import { STR, PACK_DEFAULT } from './i18n.js?v=9375fa4715';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=9375fa4715';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=9375fa4715';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=9375fa4715';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=9375fa4715';
+import { wearCard } from './wear.js?v=9375fa4715';
+import { loadParking, renderParking } from './parking.js?v=9375fa4715';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set: (k, v) => { try { localStorage.setItem('ski.' + k, JSON.stringify(v)); } catch {} }
 };
-// Language persists in localStorage (ski.lang); only en/zh/es are accepted, anything else falls back to English.
-const savedLang = LS.get('lang', 'en');
+// Language persists in localStorage (ski.lang); only en/zh/es are accepted. With no saved
+// choice, follow the browser language (zh* → zh, es* → es, anything else → en); an invalid
+// saved value falls back to the browser rule, then 'en'.
+const browserLang = () => { const b = (navigator.language || '').toLowerCase(); return b.startsWith('zh') ? 'zh' : b.startsWith('es') ? 'es' : 'en'; };
+const resolveLang = () => { const s = LS.get('lang', null); return ['en', 'zh', 'es'].includes(s) ? s : browserLang(); };
 const state = {
-  lang: ['en', 'zh', 'es'].includes(savedLang) ? savedLang : 'en',
+  lang: resolveLang(),
   units: LS.get('units', 'imperial'),
   resort: LS.get('resort', null),
   point: LS.get('point', 'summit'),
@@ -573,13 +576,25 @@ const meter = (open, total) => {
 
 const PILL = { go: 'pass', caution: 'watch', nogo: 'fail', unknown: 'unk', info: 'info' };
 
+// Mark the current language in every language menu (checkmark + aria-current).
+// Called from renderChrome, so the marks follow every language change.
+function syncLangMenu() {
+  document.querySelectorAll('.lang-menu [data-lang]').forEach(b => {
+    const on = b.dataset.lang === state.lang;
+    b.classList.toggle('on', on);
+    if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  });
+}
+
 function renderChrome() {
   document.documentElement.lang = ({ en: 'en', zh: 'zh-CN', es: 'es' }[state.lang] ?? 'en');
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.title = state.view === 'dash' && state.cfg ? `Follow the Powder · ${t('q_dyn', L(resort().name))}` : 'Follow the Powder';
   $$('#get-h').textContent = `🚗 ${t('get_h')}`;
-  $('#btn-lang').textContent = t('lang');
-  const ml = $('#m-lang'); if (ml) ml.textContent = t('lang');
+  // Language dropdown trigger shows the CURRENT language (lang_self), not the next one.
+  $('#btn-lang').textContent = t('lang_self');
+  const ml = $('#m-lang'); if (ml) ml.textContent = t('lang_self');
+  syncLangMenu();
   $('#btn-units').textContent = U() === 'imperial' ? '°F · in' : '°C · cm';
   const mu = $('#m-units'); if (mu) mu.textContent = U() === 'imperial' ? '°F · in' : '°C · cm';
   const items = [['verdict', 'nav_verdict'], ['intel', 'nav_intel'], ['outlook', 'nav_outlook'], ['weather', 'nav_weather'], ['roads', 'nav_roads'], ['wear', 'nav_wear'], ['resorts', 'nav_resorts'], ['pack', 'nav_pack']];
@@ -1386,10 +1401,43 @@ function renderAll() {
 }
 
 function bind() {
-  const toggleLang = () => { const NEXT = { en: 'zh', zh: 'es', es: 'en' }; state.lang = NEXT[state.lang] ?? 'en'; LS.set('lang', state.lang); renderView(); track('lang_toggle', state.lang); };
-  const toggleUnits = () => { state.units = U() === 'imperial' ? 'metric' : 'imperial'; LS.set('units', state.units); renderView(); track('unit_toggle', state.units); forecast('unit_toggle', state.units); };
-  $('#btn-lang').onclick = toggleLang;
-  const ml = $('#m-lang'); if (ml) ml.onclick = toggleLang;
+  // Language dropdown (replaces the en→zh→es cycle toggle): the trigger shows the
+  // CURRENT language; the menu lists all three. Only a selection fires lang_toggle —
+  // opening/closing the menu and the initial default resolution fire nothing.
+  const closeLangMenus = focusTrigger => {
+    document.querySelectorAll('.lang-menu').forEach(m => { m.hidden = true; });
+    document.querySelectorAll('[data-lang-toggle]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    if (focusTrigger) focusTrigger.focus();
+  };
+  const setLang = l => {
+    if (!['en', 'zh', 'es'].includes(l)) return;
+    closeLangMenus();
+    if (l === state.lang) return; // re-picking the current language changes nothing, fires nothing
+    state.lang = l; LS.set('lang', l); renderView(); track('lang_toggle', l);
+  };
+  document.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', () => {
+    const menu = b.parentElement.querySelector('.lang-menu');
+    if (!menu) return;
+    const willOpen = menu.hidden;
+    closeLangMenus();
+    if (willOpen) { menu.hidden = false; b.setAttribute('aria-expanded', 'true'); }
+  }));
+  document.querySelectorAll('.lang-menu [data-lang]').forEach(b => b.addEventListener('click', () => {
+    setLang(b.dataset.lang);
+    // Selecting a language inside the mobile menu closes the mobile menu too.
+    const mnav = b.closest('#mnav');
+    if (mnav) { mnav.hidden = true; $('#btn-menu')?.setAttribute('aria-expanded', 'false'); }
+  }));
+  document.addEventListener('click', e => { if (!e.target.closest('.lang-dd')) closeLangMenus(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { const open = document.querySelector('.lang-menu:not([hidden])'); if (open) closeLangMenus(open.parentElement.querySelector('[data-lang-toggle]')); return; }
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && e.target.matches('.lang-menu [data-lang]')) {
+      e.preventDefault();
+      const items = [...e.target.closest('.lang-menu').querySelectorAll('[data-lang]')];
+      const i = items.indexOf(e.target);
+      items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
+    }
+  });
   $('#btn-units').onclick = toggleUnits;
   const mu = $('#m-units'); if (mu) mu.onclick = toggleUnits;
   const mr = $('#m-refresh'); if (mr) mr.onclick = () => $('#btn-refresh').click();

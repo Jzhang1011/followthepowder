@@ -33,6 +33,21 @@ button{font-family:inherit}
 .toggles{display:flex;gap:6px;flex:none}
 .pill{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:999px;padding:0 12px;height:34px;font-size:13px;font-weight:600;cursor:pointer}
 .pill:hover{background:rgba(255,255,255,.1)} .pill.icon{width:34px;padding:0}
+/* ---------- language dropdown (replaces the en→zh→es cycle toggle) ---------- */
+/* The trigger is a .pill showing the CURRENT language (EN / 中文 / ES, via the
+   lang_self i18n key); the caret is CSS so renderChrome/localize can rewrite the
+   trigger's textContent without wiping it. The menu is a sibling of the trigger,
+   never inside it. Modelled on the .ac listbox (absolute, top:calc(100% + 6px),
+   z-index 40) so it clears the sticky header (z-index 30). */
+.lang-dd{position:relative;display:flex}
+.lang-dd>.pill::after{content:"▾";margin-left:6px;font-size:10px;opacity:.8}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:132px;list-style:none;margin:0;padding:6px;background:#fff;border-radius:var(--r);box-shadow:0 12px 40px rgba(20,40,63,.22);color:var(--ink)}
+.lang-menu[hidden]{display:none}
+.lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;text-align:left;padding:9px 12px;border-radius:10px;cursor:pointer}
+.lang-menu button:hover{background:var(--glacier)}
+.lang-menu button.on{background:var(--glacier)}
+.lang-menu .lang-check{visibility:hidden;color:var(--accent);font-weight:800}
+.lang-menu button.on .lang-check{visibility:visible}
 .spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 
 /* ---------- hero: big photo + navy decision panel ---------- */
@@ -835,7 +850,7 @@ button.ln span{display:inline-block;transition:transform .15s} button.ln[aria-ex
 @media (max-width:860px){
   .mainnav{display:none}
   .hamb{display:inline-flex}
-  .toggles #btn-lang,.toggles #btn-units,.toggles #btn-refresh{display:none}
+  .toggles #btn-lang,.toggles .lang-dd,.toggles #btn-units,.toggles #btn-refresh{display:none}
   .plan-cta{padding:0 10px;font-size:12.5px;height:32px}
   .top-row{gap:8px}
   .top .wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}

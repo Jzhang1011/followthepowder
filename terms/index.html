@@ -24,7 +24,7 @@
   <link rel="icon" href="../img/favicon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
   <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../css/ski.css?v=f07107d506" />
+  <link rel="stylesheet" href="../css/ski.css?v=9375fa4715" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -40,7 +40,14 @@
         <a href="/learn/" data-i18n="nav_learn">Learn</a>
       </nav>
       <div class="toggles">
-        <button class="pill" type="button" data-lang-toggle data-i18n="lang" aria-label="Language">中文</button>
+        <div class="lang-dd">
+          <button class="pill" type="button" data-lang-toggle aria-label="Language" aria-haspopup="true" aria-expanded="false">EN</button>
+          <ul class="lang-menu" hidden>
+            <li><button type="button" data-lang="en" aria-current="true">English <span class="lang-check" aria-hidden="true">✓</span></button></li>
+            <li><button type="button" data-lang="zh">中文 <span class="lang-check" aria-hidden="true">✓</span></button></li>
+            <li><button type="button" data-lang="es">Español <span class="lang-check" aria-hidden="true">✓</span></button></li>
+          </ul>
+        </div>
         <button class="pill" type="button" data-units-toggle data-units-label aria-label="Units">°F</button>
         <a class="plan-cta" href="/?plan=1"><span data-i18n="nav_plan">Plan My Ski Day</span> →</a>
         <button id="btn-menu" class="pill icon hamb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">☰</button>
@@ -53,7 +60,14 @@
       <a href="/?plan=1" class="mnav-cta"><span data-i18n="nav_plan">Plan My Ski Day</span> →</a>
       <div class="mnav-toggles">
         <button class="pill" type="button" data-units-toggle data-units-label aria-label="Units">°F</button>
-        <button class="pill" type="button" data-lang-toggle data-i18n="lang" aria-label="Language">中文</button>
+        <div class="lang-dd">
+          <button class="pill" type="button" data-lang-toggle aria-label="Language" aria-haspopup="true" aria-expanded="false">EN</button>
+          <ul class="lang-menu" hidden>
+            <li><button type="button" data-lang="en" aria-current="true">English <span class="lang-check" aria-hidden="true">✓</span></button></li>
+            <li><button type="button" data-lang="zh">中文 <span class="lang-check" aria-hidden="true">✓</span></button></li>
+            <li><button type="button" data-lang="es">Español <span class="lang-check" aria-hidden="true">✓</span></button></li>
+          </ul>
+        </div>
       </div>
     </div>
   </header>
@@ -147,6 +161,6 @@
     </footer>
   </div>
 
-  <script type="module" src="../js/site.js?v=f07107d506"></script>
+  <script type="module" src="../js/site.js?v=9375fa4715"></script>
 </body>
 </html>

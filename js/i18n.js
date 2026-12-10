@@ -47,7 +47,7 @@ export const STR = {
     privacy_note: 'Privacy: we use Google Tag Manager and Google Analytics to understand how the site is used (pages and resorts viewed, tabs, forecast and what-to-wear sections opened, outbound links clicked, searches without the search text, favorites); Google sets cookies for this. We also keep our own anonymous daily counts, with no cookies or IDs. Your location (an approximate one from your network, refined by your browser if you allow it) stays in your browser to measure distances and drive times; it is not stored on our servers and is never sent to analytics.',
     approx_loc: 'Approximate location (from your network). Pick a start or use your location for exact drive times.',
     footer: 'Data: Open-Meteo, CDOT COtrip, UDOT, Caltrans, Tri-State 511, 511NY, MassDOT, National Weather Service, resort webcams. Always confirm with the state road source (COtrip / UDOT / Caltrans QuickMap / New England 511 / 511NY) and the resort before driving.',
-    lang: '中文', units_imperial: '°F · in', units_metric: '°C · cm', shop_soon: 'Gear shop — coming soon',
+    lang: '中文', lang_self: 'EN', units_imperial: '°F · in', units_metric: '°C · cm', shop_soon: 'Gear shop — coming soon',
     more_days: 'Days 4–7', loading: 'Loading…', never: 'never', ago: '{0} ago', minutes: '{0} min', hours: '{0} h'
   },
   zh: {
@@ -98,7 +98,7 @@ export const STR = {
     privacy_note: '隐私：我们使用 Google 跟踪代码管理器（Google Tag Manager）和 Google Analytics 了解网站的使用情况（浏览的页面和雪场、标签切换、打开的天气预报和穿衣板块、点击的外部链接、搜索（不含搜索内容）、收藏），Google 会为此设置 Cookie。我们另有自己的匿名每日计数，不使用 Cookie 或 ID。你的位置（根据网络得到的大致位置；若你允许，再由浏览器精确定位）只留在你的浏览器里用于计算距离和车程，不会存储在我们的服务器上，也绝不会发送给分析服务。',
     approx_loc: '大致位置（根据你的网络）。选择出发地或使用你的位置可获得更准确的车程。',
     footer: '数据来源：Open-Meteo、CDOT COtrip、UDOT、Caltrans、Tri-State 511、511NY、MassDOT、美国国家气象局、雪场官方摄像头。开车前请再次确认州路况来源（COtrip / UDOT / Caltrans QuickMap / New England 511 / 511NY）和雪场官网。',
-    lang: 'ES', units_imperial: '°F · in', units_metric: '°C · cm', shop_soon: '雪具商店——即将上线',
+    lang: 'ES', lang_self: '中文', units_imperial: '°F · in', units_metric: '°C · cm', shop_soon: '雪具商店——即将上线',
     more_days: '第 4–7 天', loading: '加载中…', never: '从未', ago: '{0}前', minutes: '{0} 分钟', hours: '{0} 小时'
   },
   es: {
@@ -319,7 +319,7 @@ export const STR = {
     privacy_note: 'Privacidad: usamos Google Tag Manager y Google Analytics para entender cómo se usa el sitio (páginas y estaciones vistas, pestañas, secciones de pronóstico y de qué ponerse abiertas, enlaces externos clicados, búsquedas sin el texto de búsqueda, favoritos); Google coloca cookies para esto. También llevamos nuestros propios conteos diarios anónimos, sin cookies ni identificadores. Tu ubicación (una aproximada según tu red, afinada por tu navegador si lo permites) se queda en tu navegador para medir distancias y tiempos de manejo; no se guarda en nuestros servidores y nunca se envía a analítica.',
     approx_loc: 'Ubicación aproximada (según tu red). Elige un punto de partida o usa tu ubicación para tiempos de manejo exactos.',
     footer: 'Datos: Open-Meteo, CDOT COtrip, UDOT, Caltrans, Tri-State 511, 511NY, MassDOT, Servicio Meteorológico Nacional, cámaras web de las estaciones. Confirma siempre con la fuente vial del estado (COtrip / UDOT / Caltrans QuickMap / New England 511 / 511NY) y con la estación antes de manejar.',
-    lang: 'EN',
+    lang: 'EN', lang_self: 'ES',
     units_imperial: '°F · in',
     units_metric: '°C · cm',
     shop_soon: 'Tienda de equipo — próximamente',
