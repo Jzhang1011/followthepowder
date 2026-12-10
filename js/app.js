@@ -7,14 +7,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt, shareRow } from './core.js?v=6d36c002c1';
-import { STR, PACK_DEFAULT } from './i18n.js?v=6d36c002c1';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=6d36c002c1';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=6d36c002c1';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=6d36c002c1';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=6d36c002c1';
-import { wearCard } from './wear.js?v=6d36c002c1';
-import { loadParking, renderParking } from './parking.js?v=6d36c002c1';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt, shareRow } from './core.js?v=65d55ea572';
+import { STR, PACK_DEFAULT } from './i18n.js?v=65d55ea572';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=65d55ea572';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=65d55ea572';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=65d55ea572';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=65d55ea572';
+import { wearCard } from './wear.js?v=65d55ea572';
+import { loadParking, renderParking } from './parking.js?v=65d55ea572';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },

@@ -3,8 +3,8 @@
 // HTML files (no app.js), so this module wires the same header the main app has.
 // Language and units are read from the same localStorage keys the main app uses
 // (ski.lang / ski.units), so a visitor's choice carries across pages.
-import { STR } from './i18n.js?v=6d36c002c1';
-import { dl } from './analytics.js?v=6d36c002c1';
+import { STR } from './i18n.js?v=65d55ea572';
+import { dl } from './analytics.js?v=65d55ea572';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
