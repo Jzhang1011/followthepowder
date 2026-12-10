@@ -7,21 +7,23 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt, shareRow } from './core.js?v=65d55ea572';
-import { STR, PACK_DEFAULT } from './i18n.js?v=65d55ea572';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=65d55ea572';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=65d55ea572';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=65d55ea572';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=65d55ea572';
-import { wearCard } from './wear.js?v=65d55ea572';
-import { loadParking, renderParking } from './parking.js?v=65d55ea572';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt, shareRow } from './core.js?v=83436d0e95';
+import { STR, PACK_DEFAULT } from './i18n.js?v=83436d0e95';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=83436d0e95';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=83436d0e95';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=83436d0e95';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=83436d0e95';
+import { wearCard } from './wear.js?v=83436d0e95';
+import { loadParking, renderParking } from './parking.js?v=83436d0e95';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set: (k, v) => { try { localStorage.setItem('ski.' + k, JSON.stringify(v)); } catch {} }
 };
+// Language persists in localStorage (ski.lang); only en/zh/es are accepted, anything else falls back to English.
+const savedLang = LS.get('lang', 'en');
 const state = {
-  lang: 'en', // Chinese hidden per owner request: single-language site (zh strings stay in i18n.js, unreachable).
+  lang: ['en', 'zh', 'es'].includes(savedLang) ? savedLang : 'en',
   units: LS.get('units', 'imperial'),
   resort: LS.get('resort', null),
   point: LS.get('point', 'summit'),
@@ -80,7 +82,7 @@ const t = (k, ...a) => { let s = STR[state.lang][k] ?? STR.en[k] ?? k; a.forEach
 const L = o => (o && typeof o === 'object') ? (o[state.lang] || o.en) : o;
 const tz = () => state.cfg?.resorts?.find(r => r.id === state.resort)?.tz || state.cfg?.trip?.timezone || 'America/Denver';
 const tzAbbr = () => ({ 'America/Denver': ' MT', 'America/Los_Angeles': ' PT', 'America/New_York': ' ET', 'America/Chicago': ' CT', 'America/Phoenix': ' MST', 'America/Anchorage': ' AKT', 'Pacific/Honolulu': ' HT' }[tz()] || '');
-const locale = () => state.lang === 'zh' ? 'zh-CN' : 'en-US';
+const locale = () => ({ en: 'en-US', zh: 'zh-CN', es: 'es-ES' }[state.lang] ?? 'en-US');
 const resort = () => state.cfg.resorts.find(r => r.id === state.resort) || state.cfg.resorts[0];
 const U = () => state.units;
 
@@ -572,7 +574,7 @@ const meter = (open, total) => {
 const PILL = { go: 'pass', caution: 'watch', nogo: 'fail', unknown: 'unk', info: 'info' };
 
 function renderChrome() {
-  document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+  document.documentElement.lang = ({ en: 'en', zh: 'zh-CN', es: 'es' }[state.lang] ?? 'en');
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.title = state.view === 'dash' && state.cfg ? `Follow the Powder · ${t('q_dyn', L(resort().name))}` : 'Follow the Powder';
   $$('#get-h').textContent = `🚗 ${t('get_h')}`;
@@ -783,7 +785,7 @@ function renderVerdict() {
       ${UI.grow(t('g_closure'), esc(cl.txt), cl.cls)}
       ${UI.grow(t('g_incident'), esc(inc.txt), inc.cls)}
     </ul><p class="hp-src">${esc(t(ut ? 'g_src_ut' : ca ? 'g_src_ca' : ne ? 'g_src_ne' : rk && rkM ? rkM.gSrc : pnw && pnwM ? pnwM.gSrc : can && canM ? canM.gSrc : 'g_src', roadsOk ? ago(slot.at) : t('unavailable')))} · <a href="#roads">${esc(t('g_more'))} ↓</a></p>`;
-  renderParking(document.getElementById('parking'), r.id, t, new Date(), state.lang === 'zh' ? 'zh-CN' : 'en-US');
+  renderParking(document.getElementById('parking'), r.id, t, new Date(), locale());
 
   // What you should know before heading out: Mountain / Road / Weather
   // core.js verdictFor has no RK branch for its two fallbacks: with chainKnown false it emits
@@ -899,7 +901,7 @@ function renderTickets() {
   if (!tk?.from) { el.innerHTML = ''; el.style.display = 'none'; return; }
   el.style.display = '';
   const price = ticketTxt(tk);
-  const checked = tk.asOf ? t('tix_checked', new Intl.DateTimeFormat(state.lang === 'zh' ? 'zh-CN' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(tk.asOf + 'T12:00:00'))) : '';
+  const checked = tk.asOf ? t('tix_checked', new Intl.DateTimeFormat(locale(), { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(tk.asOf + 'T12:00:00'))) : '';
   el.innerHTML = `<div class="sec-h"><h2>🎟️ ${esc(t('tix_h'))} · ${esc(r.short)}</h2></div>
     <div class="tix"><b>${esc(t('tix_from', price))}</b><span class="muted">${esc(t('tix_adult'))}</span>
     ${tk.url ? `<a class="btn" href="${esc(tk.url)}" target="_blank" rel="noopener">${esc(t('tix_buy'))} ↗</a>` : ''}</div>
@@ -1384,7 +1386,7 @@ function renderAll() {
 }
 
 function bind() {
-  const toggleLang = () => { state.lang = state.lang === 'zh' ? 'en' : 'zh'; LS.set('lang', state.lang); renderView(); track('lang_toggle', state.lang); };
+  const toggleLang = () => { const NEXT = { en: 'zh', zh: 'es', es: 'en' }; state.lang = NEXT[state.lang] ?? 'en'; LS.set('lang', state.lang); renderView(); track('lang_toggle', state.lang); };
   const toggleUnits = () => { state.units = U() === 'imperial' ? 'metric' : 'imperial'; LS.set('units', state.units); renderView(); track('unit_toggle', state.units); forecast('unit_toggle', state.units); };
   $('#btn-lang').onclick = toggleLang;
   const ml = $('#m-lang'); if (ml) ml.onclick = toggleLang;

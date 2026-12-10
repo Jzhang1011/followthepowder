@@ -1,10 +1,10 @@
 // Resort discovery (default home) + basic resort view for catalog resorts without a full dashboard.
 // Data: data/catalog.json (static, verified) + api/catalog-conditions.json (Open-Meteo model, refreshed hourly by
 // the ski-data Worker; resort-published base depth / terrain open / lifts / 24 h snow where Follow the Powder reads a public feed) + api/forecast.json?r=<id> (basic view).
-import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt, shareRow } from './core.js?v=65d55ea572';
-import { STR } from './i18n.js?v=65d55ea572';
-import { getRoute, getTable } from './start.js?v=65d55ea572';
-import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=65d55ea572';
+import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt, shareRow } from './core.js?v=83436d0e95';
+import { STR } from './i18n.js?v=83436d0e95';
+import { getRoute, getTable } from './start.js?v=83436d0e95';
+import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=83436d0e95';
 
 const S = {
   en: {
@@ -98,6 +98,51 @@ const S = {
     p_title: '规划滑雪旅行', p_soon: '即将推出', p_lead: '行程规划是 Follow the Powder 的下一步：选择日期、出发地和你持有的雪票，对比多日旅行的目的地。',
     p_now: '现在已经可以：', p_now1: '查看今天哪里雪况最好', p_now2: '按地区和雪票浏览雪场', p_now3: '最多对比四个雪场（在卡片上勾选“对比”）', p_now4: '打开雪场查看从出发地的车程估算',
     p_note: '这里不会为你预订或保存任何内容。上线后将使用与 Follow the Powder 其他部分相同的实时数据。', p_back: '← 返回最佳雪况'
+  },
+  es: {    d_title: 'Haz que cada día de esquí cuente.', d_sub: 'Sabe dónde esquiar, qué condiciones esperar y qué ponerte antes de salir de casa.',
+    d_sec: 'Condiciones de nieve · Clima · Qué ponerse · Viaje',
+    d_plan: 'Planifica mi día de esquí',
+    d_search: 'Buscar estación, pueblo, estado, cordillera o pase…', d_near: 'Cerca de mí', d_fav: 'Favoritos', d_best: 'Mejores condiciones', d_explore: 'Explorar estaciones',
+    d_recent: 'Vistos recientemente', d_from: 'Distancias desde', d_useloc: 'Usar mi ubicación', d_approx: 'Ubicación aproximada (según tu red)', d_locating: 'Buscándote…', d_loc_fail: 'Ubicación no disponible; usando tu punto de partida.',
+    d_filters: 'Filtros', d_region: 'Región', d_pass: 'Pase', d_status: 'Estado', d_dist: 'Distancia', d_sort: 'Ordenar', d_all: 'Todos', d_allr: 'Todas las regiones', d_allp: 'Todos los pases', d_other: 'Otro', d_any: 'Cualquiera',
+    d_open_only: 'Abierta (según reporte)', d_hide_closed: 'Ocultar cerradas según reporte', d_within: 'Dentro de {0}', d_list: 'Lista', d_map: 'Mapa',
+    s_score: 'Mejor en general', s_snow: 'Más nieve nueva (24 h)', s_close: 'Más cercana', s_fcst: 'Más nieve (próximas 72 h)', s_base: 'Base más profunda', s_terrain: 'Más terreno abierto', s_open: 'Abiertas primero',
+    d_view: 'Ver condiciones', d_addfav: 'Agregar a favoritos', d_remfav: 'Quitar de favoritos', d_compare: 'Comparar', d_compare_n: 'Comparar {0}', d_clear: 'Limpiar',
+    d_temp: 'cumbre ahora', d_new: 'nueva 24 h', d_fc72: 'próximas 72 h', d_drive: 'manejo', d_nt: 'sin tráfico', d_straight: 'en línea recta', d_wind: 'viento en la cumbre',
+    d_open: 'Abierta', d_closed: 'Cerrada', d_lifts: '{0}/{1} telesillas', d_nolift: 'Telesillas no reportadas', d_upd: 'Actualizado {0}', d_model: 'Pronóstico de nieve, temperatura y viento: estimación del modelo de Open-Meteo. Profundidad de la base, terreno abierto, telesillas y nieve nueva con ✓: reporte publicado por la propia estación; “No reportado” cuando no publica uno que Follow the Powder pueda leer.',
+    d_base: 'profundidad de la base', d_terrain: 'terreno abierto', d_nr: 'No reportado', d_acres: '{0}/{1} acres abiertos', d_trails: '{0}/{1} pistas abiertas', d_rep_src: 'Reporte de la estación: {0}', d_dist_start: 'Distancia desde el inicio', d_rep: 'reportado por la estación', d_tix: 'Pases de esquí desde {0}',
+    d_fav_empty: 'Aún no tienes favoritos. Toca ☆ en cualquier estación para guardarla aquí.', d_none: 'Ninguna estación coincide con estos filtros.', d_results: 'Resultados de “{0}”', d_nearby: 'Cerca de {0}',
+    d_cond_na: 'Las condiciones no están disponibles por el momento. Los detalles de la estación siguen funcionando.', d_nresorts: '{0} estaciones', d_full: 'Tablero completo', d_basic: 'Básico',
+    d_score: 'Puntuación del día de esquí', d_score_help: 'Puntuación sobre 100. Nieve hasta 35 puntos (nieve nueva de 24 h ×4 + pronóstico de las próximas 72 h ×1.5, en pulgadas; la nieve de 24 h reportada por la estación cuando la tiene, si no el modelo). Profundidad de la base hasta 15 y terreno abierto hasta 20, ambos reportados por la estación y puntuados contra la base más profunda y el mayor terreno abierto que reporte cualquier estación hoy (así, un 9% abierto al inicio de la temporada puede lograr la puntuación completa). Clima hasta 15: viento en la cumbre hasta 10 (completo con menos de 10 mph, cero a 40 mph o más) y temperatura en la cumbre hasta 5 (mejor entre 15 y 30 °F); la temperatura ya no aparece en la tarjeta pero sigue contando un poco. Distancia desde tu punto de partida hasta 15 (en línea recta: completa dentro de 100 km / 60 mi, cero más allá de 800 km / 500 mi). Si una estación no reporta profundidad de la base ni terreno, esa parte recibe la mitad de los puntos, así que los datos faltantes ni suben ni bajan la puntuación. Una estación que se reporta cerrada se puntúa ×0.3.',
+    d_best_near: 'Las mejores opciones para esquiar hoy', d_near_h: 'Más cerca de ti', d_drive_note: 'Ordenado por distancia en línea recta desde {0}. Abre una estación para ver el tiempo de manejo desde ahí.',
+    d_best_note: 'Ordenado por puntuación del día de esquí (nieve, profundidad de la base, terreno abierto, clima y distancia desde {0}). Toca ⓘ Puntuación del día de esquí para ver cómo funciona.',
+    d_explore_h: 'Explora por región', d_back: 'Todas las estaciones', d_cmp_h: 'Comparar estaciones', d_close: 'Cerrar', d_score_s: 'puntos',
+    b_limited: 'Vista básica: solo pronóstico del modelo meteorológico. Follow the Powder no puede leer un reporte publicado de telesillas, terreno o nieve de esta estación, y no tiene datos viales aquí. Revisa siempre el reporte oficial de nieve antes de ir.',
+    b_limited_rep: 'Vista básica: la profundidad de la base, el terreno abierto, las telesillas y la nieve nueva con ✓ provienen del reporte de la propia estación ({0}); los pronósticos son estimaciones del modelo de Open-Meteo. No hay datos viales aquí. Revisa siempre el reporte oficial de nieve antes de ir.',
+    b_now: 'Ahora', b_mid: 'media montaña', b_summit: 'cumbre', b_48: 'Próximas 48 horas', b_7d: 'Pronóstico de 7 días', b_day: 'Día', b_snow: 'Nieve', b_hilo: 'Máx. / mín.', b_wind: 'Viento',
+    b_get: 'Cómo llegar', b_links: 'Enlaces oficiales', b_site: 'Sitio web de la estación', b_report: 'Reporte de nieve, telesillas y cámaras web (sitio oficial)', b_dir: 'Indicaciones (Google Maps)',
+    b_loading: 'Cargando el pronóstico…', b_fc_fail: 'Pronóstico no disponible por el momento.', b_route_loading: 'Estimando el manejo…', b_route_fail: 'Estimación de manejo no disponible.',
+    b_elev: 'Elevación', b_pass: 'Pase', b_range: 'Cordillera', b_src: 'Fuente de coordenadas/elevación', b_fc_src: 'Pronóstico: Open-Meteo, punto de malla en {0} a {1}.', b_drive_from: 'desde {0}',
+    b_snow_bars: 'Nieve (barras)', b_temp_line: 'Temperatura (línea)',
+    c_open: 'Abierta', c_limited: 'Limitada', c_closed: 'Cerrada', c_nr: 'Estado no reportado', c_lifts: '{0} de {1} telesillas en operación', c_lifts_s: 'telesillas', c_new_rep: 'nueva 24 h · estación', c_new_mod: 'nueva 24 h · modelo',
+    c_season_open: 'Temporada abierta', c_season_rep: 'Reporte de la estación actualizado {0}', c_season_old: 'Sin actualización de la estación desde {0}', c_season_nr: 'Estado de la temporada no reportado',
+    c_score_of: '/100', c_score_why: '¿Por qué esta puntuación?', c_lt1: '<1%',
+    x_snow: 'Nieve (nueva 24 h + próximas 72 h)', x_base: 'Profundidad de la base', x_terrain: 'Terreno abierto', x_weather: 'Viento en la cumbre + temperatura', x_dist: 'Distancia desde tu punto de partida',
+    x_half: 'no reportado, mitad de puntos neutra', x_closed: 'La estación se reporta cerrada: puntuación ×0.3', x_season: 'La profundidad de la base y el terreno se comparan con la base más profunda y el mayor terreno que reporte cualquier estación hoy, así que las cifras de inicio de temporada no se juzgan con estándares de pleno invierno. No se incluyen las multitudes: Follow the Powder no tiene datos confiables de afluencia.',
+    x_pos: 'Suma puntos', x_neg: 'Resta puntos', x_mid: 'Neutral',
+    h_mtn_h: 'Encuentra tu montaña.', h_mtn_sub: 'Compara las condiciones de esquí y encuentra la mejor montaña para tu próximo día de esquí.',
+    h_mtn_all: 'Explorar todas las estaciones', h_mtn_view: 'Ver estación',
+    h_wear_h: 'Vístete para la montaña, no solo para el pronóstico.', h_wear_sub: 'Recibe recomendaciones prácticas de ropa de esquí según las condiciones de la montaña, la temperatura, el viento y la precipitación.',
+    h_wear_cta: 'Explorar Qué ponerse',
+    h_wear_base: 'Capa base', h_wear_base_d: 'Absorbe el sudor para mantenerte seco.', h_wear_mid: 'Capa intermedia', h_wear_mid_d: 'Atrapa el calor: polar o chaqueta acolchada.', h_wear_outer: 'Capa exterior', h_wear_outer_d: 'Chaqueta impermeable o aislada + pantalón de esquí.', h_wear_acc: 'Accesorios', h_wear_acc_d: 'Guantes, gafas, casco, calcetines y calentadores.',
+    h_learn_cta: 'Explorar las guías de esquí',
+    h_how_h: 'Tu día de esquí, más sencillo.',
+    h_how_1t: 'Elige tu montaña', h_how_1d: 'Elige una estación o compara varias montañas.',
+    h_how_2t: 'Entiende las condiciones', h_how_2d: 'Revisa la nieve, la temperatura, el viento, el clima y el viaje.',
+    h_how_3t: 'Prepárate para tu día', h_how_3d: 'Recibe recomendaciones prácticas sobre qué ponerte y cómo prepararte.',
+    p_title: 'Planifica un viaje de esquí', p_soon: 'Próximamente', p_lead: 'La planificación de viajes es la próxima parte de Follow the Powder: elige fechas, tu punto de partida y los pases que tienes, y compara destinos para un viaje de varios días.',
+    p_now: 'Ya puedes:', p_now1: 'Ver dónde están las mejores condiciones hoy', p_now2: 'Explorar estaciones por región y pase', p_now3: 'Comparar hasta cuatro estaciones lado a lado (marca “Comparar” en cualquier tarjeta)', p_now4: 'Abrir una estación para ver estimaciones de manejo desde tu punto de partida',
+    p_note: 'Aquí no se reserva ni se guarda nada para ti. Cuando se lance la planificación, usará los mismos datos en vivo que el resto de Follow the Powder.', p_back: '← Volver a Mejores condiciones'
   }
 };
 // Alternatives ("Not looking great here?") — stage 2.
@@ -133,6 +178,22 @@ Object.assign(S.zh, {
   a_note: '无论降雪多少，都不会推荐已关闭或没有可读取报告的雪场。降雪和营业状态尽量来自雪场自己的报告（否则用 Open-Meteo 模型）。这些推荐里的路况检查只覆盖科罗拉多（CDOT），检查的是每个雪场约 20 公里范围内，而不是你的整条路线。车程为不含路况的估算。没有人流数据。',
   a_loading: '正在加载附近雪场…'
 });
+Object.assign(S.es, {
+  a_h: '¿No pinta bien aquí? Compara las montañas cercanas.',
+  a_lead: 'Estaciones abiertas cerca de {0} que se ven mejor o comparables hoy, ordenadas por puntuación del día de esquí, manejo desde {1}, coincidencia de pase y reportes viales.',
+  a_none: 'Nada cerca se ve mejor que {0} por ahora.',
+  a_none_why: 'Se revisaron {0} estaciones al alcance: {1}.',
+  a_x_closed: '{0} cerradas', a_x_nr: '{0} sin un reporte que Follow the Powder pueda leer', a_x_worse: '{0} que se ven peor hoy', a_x_road: '{0} con un cierre de CDOT o ley de cadenas cerca', a_x_wind: '{0} con ráfagas fuertes en la cumbre',
+  a_drive_est: '≈ {0}', a_drive_osrm: 'manejo · estimación por carretera, sin tráfico', a_drive_line: 'manejo · estimación aproximada en línea recta',
+  a_pass_same: 'Mismo pase ({0})', a_pass_diff: 'Pase diferente ({0})', a_pass_ticket: 'Pase de esquí',
+  a_terrain: 'terreno abierto', a_snow: 'nueva 24 h', a_view: 'Ver condiciones',
+  a_r_open: 'Abierta con {0} telesillas en operación mientras {1} está cerrada.', a_r_notlim: 'Más montaña en operación: {0} telesillas contra {1} aquí.',
+  a_r_terrain: '{0} de terreno abierto contra {1} aquí.', a_r_snow: '{0} de nieve nueva en 24 h contra {1} aquí.', a_r_lifts: '{0} telesillas en operación contra {1} aquí.',
+  a_r_closer: 'Condiciones similares y unos {0} menos de manejo.', a_r_closer_line: 'Condiciones similares y unos {0} más cerca en línea recta.', a_r_comp: 'Condiciones comparables hoy.', a_r_pass: ' Mismo pase que {0}.',
+  a_road_chain: 'CDOT: ley de tracción/cadenas cerca de la estación', a_road_na: 'Reportes viales: solo Colorado (CDOT)',
+  a_note: 'Las estaciones cerradas y las que no tienen un reporte legible nunca se sugieren, por mucha nieve que tengan. La nieve y el estado provienen de los reportes de las propias estaciones cuando están disponibles (si no, del modelo de Open-Meteo). Las revisiones viales de estas sugerencias cubren solo Colorado (CDOT) y se verifican dentro de unos 20 km de cada estación, no en toda tu ruta. Los tiempos de manejo son estimaciones sin tráfico. Sin datos de afluencia.',
+  a_loading: 'Cargando estaciones cercanas…'
+});
 // Basic resort pages on the shared resort-page layout — stage 2.
 Object.assign(S.en, {
   b_temp_now: 'Summit temp now · forecast', b_new_mod: 'New snow 24 h · model', b_new_rep: 'New snow 24 h · resort', b_lifts: 'Lifts operating', b_runs: 'Runs open', b_terrain: 'Terrain open', b_base: 'Base depth · resort',
@@ -153,6 +214,16 @@ Object.assign(S.zh, {
   b_roads_out: '路况', b_roads_out_v: '仅科罗拉多（CDOT）', b_traffic_link: '在 Google 地图查看实时路况', b_drive_src: '车程：OSRM 道路网络估算，从 {0} 出发。',
   b_heavy: '今天大雪：{0}，开车会慢', b_nws: '天气预警（美国国家气象局）只在 Follow the Powder 的完整看板中检查。',
   b_rest_co: 'CDOT 路况和 Open-Meteo 预报', b_rest: 'Open-Meteo 预报', b_map: '路线地图', b_wait_route: '等待车程估算', b_wx_wait: '正在加载预报…'
+});
+Object.assign(S.es, {
+  b_temp_now: 'Temperatura en la cumbre ahora · pronóstico', b_new_mod: 'Nieve nueva 24 h · modelo', b_new_rep: 'Nieve nueva 24 h · estación', b_lifts: 'Telesillas en operación', b_runs: 'Pistas abiertas', b_terrain: 'Terreno abierto', b_base: 'Profundidad de la base · estación',
+  b_src_rep: 'Telesillas, pistas, terreno, base y nieve nueva: {0}, actualizado {1}. Temperatura: modelo de Open-Meteo en la cumbre ({2}).',
+  b_src_none: 'Follow the Powder no puede leer un reporte de telesillas o terreno de esta estación, así que esos muestran “No reportado”. Nieve nueva y temperatura: modelo de Open-Meteo en la cumbre ({0}).',
+  b_norep: 'Follow the Powder no puede leer el reporte de telesillas y terreno de esta estación. Consulta el reporte oficial de nieve.', b_nostatus: 'El reporte de la estación no dice si las telesillas están en operación.',
+  b_noroads: 'No hay reportes viales aquí: los datos viales en vivo de Follow the Powder cubren Colorado, Utah, California y el Noreste. Consulta el DOT estatal o el 511 antes de salir.',
+  b_roads_out: 'Reportes viales', b_roads_out_v: 'Solo Colorado (CDOT)', b_traffic_link: 'Consulta el tráfico en vivo en Google Maps', b_drive_src: 'Manejo: estimación por la red vial de OSRM desde {0}.',
+  b_heavy: 'Nieve intensa hoy: {0}, espera manejo lento', b_nws: 'Las alertas meteorológicas (National Weather Service) solo se revisan en los tableros completos de Follow the Powder.',
+  b_rest_co: 'Datos viales de CDOT y el pronóstico de Open-Meteo', b_rest: 'el pronóstico de Open-Meteo', b_map: 'Mapa de ruta', b_wait_route: 'Esperando la estimación de manejo', b_wx_wait: 'Cargando el pronóstico…'
 });
 const STATE_NAMES = { CO: 'Colorado', UT: 'Utah', CA: 'California', NV: 'Nevada', 'CA/NV': 'California Nevada', WA: 'Washington', OR: 'Oregon', AK: 'Alaska', WY: 'Wyoming', MT: 'Montana', ID: 'Idaho', NM: 'New Mexico', AB: 'Alberta', BC: 'British Columbia', QC: 'Quebec', ON: 'Ontario', VT: 'Vermont', ME: 'Maine', NH: 'New Hampshire', NY: 'New York' };
 const STATE_ZH = { CO: '科罗拉多', UT: '犹他', CA: '加州', NV: '内华达', 'CA/NV': '加州 内华达', WA: '华盛顿州', OR: '俄勒冈', AK: '阿拉斯加', WY: '怀俄明', MT: '蒙大拿', ID: '爱达荷', NM: '新墨西哥', AB: '阿尔伯塔', BC: '不列颠哥伦比亚', QC: '魁北克', ON: '安大略', VT: '佛蒙特', ME: '缅因', NH: '新罕布什尔', NY: '纽约' };
@@ -301,10 +372,14 @@ export function toggleFav(id) {
 }
 
 /* ---------- formatting ---------- */
+// Intl locale for the current language (en-US / zh-CN / es-ES); used for dates and numbers only.
+// The zh-specific CONTENT ternaries below (durTxt, stateTxt, photo credits, hour labels) keep
+// their English fallback for es — only the locale strings go through here.
+const locOf = () => ({ en: 'en-US', zh: 'zh-CN', es: 'es-ES' }[X.state.lang] ?? 'en-US');
 function updTime(iso) {
   if (!iso) return '—';
   const d = new Date(iso); if (isNaN(d)) return '—';
-  const loc = X.state.lang === 'zh' ? 'zh-CN' : 'en-US';
+  const loc = locOf();
   const today = new Date().toDateString() === d.toDateString();
   return new Intl.DateTimeFormat(loc, today ? { hour: 'numeric', minute: '2-digit' } : { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(d);
 }
@@ -335,11 +410,11 @@ function seasonTxt(r) {
   if (!p?.status) return tr('c_season_nr');
   if (p.status === 'open') return tr('c_season_open');
   const at = p.at ? new Date(p.at) : null;
-  if (at && !isNaN(at) && Date.now() - at > 21 * 864e5) return tr('c_season_old', new Intl.DateTimeFormat(X.state.lang === 'zh' ? 'zh-CN' : 'en-US', { month: 'short', day: 'numeric', year: at.getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined }).format(at));
+  if (at && !isNaN(at) && Date.now() - at > 21 * 864e5) return tr('c_season_old', new Intl.DateTimeFormat(locOf(), { month: 'short', day: 'numeric', year: at.getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined }).format(at));
   return tr('c_season_rep', updTime(p.at || p.fetchedAt));
 }
 const baseTxt = (cm, u) => cm == null ? null : u === 'imperial' ? `${Math.round(cm / 2.54)}″` : `${Math.round(cm)} cm`;
-const nf0 = n => Number(n).toLocaleString(X.state.lang === 'zh' ? 'zh-CN' : 'en-US');
+const nf0 = n => Number(n).toLocaleString(locOf());
 function terrainTip(p) {
   if (!p || p.pct == null) return '';
   return p.basis === 'acres' && p.acres ? tr('d_acres', nf0(p.acres.open), nf0(p.acres.total)) : p.trails ? tr('d_trails', nf0(p.trails.open), nf0(p.trails.total)) : '';
@@ -744,7 +819,7 @@ export function discoverState() { return D; }
 function hourKey(off) { return new Date(Date.now() + off * 1000).toISOString().slice(0, 13) + ':00'; }
 function dayName(date) {
   const [y, m, d] = date.split('-').map(Number);
-  return new Intl.DateTimeFormat(X.state.lang === 'zh' ? 'zh-CN' : 'en-US', { timeZone: 'UTC', weekday: 'short', month: 'numeric', day: 'numeric' }).format(new Date(Date.UTC(y, m - 1, d, 12)));
+  return new Intl.DateTimeFormat(locOf(), { timeZone: 'UTC', weekday: 'short', month: 'numeric', day: 'numeric' }).format(new Date(Date.UTC(y, m - 1, d, 12)));
 }
 function chart48(pt) {
   const h = pt.hourly, k = hourKey(pt.utc_offset_seconds || 0);
@@ -832,7 +907,7 @@ export function renderBasic() {
       ${UI.grow(T('g_traffic'), `<span class="muted">${esc(T('g_traffic_na'))}</span>`, '', co ? `<a href="https://www.cotrip.org/trip-planner" target="_blank" rel="noopener">${esc(T('g_traffic_link'))} ↗</a>` : `<a href="${gdir}" target="_blank" rel="noopener">${esc(tr('b_traffic_link'))} ↗</a>`)}
       ${co ? ['chain', 'closure', 'incident'].map((k, n) => { const v = cnt(n === 2 ? ['incident', 'conditions'] : [k]); return UI.grow(T('g_' + k), esc(v.txt), v.cls); }).join('')
         : UI.grow(tr('b_roads_out'), esc(tr('b_roads_out_v')), 'unknown')}
-    </ul><p class="hp-src">${esc(tr('b_drive_src', X.L(s.name) || ''))}${co ? ` · ${esc(T('g_src', X.state.roads?.at ? updTime(X.state.roads.at) : T('unavailable')))}` : ''}</p>${parkingHtml(r.id, T, new Date(), (X.state.lang === 'zh' ? 'zh-CN' : 'en-US'))}`;
+    </ul><p class="hp-src">${esc(tr('b_drive_src', X.L(s.name) || ''))}${co ? ` · ${esc(T('g_src', X.state.roads?.at ? updTime(X.state.roads.at) : T('unavailable')))}` : ''}</p>${parkingHtml(r.id, T, new Date(), locOf())}`;
   const stEl = document.getElementById('start'); if (stEl && el.contains(stEl)) stEl.remove();
   el.innerHTML = `
   <div class="hero-wrap b2" style="${r.photo?.src ? `--hero-img:url('${esc(new URL(r.photo.src, location.href).href)}')` : ''}"><div class="wrap hero-in">
@@ -842,7 +917,7 @@ export function renderBasic() {
     <div id="b-verdict">${UI.rec(rec, why, basis)}</div>
     <div class="hgrid">
       <div class="vpanel hp" id="b-mtn"><h2 class="hp-h">🏔️ ${esc(T('mtn_h'))}</h2>${tiles}<p class="hp-src">${esc(msrc)}${p?.source?.url ? ` <a href="${esc(p.source.url)}" target="_blank" rel="noopener">${esc(tr('d_rep_src', new URL(p.source.url).host.replace(/^www\./, '')))} ↗</a>` : ''}</p></div>
-      <div class="getthere-col">${parkingPeekHtml(r.id, T, new Date(), (X.state.lang === 'zh' ? 'zh-CN' : 'en-US'))}<details class="vpanel hp getthere" id="b-get"><summary><h2 class="hp-h">🚗 ${esc(T('get_h'))}</h2></summary><div id="b-start-slot"></div>${glist}</details></div>
+      <div class="getthere-col">${parkingPeekHtml(r.id, T, new Date(), locOf())}<details class="vpanel hp getthere" id="b-get"><summary><h2 class="hp-h">🚗 ${esc(T('get_h'))}</h2></summary><div id="b-start-slot"></div>${glist}</details></div>
     </div>
     <div class="why" id="b-why">${UI.know([
       { g: 'mountain', items: mtn, empty: tr('b_norep') },

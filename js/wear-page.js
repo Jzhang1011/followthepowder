@@ -6,11 +6,11 @@
 // core.js outfitFor, and the shared card renderer in js/wear.js. No duplicated weather
 // or recommendation code. Direct Open-Meteo remains only as a fail-open fallback.
 import './site.js';
-import { lang, units, t } from './site.js?v=65d55ea572';
-import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=65d55ea572';
-import { wearCard, bindWearExpand } from './wear.js?v=65d55ea572';
-import { renderWardrobe, bindWardrobe, groupByCategory } from './wardrobe.js?v=65d55ea572';
-import { initAnalytics, selectResort, clothingWidgetViewed, clothingRecommendationGenerated } from './analytics.js?v=65d55ea572';
+import { locale, units, t } from './site.js?v=83436d0e95';
+import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=83436d0e95';
+import { wearCard, bindWearExpand } from './wear.js?v=83436d0e95';
+import { renderWardrobe, bindWardrobe, groupByCategory } from './wardrobe.js?v=83436d0e95';
+import { initAnalytics, selectResort, clothingWidgetViewed, clothingRecommendationGenerated } from './analytics.js?v=83436d0e95';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,7 +20,7 @@ const LS = {
 };
 const dayLabel = (date, opts = { weekday: 'short', month: 'numeric', day: 'numeric' }) => {
   const [y, m, d] = date.split('-').map(Number);
-  return new Intl.DateTimeFormat(lang() === 'zh' ? 'zh-CN' : 'en-US', { timeZone: 'UTC', ...opts }).format(new Date(Date.UTC(y, m - 1, d, 12)));
+  return new Intl.DateTimeFormat(locale(), { timeZone: 'UTC', ...opts }).format(new Date(Date.UTC(y, m - 1, d, 12)));
 };
 
 let cat = null, byId = new Map(), wxUrl = 'https://api.open-meteo.com/v1/forecast';

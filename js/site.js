@@ -3,19 +3,21 @@
 // HTML files (no app.js), so this module wires the same header the main app has.
 // Language and units are read from the same localStorage keys the main app uses
 // (ski.lang / ski.units), so a visitor's choice carries across pages.
-import { STR } from './i18n.js?v=65d55ea572';
-import { dl } from './analytics.js?v=65d55ea572';
+import { STR } from './i18n.js?v=83436d0e95';
+import { dl } from './analytics.js?v=83436d0e95';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set: (k, v) => { try { localStorage.setItem('ski.' + k, JSON.stringify(v)); } catch {} }
 };
-export const lang = () => 'en'; // Chinese hidden per owner request (see app.js).
+// Language persists in localStorage (ski.lang), shared with app.js; only en/zh/es are accepted, anything else falls back to English.
+export const lang = () => { const v = LS.get('lang', 'en'); return ['en', 'zh', 'es'].includes(v) ? v : 'en'; };
+export const locale = () => ({ en: 'en-US', zh: 'zh-CN', es: 'es-ES' }[lang()] ?? 'en-US');
 export const units = () => LS.get('units', 'imperial');
 export const t = k => (STR[lang()] || STR.en)[k] ?? STR.en[k] ?? k;
 
 function localize() {
-  document.documentElement.lang = lang() === 'zh' ? 'zh-CN' : 'en';
+  document.documentElement.lang = ({ en: 'en', zh: 'zh-CN', es: 'es' }[lang()] ?? 'en');
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   const u = units();
   document.querySelectorAll('[data-units-label]').forEach(el => { el.textContent = u === 'imperial' ? '°F · in' : '°C · cm'; });
@@ -40,7 +42,7 @@ export function initSite() {
     });
     const setLang = l => { LS.set('lang', l); localize(); window.dispatchEvent(new CustomEvent('ski:lang')); };
     const setUnits = u => { LS.set('units', u); localize(); window.dispatchEvent(new CustomEvent('ski:units')); };
-    document.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', () => setLang(lang() === 'zh' ? 'en' : 'zh')));
+    document.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', () => setLang(({ en: 'zh', zh: 'es', es: 'en' }[lang()] ?? 'en'))));
     document.querySelectorAll('[data-units-toggle]').forEach(b => b.addEventListener('click', () => setUnits(units() === 'imperial' ? 'metric' : 'imperial')));
     try { dl({ event: 'page_view', page_path: location.pathname + location.search }); } catch {}
   };
