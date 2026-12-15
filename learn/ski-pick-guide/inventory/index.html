@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Current Ski Inventory | Follow the Powder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ee; --surface:#ffffff; --surface2:#f1ece1; --ink:#16283a; --muted:#66788a; --line:#e4ddcd;
+  --navy:#0e1e2e; --navy2:#1a344d; --blue:#245a8a; --blue-soft:#e3edf5;
+  --good:#1e6b34; --good-soft:#e0efe1; --amber:#8a5f10; --amber-soft:#f6ecd2; --radius:18px; --bottom-padding:0px;
+  --shadow:0 1px 3px rgba(18,35,52,.07),0 8px 24px rgba(18,35,52,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1620; --surface:#142433; --surface2:#1b3045; --ink:#ecf1f5; --muted:#9db0bf; --line:#2a415a; --blue:#8fc0e8; --blue-soft:#1b3347; --good:#7cc98f; --good-soft:#173528; --amber:#e8bc55; --amber-soft:#3a3013; --shadow:none; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;line-height:1.12;margin:0;font-weight:700}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+/* ---- Follow the Powder site header ---- */
+.ftp-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50}
+.ftp-bar{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:28px;min-height:58px}
+.ftp-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:21px;white-space:nowrap}
+.ftp-logo svg{flex:0 0 auto}
+.ftp-links{display:flex;gap:26px;margin:0 auto;align-items:center}
+.ftp-links a{color:#b9c7d4;text-decoration:none;font-size:15px;font-weight:500;padding:6px 2px;white-space:nowrap}
+.ftp-links a:hover{color:#fff}
+.ftp-links a.active{color:#fff;font-weight:700;border-bottom:2px solid #fff}
+.ftp-dropdown{position:relative;display:inline-block}
+.ftp-drop-btn{background:none;border:none;color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:6px 2px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid #fff;min-height:32px}
+.ftp-drop-btn .caret{font-size:11px;line-height:1;opacity:.85;transition:transform .15s ease}
+.ftp-dropdown:hover .ftp-drop-btn .caret,.ftp-dropdown:focus-within .ftp-drop-btn .caret,.ftp-dropdown.open .ftp-drop-btn .caret{transform:rotate(180deg)}
+.ftp-drop-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);min-width:200px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 44px rgba(6,18,30,.28),0 2px 8px rgba(6,18,30,.14);padding:6px;display:none;z-index:80;border:1px solid rgba(14,30,46,.08)}
+.ftp-dropdown:hover .ftp-drop-menu,.ftp-dropdown:focus-within .ftp-drop-menu,.ftp-dropdown.open .ftp-drop-menu{display:block}
+.ftp-drop-menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--ink)!important;font-size:15px;font-weight:600;padding:11px 12px;border-radius:9px;border-bottom:none!important;text-decoration:none;white-space:nowrap}
+.ftp-drop-menu a:hover{background:var(--surface2);color:var(--ink)!important}
+.ftp-drop-menu a.current{background:var(--blue-soft);font-weight:700}
+.ftp-drop-menu a.current::after{content:"Current";font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);background:#fff;border:1px solid var(--line);padding:2px 7px;border-radius:999px}
+@media (prefers-color-scheme: dark){ .ftp-drop-menu{background:#fff;color:#16283a} .ftp-drop-menu a{color:#16283a!important} .ftp-drop-menu a:hover{background:#f1ece1} .ftp-drop-menu a.current{background:#e3edf5} }
+.ftp-tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.ftp-pill{border:1px solid rgba(255,255,255,.35);color:#e8eef3;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.ftp-cta{background:#fff;color:var(--navy)!important;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.guide-nav{background:var(--bg);border-bottom:1px solid var(--line)}
+.guide-nav-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:7px 0}
+.guide-nav-in::-webkit-scrollbar{display:none}
+.guide-nav a,.guide-nav button{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;padding:7px 14px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;background:none;border:none;cursor:pointer;font-family:inherit}
+.guide-nav a:hover,.guide-nav button:hover{background:var(--surface2)}
+.guide-nav .first{background:var(--navy);color:#fff}
+.guide-nav .first:hover{background:var(--navy2)}
+/* hero */
+.hero{position:relative;color:#fff;background:var(--navy)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,38,.60),rgba(10,24,38,.76))}
+.hero-in{position:relative;padding:22px 0 24px}
+.crumb{font-size:13px;font-weight:600;letter-spacing:.04em;color:#c8d6e2;margin-bottom:9px}
+.crumb a{color:#c8d6e2;text-decoration:none}
+.crumb a:hover{color:#fff;text-decoration:underline}
+.hero h1{font-size:clamp(32px,4.4vw,46px);font-weight:800;max-width:22ch;color:#fff}
+.lede{font-size:16.5px;color:#d7e2ec;max-width:72ch;margin:10px 0 14px}
+.lede strong{color:#fff}
+.asof{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14.5px}
+.asof .dot{width:8px;height:8px;border-radius:50%;background:var(--good);flex:0 0 auto}
+.hero-note{font-size:14px;color:#c8d6e2;margin:12px 0 0;max-width:68ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:15.5px;text-decoration:none;cursor:pointer;font-family:inherit;box-shadow:var(--shadow)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn:active{transform:translateY(1px)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 4px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{font-family:"Source Serif 4",Georgia,serif;font-size:30px;display:block;line-height:1}
+.stat span{color:var(--muted);font-size:13.5px}
+/* sections */
+section{padding:30px 0 8px}
+.sec-head{max-width:760px;margin-bottom:16px}
+.sec-head h2{font-size:clamp(28px,4vw,38px)}
+.sec-head p{color:var(--muted);font-size:16.5px;margin:8px 0 0}
+/* filters */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.filter-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:12px}
+.field>label,.field .flabel{display:block;font-weight:700;font-size:13.5px;margin-bottom:7px}
+select,input[type=search],input[type=text]{width:100%;min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.type-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.type-row .tlabel{font-weight:700;font-size:13.5px;margin-right:2px}
+.chip{min-height:40px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:14.5px;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.clear-btn{margin-left:auto;background:none;border:none;color:var(--blue);font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit;min-height:40px;padding:8px 10px}
+.inv-count{font-size:15px;color:var(--muted);margin:16px 2px 12px}
+.inv-count b{color:var(--ink)}
+/* catalog grid */
+.inv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.inv-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.inv-photo{aspect-ratio:4/3;background:var(--surface2);overflow:hidden}
+.inv-photo img{width:100%;height:100%;object-fit:cover}
+.inv-body{padding:15px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.inv-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.pill.cond-new{background:var(--good-soft);color:var(--good)}
+.pill.type-p{background:var(--blue-soft);color:var(--blue)}
+.inv-card h3{font-size:19px;line-height:1.28}
+.inv-price{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:25px;line-height:1}
+.inv-price small{font-size:13px;color:var(--muted);font-weight:500;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.inv-specs{border-top:1px dashed var(--line);margin-top:2px}
+.inv-specs .srow{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.inv-specs .srow span{color:var(--muted);font-weight:600;flex:0 0 auto}
+.inv-specs .srow b{text-align:right;font-weight:600}
+.inv-card .btn{margin-top:auto;width:100%}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:34px 20px;text-align:center;box-shadow:var(--shadow)}
+.empty h3{font-size:23px;margin-bottom:6px}
+.empty p{color:var(--muted);margin:0 0 14px}
+/* how it works */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.how-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.how-card .n{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-family:"JetBrains Mono",monospace;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.how-card h3{font-size:20px;margin-bottom:6px}
+.how-card p{margin:0;color:var(--muted);font-size:14.5px}
+/* inquiry dialog */
+dialog#askDialog{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);max-width:560px;width:calc(100% - 32px);padding:0;box-shadow:0 24px 60px rgba(10,24,38,.3)}
+dialog#askDialog::backdrop{background:rgba(10,24,38,.55)}
+.ask-in{padding:22px}
+.ask-in h3{font-size:24px;margin-bottom:4px}
+.ask-in .sub{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+.ask-note{background:var(--navy);color:#dce8f0;border-radius:12px;padding:16px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:46vh;overflow:auto}
+.ask-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ask-actions .btn{flex:1 1 auto}
+.toast{font-size:14.5px;color:var(--good);font-weight:700;min-height:22px;margin-top:10px}
+/* footer */
+footer{margin-top:48px;background:var(--navy);color:#b9c7d4;padding:30px 0 38px;font-size:14px}
+footer b{color:#fff}
+footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#fff;font-weight:700;margin-bottom:8px}
+footer p{margin:0 0 6px;max-width:76ch}
+@media (max-width:960px){ .inv-grid{grid-template-columns:1fr 1fr} .filter-grid{grid-template-columns:1fr 1fr} .how-grid{grid-template-columns:1fr} }
+@media (max-width:860px){
+  .ftp-links{display:flex;order:3;width:100%;margin:2px 0 4px;gap:0;justify-content:flex-start}
+  .ftp-links>a{display:none}
+  .ftp-dropdown{display:block}
+  .ftp-drop-menu{left:0;transform:none;top:calc(100% + 8px)}
+  .ftp-pill{display:none}
+  .ftp-bar{gap:10px;padding:8px 14px;flex-wrap:wrap}
+  .ftp-logo{font-size:17px;gap:7px}
+  .ftp-logo svg{width:24px;height:24px}
+  .ftp-cta{padding:8px 13px;font-size:13.5px}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .guide-nav-in{flex-wrap:wrap;overflow-x:visible}
+  .inv-grid{grid-template-columns:1fr}
+  .filter-grid{grid-template-columns:1fr}
+  .clear-btn{margin-left:0}
+  .hero-in{padding:16px 0 18px}
+}
+</style>
+</head>
+<body>
+<header class="ftp-header"><div class="ftp-bar">
+  <a class="ftp-logo" href="https://followthepowder.com"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 22 L13 11 L17.5 17.5 L20.5 13.5 L26 22 Z" fill="#fff"/></svg> Follow the Powder</a>
+  <nav class="ftp-links" aria-label="Follow the Powder">
+    <a href="https://followthepowder.com">Resorts</a>
+    <a href="https://followthepowder.com">What to Wear</a>
+    <a href="https://followthepowder.com">Learn</a>
+    <div class="ftp-dropdown" id="guideDropdown">
+      <button type="button" class="ftp-drop-btn" id="guideMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="guideMenu">Ski Pick Guide <span class="caret" aria-hidden="true">▾</span></button>
+      <div class="ftp-drop-menu" id="guideMenu" role="menu" aria-labelledby="guideMenuBtn">
+        <a href="../#finder" role="menuitem">Ski Finder</a>
+        <a href="#catalog" role="menuitem" class="current" aria-current="page">Inventory</a>
+        <a href="../#videos" role="menuitem">Video</a>
+      </div>
+    </div>
+  </nav>
+  <div class="ftp-tools">
+    <span class="ftp-pill">EN ▾</span>
+    <span class="ftp-pill">°F · In</span>
+    <a class="ftp-cta" href="https://followthepowder.com">Plan My Ski Day →</a>
+  </div>
+</div></header>
+<div class="guide-nav"><div class="wrap guide-nav-in">
+  <button type="button" class="first" data-type-jump="all">All items</button>
+  <button type="button" data-type-jump="skis">Skis</button>
+  <button type="button" data-type-jump="bindings">Bindings</button>
+  <button type="button" data-type-jump="boots">Boots</button>
+  <a href="#how-to-ask">How asking works</a>
+</div></div>
+
+<header class="hero">
+  <img class="hero-bg" src="assets/groomer.jpg" alt="A skier standing at the top of a freshly groomed run above snow-covered peaks">
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="crumb"><a href="https://followthepowder.com">Follow the Powder</a> &nbsp;/&nbsp; Learn &nbsp;/&nbsp; <a href="../">Ski Pick Guide</a> &nbsp;/&nbsp; Current Ski Inventory</div>
+    <h1>Current Ski Inventory.</h1>
+    <p class="lede">Every pair, binding, and boot currently on the rack in <strong>McLean, VA</strong> — with a real photo of the actual item, its price, and the specs that matter: length, waist, year, condition, and bindings where fitted.</p>
+    <span class="asof"><span class="dot" aria-hidden="true"></span> As of Dec 14, 2026</span>
+    <p class="hero-note">Inventory turns over fast. A pair listed here can sell the same day — please confirm availability before you make the trip.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" aria-label="Inventory at a glance">
+    <div class="stat"><b>45</b><span>items in the catalog</span></div>
+    <div class="stat"><b>39</b><span>pairs of skis</span></div>
+    <div class="stat"><b>6</b><span>bindings &amp; boots</span></div>
+    <div class="stat"><b>$39–$649</b><span>price range</span></div>
+  </div>
+
+  <section id="catalog" aria-label="Ski catalog">
+    <div class="sec-head">
+      <h2>Browse the rack</h2>
+      <p>Search by model or brand, narrow by length, and filter by type. One photo per item — the actual pair you would be buying.</p>
+    </div>
+
+    <div class="panel" role="search" aria-label="Filter the inventory">
+      <div class="filter-grid">
+        <div class="field">
+          <label for="q">Search</label>
+          <input type="search" id="q" placeholder="Try “Brahma”, “Pandora”, “Griffon”…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="brandSel">Brand</label>
+          <select id="brandSel"><option value="">All brands</option></select>
+        </div>
+        <div class="field">
+          <label for="lenSel">Length</label>
+          <select id="lenSel">
+            <option value="">All lengths</option>
+            <option value="under150">Under 150 cm</option>
+            <option value="150s">150–159 cm</option>
+            <option value="160s">160–169 cm</option>
+            <option value="170plus">170 cm &amp; up</option>
+            <option value="none">No length — bindings &amp; boots</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sortSel">Sort</label>
+          <select id="sortSel">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="length-asc">Length: short to long</option>
+            <option value="length-desc">Length: long to short</option>
+          </select>
+        </div>
+      </div>
+      <div class="type-row" role="group" aria-label="Filter by type">
+        <span class="tlabel">Type</span>
+        <button type="button" class="chip" data-type="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-type="skis" aria-pressed="false">Skis</button>
+        <button type="button" class="chip" data-type="bindings" aria-pressed="false">Bindings</button>
+        <button type="button" class="chip" data-type="boots" aria-pressed="false">Boots</button>
+        <button type="button" class="clear-btn" id="clearBtn">Clear all filters</button>
+      </div>
+    </div>
+
+    <p class="inv-count" id="invCount" aria-live="polite"></p>
+    <div class="inv-grid" id="invGrid"></div>
+    <div class="empty" id="emptyState" hidden>
+      <h3>Nothing matches that search</h3>
+      <p>Try a shorter search term, a different length range, or clear the filters to see the full rack.</p>
+      <button type="button" class="btn primary" id="emptyClear">Show all 45 items</button>
+    </div>
+  </section>
+
+  <section id="how-to-ask" aria-label="How asking works">
+    <div class="sec-head">
+      <h2>Found a pair? Here is how asking works</h2>
+      <p>Every card builds the inquiry for you, so the first message already carries the details that settle a sale.</p>
+    </div>
+    <div class="how-grid">
+      <article class="how-card"><div class="n">1</div><h3>Tap “Ask about this pair”</h3><p>The button builds a ready-to-send email with the item, price, and specs, addressed to the owner — just fill in your details and send. Copy is there as a fallback.</p></article>
+      <article class="how-card"><div class="n">2</div><h3>Confirm availability first</h3><p>This catalog is a snapshot as of Dec 14, 2026. Ask whether the pair is still on the rack before arranging pickup in McLean, VA.</p></article>
+      <article class="how-card"><div class="n">3</div><h3>Ask the five checks</h3><p>Year, days on snow, binding model and boot-sole range, mount count, and last tune — the email includes them, so nothing gets missed.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fbrand">Follow the Powder — Current Ski Inventory</div>
+  <p><b>Current Ski Inventory</b> · A Follow the Powder Learn page · McLean, VA · Catalog snapshot as of Dec 14, 2026. Prices and availability can change — confirm before you buy.</p>
+  <p>Not sure what size you need? Start with the Ski Pick Guide’s finder and five-question checklist, then come back to the rack.</p>
+</div></footer>
+
+<dialog id="askDialog" aria-labelledby="askTitle">
+  <div class="ask-in">
+    <h3 id="askTitle">Email your inquiry</h3>
+    <p class="sub" id="askSub">Tap “Open email” to send this note to inventory@followthepowder.com in your email app — fill in your details first. Or copy the note as a fallback.</p>
+    <div class="ask-note" id="askNote"></div>
+    <div class="ask-actions">
+      <a class="btn primary" id="askEmail" href="mailto:inventory@followthepowder.com">Open email</a>
+      <button type="button" class="btn" id="askCopy">Copy note</button>
+      <button type="button" class="btn" id="askClose">Done</button>
+    </div>
+    <div class="toast" id="askToast" aria-live="polite"></div>
+  </div>
+</dialog>
+
+<script>
+var ITEMS = [{"id": "1683001690195313", "title": "2023 Rossignol Experience 86 Basalt Skis 158cm", "price": 299, "condition": "Used - Good", "length": 158, "waist": 86, "brand": "Rossignol", "year": 2023, "bindings": "", "type": "skis", "mondo": ""}, {"id": "2319808525534735", "title": "2024 Armada Reliance 102 Ti Skis 172cm (same build as Declivity 102 Ti)", "price": 340, "condition": "Used - Good", "length": 172, "waist": 102, "brand": "Armada", "year": 2024, "bindings": "Tyrolia Attack 14 alpine bindings", "type": "skis", "mondo": ""}, {"id": "4557211277926431", "title": "2024 Blizzard Brahma 82 SP Skis 159cm", "price": 280, "condition": "Used - Good", "length": 159, "waist": 82, "brand": "Blizzard", "year": 2024, "bindings": "Marker TPC 10 GripWalk adjustable bindings", "type": "skis", "mondo": ""}, {"id": "40667630129550512", "title": "2024 Blizzard Brahma 82 SP Skis 166cm", "price": 240, "condition": "Used - Good", "length": 166, "waist": 82, "brand": "Blizzard", "year": 2024, "bindings": "Marker TPC 10 GripWalk bindings", "type": "skis", "mondo": ""}, {"id": "1659525995681620", "title": "2024 Blizzard Brahma SP Skis 159cm", "price": 299, "condition": "Used - Good", "length": 159, "waist": null, "brand": "Blizzard", "year": 2024, "bindings": "", "type": "skis", "mondo": ""}, {"id": "1186629083876251", "title": "2024 Dynastar E Pro 85 Skis 158cm with Tyrolia Bindings", "price": 340, "condition": "New", "length": 158, "waist": 85, "brand": "Dynastar", "year": 2024, "bindings": "Tyrolia SX 7", "type": "skis", "mondo": ""}, {"id": "2417806802289480", "title": "2024 K2 Mindbender 99Ti W Skis 160cm with Marker Squire Bindings", "price": 379, "condition": "Used - Good", "length": 160, "waist": 99, "brand": "K2", "year": 2024, "bindings": "Marker Squire GripWalk bindings", "type": "skis", "mondo": ""}, {"id": "1152841563858102", "title": "2025 Nordica Enforcer 89 Skis 173cm with Marker Griffon Bindings", "price": 499, "condition": "Used - Good", "length": 173, "waist": 89, "brand": "Nordica", "year": 2025, "bindings": "Marker Griffon bindings", "type": "skis", "mondo": ""}, {"id": "1801008988697079", "title": "2025 Nordica Santa Ana 87 Skis 150cm", "price": 380, "condition": "Used - Good", "length": 150, "waist": 87, "brand": "Nordica", "year": 2025, "bindings": "Marker Squire GripWalk bindings", "type": "skis", "mondo": ""}, {"id": "2369882837147581", "title": "2025 Salomon Stance 94 Skis 168cm", "price": 399, "condition": "Used - Good", "length": 168, "waist": 94, "brand": "Salomon", "year": 2025, "bindings": "", "type": "skis", "mondo": ""}, {"id": "1862860294891899", "title": "2025 V\u00f6lkl Secret 84 Skis 168cm", "price": 390, "condition": "Used - Like New", "length": 168, "waist": 84, "brand": "V\u00f6lkl", "year": 2025, "bindings": "Marker Squire 11 GripWalk bindings", "type": "skis", "mondo": ""}, {"id": "1150844320645763", "title": "2026 Atomic Bent 110 Skis 172cm", "price": 460, "condition": "New", "length": 172, "waist": 110, "brand": "Atomic", "year": 2026, "bindings": "", "type": "skis", "mondo": ""}, {"id": "1658147579168520", "title": "2026 Blizzard Anomaly 88 Skis 170cm with Marker Griffon Bindings", "price": 540, "condition": "Used - Like New", "length": 170, "waist": 88, "brand": "Blizzard", "year": 2026, "bindings": "Marker Griffon TCX GripWalk bindings", "type": "skis", "mondo": ""}, {"id": "4609173175992275", "title": "2026 Line Pandora 85 Twin Tip Skis 161cm", "price": 369, "condition": "New", "length": 161, "waist": 85, "brand": "Line", "year": 2026, "bindings": "", "type": "skis", "mondo": ""}, {"id": "1078718131850467", "title": "2026 Rossignol Rallybird Soul 102 Skis 164cm", "price": 499, "condition": "Used - Like New", "length": 164, "waist": 102, "brand": "Rossignol", "year": 2026, "bindings": "", "type": "skis", "mondo": ""}, {"id": "29618097334497682", "title": "2026 Rossignol Rallybird Soul Pro Twin Tip Skis 150cm", "price": 335, "condition": "New", "length": 150, "waist": 90, "brand": "Rossignol", "year": 2026, "bindings": "Look Xpress bindings compatible with GripWalk boots", "type": "skis", "mondo": ""}, {"id": "2602065246973901", "title": "2026 Rossignol Sender Free 110 Skis 176cm with Marker Griffon Bindings", "price": 590, "condition": "Used - Like New", "length": 176, "waist": 110, "brand": "Rossignol", "year": 2026, "bindings": "Marker Griffon demo bindings", "type": "skis", "mondo": ""}, {"id": "1128953776423688", "title": "2026 Salomon QST 100 Skis 172cm", "price": 590, "condition": "Used - Like New", "length": 172, "waist": 100, "brand": "Salomon", "year": 2026, "bindings": "", "type": "skis", "mondo": ""}, {"id": "1154795550439293", "title": "Armada Reliance 92 Ti Skis", "price": 430, "condition": "New", "length": 172, "waist": 92, "brand": "Armada", "year": null, "bindings": "", "type": "skis", "mondo": ""}, {"id": "29958379800425731", "title": "Atomic Maverick 105 CTI Skis", "price": 430, "condition": "New", "length": 170, "waist": 103, "brand": "Atomic", "year": null, "bindings": "", "type": "skis", "mondo": ""}, {"id": "1044982458632142", "title": "Black Crows Camox Jr Skis 157cm", "price": 280, "condition": "New", "length": 157, "waist": null, "brand": "Black Crows", "year": null, "bindings": "", "type": "skis", "mondo": ""}, {"id": "1522065829743705", "title": "Blizzard Anomaly 84 R Skis 176cm with Marker TPC 10 Bindings", "price": 360, "condition": "Used - Good", "length": 176, "waist": 84, "brand": "Blizzard", "year": null, "bindings": "Marker TPC 10 GripWalk demo bindings", "type": "skis", "mondo": ""}, {"id": "1238160915537298", "title": "Blizzard Rustler 10 Skis 168cm with Marker Griffon Bindings", "price": 599, "condition": "Used - Like New", "length": 168, "waist": null, "brand": "Blizzard", "year": null, "bindings": "Marker Griffon TCX bindings with GripWalk compatibility", "type": "skis", "mondo": ""}, {"id": "3088647954823327", "title": "Dynastar M-Free 100 Skis 178cm", "price": 460, "condition": "New", "length": 178, "waist": 100, "brand": "Dynastar", "year": null, "bindings": "", "type": "skis", "mondo": ""}, {"id": "4092126244251499", "title": "Dynastar M-Free 90 Skis 147cm", "price": 330, "condition": "New", "length": 147, "waist": 90, "brand": "Dynastar", "year": null, "bindings": "", "type": "skis", "mondo": ""}, {"id": "29511231051829124", "title": "Elan Playmaker 87 Skis 166cm with Marker Squire Bindings", "price": 399, "condition": "New", "length": 166, "waist": 87, "brand": "Elan", "year": null, "bindings": "Marker Squire 11 GripWalk bindings", "type": "skis", "mondo": ""}, {"id": "1640372441170622", "title": "Kastle MX83 Skis", "price": 399, "condition": "Used - Good", "length": 168, "waist": 83, "brand": "Kastle", "year": null, "bindings": "", "type": "skis", "mondo": ""}, {"id": "1122938690568234", "title": "Liberty Scope 94 Skis 164cm", "price": 430, "condition": "Used - Like New", "length": 164, "waist": 94, "brand": "Liberty", "year": null, "bindings": "", "type": "skis", "mondo": ""}, {"id": "2386375545432234", "title": "Line Pandora 92 Skis 168cm", "price": 360, "condition": "New", "length": 168, "waist": 92, "brand": "Line", "year": null, "bindings": "", "type": "skis", "mondo": ""}, {"id": "2125245105019149", "title": "Line Pandora 99 Skis 163cm", "price": 380, "condition": "New", "length": 163, "waist": 99, "brand": "Line", "year": null, "bindings": "", "type": "skis", "mondo": ""}, {"id": "1741542897465194", "title": "NEW 2026 Nordica Enforcer 99 Skis 167cm", "price": 649, "condition": "New", "length": 167, "waist": 99, "brand": "Nordica", "year": 2026, "bindings": "Tyrolia Attack 14 Grip Walk bindings", "type": "skis", "mondo": ""}, {"id": "1612008397347744", "title": "NEW Fischer Ranger Skis 142cm", "price": 249, "condition": "New", "length": 142, "waist": null, "brand": "Fischer", "year": null, "bindings": "Tyrolia SX 4", "type": "skis", "mondo": ""}, {"id": "3163797293824876", "title": "NEW Rossignol Experience 76 Skis 128cm", "price": 220, "condition": "New", "length": 128, "waist": 76, "brand": "Rossignol", "year": null, "bindings": "Tyrolia SX 4", "type": "skis", "mondo": ""}, {"id": "1126460896790741", "title": "Nordica Enforcer 80 S Skis 150cm", "price": 340, "condition": "New", "length": 150, "waist": 80, "brand": "Nordica", "year": null, "bindings": "Tyrolia SX bindings", "type": "skis", "mondo": ""}, {"id": "39692575263720842", "title": "Nordica Santa Ana 110 Free Skis 177cm", "price": 340, "condition": "New", "length": 177, "waist": 110, "brand": "Nordica", "year": null, "bindings": "", "type": "skis", "mondo": ""}, {"id": "1867427047745121", "title": "Rossignol Experience 76 Skis 168cm with Look NX9 Bindings", "price": 280, "condition": "New", "length": 168, "waist": 76, "brand": "Rossignol", "year": null, "bindings": "Look NX9 GripWalk compatible bindings", "type": "skis", "mondo": ""}, {"id": "1208116475120334", "title": "Rossignol Rallybird Soul Pro Skis 160 cm with Look Bindings", "price": 349, "condition": "New", "length": 160, "waist": null, "brand": "Rossignol", "year": null, "bindings": "Look Xpress 10 GripWalk bindings", "type": "skis", "mondo": ""}, {"id": "1475910664678193", "title": "Rossignol Sender Free 100 Skis", "price": 440, "condition": "New", "length": 170, "waist": 100, "brand": "Rossignol", "year": null, "bindings": "", "type": "skis", "mondo": ""}, {"id": "1881932502962973", "title": "Rossignol Sender Soul Pro Twin Tip Skis 160cm", "price": 349, "condition": "New", "length": 160, "waist": null, "brand": "Rossignol", "year": null, "bindings": "Look Xpress 10 GripWalk bindings", "type": "skis", "mondo": ""}, {"id": "1524109042905029", "title": "Look NX 9 IRS Ski Bindings", "price": 39, "condition": "New", "length": null, "waist": null, "brand": "Look", "year": null, "bindings": "83mm brake", "type": "bindings", "mondo": ""}, {"id": "1016205088210784", "title": "Marker Squire 11 Ski Bindings 100mm Brake", "price": 140, "condition": "New", "length": null, "waist": null, "brand": "Marker", "year": null, "bindings": "Marker Squire 11 ski bindings in white", "type": "bindings", "mondo": ""}, {"id": "1792946772437231", "title": "Atomic Hawx JR R3 Ski Boots 23.5", "price": 130, "condition": "New", "length": null, "waist": null, "brand": "Atomic", "year": null, "bindings": "", "type": "boots", "mondo": "23.5"}, {"id": "3166854230372270", "title": "Fischer RC4 XTR 85 HV Ski Boots 24.5", "price": 179, "condition": "New", "length": null, "waist": null, "brand": "Fischer", "year": null, "bindings": "", "type": "boots", "mondo": "24.5"}, {"id": "2842638509454291", "title": "Roxa R Fit 95 W Ski Boots 22.5", "price": 99, "condition": "Used - Like New", "length": null, "waist": null, "brand": "Roxa", "year": null, "bindings": "", "type": "boots", "mondo": "22.5"}, {"id": "1490550679922433", "title": "Salomon Select Wide R60 GW Ski Boots 23.5", "price": 150, "condition": "New", "length": null, "waist": null, "brand": "Salomon", "year": null, "bindings": "", "type": "boots", "mondo": "23.5"}];
+var BRANDS = ["Armada", "Atomic", "Black Crows", "Blizzard", "Dynastar", "Elan", "Fischer", "K2", "Kastle", "Liberty", "Line", "Look", "Marker", "Nordica", "Rossignol", "Roxa", "Salomon", "V\u00f6lkl"];
+
+var grid = document.getElementById('invGrid');
+var countEl = document.getElementById('invCount');
+var emptyEl = document.getElementById('emptyState');
+var qEl = document.getElementById('q');
+var brandEl = document.getElementById('brandSel');
+var lenEl = document.getElementById('lenSel');
+var sortEl = document.getElementById('sortSel');
+var state = { type: 'all' };
+
+BRANDS.forEach(function(b){
+  var o = document.createElement('option');
+  o.value = b; o.textContent = b;
+  brandEl.appendChild(o);
+});
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function money(n){ return '$' + n.toLocaleString('en-US'); }
+function typeLabel(t){ return t === 'skis' ? 'Skis' : (t === 'bindings' ? 'Bindings' : 'Boots'); }
+
+function specRows(it){
+  var rows = '';
+  if (it.type === 'boots'){
+    if (it.mondo) rows += row('Boot size', it.mondo + ' mondo');
+  } else if (it.type === 'bindings'){
+    if (it.bindings) rows += row('Details', it.bindings);
+  } else {
+    if (it.length) rows += row('Length', it.length + ' cm');
+    if (it.waist) rows += row('Waist', it.waist + ' mm');
+    if (it.year) rows += row('Year', it.year);
+    if (it.bindings) rows += row('Bindings', it.bindings);
+  }
+  if (it.type !== 'skis' && it.year) rows += row('Year', it.year);
+  rows += row('Location', 'McLean, VA');
+  return rows;
+  function row(k, v){ return '<div class="srow"><span>' + esc(k) + '</span><b>' + esc(v) + '</b></div>'; }
+}
+
+function cardHTML(it){
+  var condClass = it.condition === 'New' ? 'pill cond-new' : 'pill';
+  var askLabel = it.type === 'skis' ? 'Ask about this pair' : 'Ask about this item';
+  return '<article class="inv-card" data-id="' + esc(it.id) + '">'
+    + '<div class="inv-photo"><img src="assets/' + esc(it.id) + '.jpg" alt="' + esc(it.title) + ' — photo of the actual item"></div>'
+    + '<div class="inv-body">'
+    + '<div class="inv-top"><span class="pill type-p">' + typeLabel(it.type) + '</span><span class="' + condClass + '">' + esc(it.condition) + '</span><span class="pill">' + esc(it.brand) + '</span></div>'
+    + '<h3>' + esc(it.title) + '</h3>'
+    + '<div class="inv-price">' + money(it.price) + '</div>'
+    + '<div class="inv-specs">' + specRows(it) + '</div>'
+    + '<button type="button" class="btn primary ask-btn" data-ask="' + esc(it.id) + '">' + askLabel + '</button>'
+    + '</div></article>';
+}
+
+function lengthBucket(it){
+  if (!it.length) return 'none';
+  if (it.length < 150) return 'under150';
+  if (it.length < 160) return '150s';
+  if (it.length < 170) return '160s';
+  return '170plus';
+}
+
+function getFiltered(){
+  var q = qEl.value.trim().toLowerCase();
+  var brand = brandEl.value;
+  var len = lenEl.value;
+  var list = ITEMS.filter(function(it){
+    if (state.type !== 'all' && it.type !== state.type) return false;
+    if (brand && it.brand !== brand) return false;
+    if (len && lengthBucket(it) !== len) return false;
+    if (q){
+      var hay = (it.title + ' ' + it.brand + ' ' + (it.bindings || '') + ' ' + it.condition + ' ' + typeLabel(it.type)).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+  var sort = sortEl.value;
+  if (sort === 'price-asc') list.sort(function(a,b){ return a.price - b.price; });
+  else if (sort === 'price-desc') list.sort(function(a,b){ return b.price - a.price; });
+  else if (sort === 'length-asc') list.sort(function(a,b){ return (a.length || 9999) - (b.length || 9999); });
+  else if (sort === 'length-desc') list.sort(function(a,b){ return (b.length || 0) - (a.length || 0); });
+  return list;
+}
+
+function render(){
+  var list = getFiltered();
+  grid.innerHTML = list.map(cardHTML).join('');
+  emptyEl.hidden = list.length !== 0;
+  grid.hidden = list.length === 0;
+  countEl.innerHTML = 'Showing <b>' + list.length + '</b> of <b>' + ITEMS.length + '</b> items · As of Dec 14, 2026 — please confirm availability';
+}
+
+function setType(t){
+  state.type = t;
+  var chips = document.querySelectorAll('.chip[data-type]');
+  chips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-type') === t ? 'true' : 'false'); });
+  render();
+}
+
+function clearFilters(){
+  qEl.value = ''; brandEl.value = ''; lenEl.value = ''; sortEl.value = 'featured';
+  setType('all');
+}
+
+qEl.addEventListener('input', render);
+brandEl.addEventListener('change', render);
+lenEl.addEventListener('change', render);
+sortEl.addEventListener('change', render);
+document.querySelectorAll('.chip[data-type]').forEach(function(c){
+  c.addEventListener('click', function(){ setType(c.getAttribute('data-type')); });
+});
+document.querySelectorAll('[data-type-jump]').forEach(function(b){
+  b.addEventListener('click', function(){
+    setType(b.getAttribute('data-type-jump'));
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+document.getElementById('clearBtn').addEventListener('click', clearFilters);
+document.getElementById('emptyClear').addEventListener('click', clearFilters);
+
+/* ---- Ask about this pair: build an email inquiry (copy as fallback) ---- */
+var dialog = document.getElementById('askDialog');
+var askNoteEl = document.getElementById('askNote');
+var askToast = document.getElementById('askToast');
+var askEmailEl = document.getElementById('askEmail');
+var currentNote = '';
+var currentMailto = '';
+
+function buildNote(it){
+  var lines = [];
+  lines.push('Hi — I found this in the Follow the Powder Current Ski Inventory (as of Dec 14, 2026) and I have a few questions:');
+  lines.push('');
+  lines.push('Item: ' + it.title);
+  lines.push('Listed price: ' + money(it.price));
+  lines.push('Condition: ' + it.condition);
+  if (it.length) lines.push('Length: ' + it.length + ' cm');
+  if (it.waist) lines.push('Waist: ' + it.waist + ' mm');
+  if (it.year) lines.push('Year: ' + it.year);
+  if (it.bindings) lines.push('Bindings: ' + it.bindings);
+  if (it.mondo) lines.push('Boot size: ' + it.mondo + ' mondo');
+  lines.push('');
+  lines.push('1. Is it still available?');
+  if (it.type === 'skis'){
+    lines.push('2. What year is it, and roughly how many days on snow?');
+    lines.push('3. Which binding is mounted, and what boot-sole length (BSL) range does it fit? Is it GripWalk compatible?');
+    lines.push('4. How many times has it been mounted?');
+    lines.push('5. When was it last tuned, and are there any core shots or edge damage?');
+  } else if (it.type === 'boots'){
+    lines.push('2. What is the boot-sole length (BSL) in mm, and is it GripWalk?');
+    lines.push('3. How many days have they been skied, and have the liners been heat-molded?');
+    lines.push('4. Has the shell been punched or stretched, or fitted with custom footbeds?');
+    lines.push('5. Are the soles, toe and heel lugs in good shape, with no excessive wear?');
+  } else {
+    lines.push('2. What brake width is fitted, and what DIN range does it cover?');
+    lines.push('3. Is it GripWalk compatible, and is all the mounting hardware included?');
+    lines.push('4. Has it been mounted before, and is there any visible wear or damage?');
+    lines.push('5. Is it still indemnified, so a shop can mount and test it?');
+  }
+  lines.push('');
+  lines.push('About me — please fill in:');
+  lines.push('Name: ');
+  lines.push('Height / weight: ');
+  lines.push('Boot size (mondo, and BSL in mm if you know it): ');
+  lines.push('Pickup in McLean, VA or shipping (add your ZIP if shipping): ');
+  lines.push('');
+  lines.push('Thanks!');
+  return lines.join('\n');
+}
+
+function buildMailto(it, note){
+  var subject = 'Ski inquiry: ' + it.title + ' — ' + money(it.price);
+  return 'mailto:inventory@followthepowder.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(note);
+}
+
+function copyText(text, done){
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+  } else { fallback(); }
+}
+
+grid.addEventListener('click', function(e){
+  var btn = e.target.closest('[data-ask]');
+  if (!btn) return;
+  var it = null;
+  ITEMS.forEach(function(x){ if (x.id === btn.getAttribute('data-ask')) it = x; });
+  if (!it) return;
+  currentNote = buildNote(it);
+  currentMailto = buildMailto(it, currentNote);
+  askNoteEl.textContent = currentNote;
+  askEmailEl.setAttribute('href', currentMailto);
+  askToast.textContent = '';
+  if (typeof dialog.showModal === 'function' && !dialog.open) dialog.showModal();
+  /* Open the visitor's email client with the pre-filled inquiry by
+     activating the dialog's mailto link. The dialog stays open with the
+     same note, so Copy remains available as a fallback if no email app
+     is configured. */
+  try { askEmailEl.click(); } catch (err) { /* dialog fallback remains */ }
+});
+document.getElementById('askCopy').addEventListener('click', function(){
+  copyText(currentNote, function(ok){
+    askToast.textContent = ok ? 'Copied — your inquiry note is on your clipboard.' : 'Select the note above and copy it manually.';
+  });
+});
+document.getElementById('askClose').addEventListener('click', function(){ dialog.close(); });
+dialog.addEventListener('click', function(e){ if (e.target === dialog) dialog.close(); });
+
+render();
+
+/* ---- Ski Pick Guide dropdown (top nav) ---- */
+(function(){
+  var dd = document.getElementById('guideDropdown');
+  var btn = document.getElementById('guideMenuBtn');
+  if (!dd || !btn) return;
+  function setOpen(open){
+    dd.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    setOpen(!dd.classList.contains('open'));
+  });
+  dd.querySelectorAll('.ftp-drop-menu a').forEach(function(a){
+    a.addEventListener('click', function(){ setOpen(false); });
+  });
+  document.addEventListener('click', function(e){
+    if (!dd.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') setOpen(false);
+  });
+})();
+</script>
+</body>
+</html>
