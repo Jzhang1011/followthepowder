@@ -116,6 +116,17 @@ h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;line-heigh
 .rent-card h3{font-size:20px;margin-bottom:6px}
 .rent-card p{margin:0;color:var(--muted);font-size:14.5px}
 .rent-card p b{color:var(--ink)}
+/* blog-style SEO guides (renting → owning, 5-question checklist) */
+.blog-article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;box-shadow:var(--shadow);max-width:840px}
+.blog-article h3{font-size:23px;margin:28px 0 7px}
+.blog-article h3:first-of-type{margin-top:6px}
+.blog-article p{margin:0 0 12px;color:var(--muted);font-size:15.5px;line-height:1.65}
+.blog-article p b,.blog-article p strong{color:var(--ink)}
+.blog-article .blog-lede{font-size:17px;color:var(--ink)}
+.blog-prose{max-width:760px;margin-bottom:18px}
+.blog-prose p{color:var(--muted);font-size:16px;line-height:1.65;margin:0 0 12px}
+.blog-prose p b,.blog-prose p strong{color:var(--ink)}
+@media (max-width:640px){ .blog-article{padding:20px 18px} .blog-article h3{font-size:21px} }
 @media (max-width:860px){
   .key-tiles{grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
   .key-tile{padding:14px 14px}
@@ -222,8 +233,6 @@ select,input[type=number],input[type=text],input[type=search]{width:100%;min-hei
 .pill.freq{background:var(--amber-soft);color:var(--amber)}
 .pill.lvl-b{background:var(--good-soft);color:var(--good)}
 .pill.lvl-a{background:var(--amber-soft);color:var(--amber)}
-/* alert note */
-.alert-out{background:var(--navy);color:#dce8f0;border-radius:12px;padding:16px;font-size:15px;line-height:1.65;white-space:pre-wrap;word-break:break-word;min-height:120px}
 /* inventory link card */
 .inv-link-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .inv-link-text{flex:1 1 320px}
@@ -343,7 +352,7 @@ footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#
   </div>
 </div></header>
 <div class="guide-nav"><div class="wrap guide-nav-in">
-  <a href="#finder" class="first">Ski finder</a><a href="#how-to-find">How to find the right ski</a><a href="#rent-to-own">Renting → owning</a><a href="#checklist">5-question checklist</a><a href="#videos">Videos</a><a href="#faqs">FAQs</a><a href="#alert">My-size alert note</a>
+  <a href="#finder" class="first">Ski finder</a><a href="#checklist">5-question checklist</a><a href="#faqs">FAQs</a>
 </div></div>
 
 <header class="hero">
@@ -448,7 +457,6 @@ footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#
       <ul class="checklist" id="rChecks"></ul>
       <div class="copyrow">
         <button type="button" class="btn dark" id="copySpec">Copy my spec</button>
-        <a class="btn" href="#alert">Make a my-size alert note ↓</a>
       </div>
       <div class="toast" id="specToast" role="status"></div>
     </div>
@@ -539,39 +547,60 @@ footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#
       <tr><td>Powder days</td><td class="mono"><b>100–112 mm</b></td><td>Width keeps you on top instead of working through it.</td></tr>
       <tr><td>Park / twin tip</td><td class="mono"><b>85–95 mm</b></td><td>Mid-width with a twin or partial-twin tail for switch.</td></tr>
     </table>
-    <p style="margin-top:12px"><a href="#finder">← Back to the finder to get your numbers</a> · <a href="#videos">Watch V1: the chin-to-nose rule</a></p>
+    <p style="margin-top:12px"><a href="#finder">← Back to the finder to get your numbers</a> · <a href="./videos/">Watch V1: the chin-to-nose rule</a></p>
   </div>
 </section>
 
-<!-- DETAIL 2: RENTING TO OWNING -->
+<!-- DETAIL 2: RENTING TO OWNING — blog-style guide -->
 <section id="rent-to-own">
   <div class="sec-head">
-    <h2>Renting to owning — common questions, in detail</h2>
-    <p>The full version of Tile 2. These are the questions renters and first-time buyers asked again and again before their first set — grouped so you can answer them before you message a seller.</p>
+    <h2>From renting to owning: when buying your first skis beats the rental line</h2>
+    <p>A beginner's guide to making the switch — the break-even maths, why ski boots come before skis, and how to buy a used pair that fits the boots you already own.</p>
   </div>
-  <div class="rent-grid">
-    <article class="rent-card"><h3>When does owning beat renting?</h3><p>Do your own maths: <b>days you ski per season × rental cost, vs. the used price + one tune.</b> If you ski regularly through a season — and especially if you ski the same resort often — a good used set usually wins quickly, and you stop re-fitting rentals every trip. Skiing once a year? Renting can still make sense.</p></article>
-    <article class="rent-card"><h3>Should I buy boots or skis first?</h3><p><b>Boots first.</b> Boots are fit; skis are spec. A comfortable, well-fitted boot you own beats a new ski paired with a painful rental boot. If you buy skis first, bring your boots — the binding has to fit their sole length (BSL) and sole type.</p></article>
-    <article class="rent-card"><h3>Will used skis fit the boots I already have?</h3><p>Sometimes — and this is the #1 compatibility check. <b>Demo bindings</b> slide to fit almost any adult boot. <b>Fixed bindings</b> were drilled for one BSL range. Ask for that range in mm, and whether the binding takes <b>alpine or GripWalk</b> soles, before you pay.</p></article>
-    <article class="rent-card"><h3>What else do I need besides skis?</h3><p>Poles (sized to you), a helmet, and a way to carry and store the skis dry. Budget for a <b>shop binding check / release test</b> before your first day on a used pair — that's a safety check, not an upsell. Goggles and clothing are covered in Follow the Powder's What to Wear guides.</p></article>
-    <article class="rent-card"><h3>Do I need to wax or tune them before I ski?</h3><p>Ask the seller when they were last tuned. <b>Sharp edges + a waxed base = ski this weekend.</b> A dry, white-looking base or rusty edges means budget a wax / tune first. “Do I need to wax before I ski?” was one of the most beginner-coded questions in the whole library — it's a good question to ask.</p></article>
-    <article class="rent-card"><h3>What about buying for a kid who'll outgrow them?</h3><p>Size by <b>weight and the runs they ski</b> (greens / blues / blacks), not by age alone. Don't overspend on a pair they'll outgrow in a season — that's exactly where used skis beat both rentals and new. When they outgrow them, that pair becomes next season's trade-in / resale.</p></article>
-    <article class="rent-card"><h3>How do I judge condition if I've only rented?</h3><p>Use the same five questions as experienced buyers: year + days on snow, binding &amp; BSL range, core shots / edge damage, mount count, last tune. They're laid out in the <a href="#checklist">5-question checklist</a> — copy them into any seller message.</p></article>
-    <article class="rent-card"><h3>I'm not ready yet — what should I do?</h3><p>Run the <a href="#finder">finder</a> to get your spec, then leave a <a href="#alert">my-size alert note</a> with your length, waist, level and budget. When a pair in your spec comes in, you're first to hear — no need to watch listings every day.</p></article>
-  </div>
+  <article class="blog-article">
+    <p class="blog-lede">Every season, renters ask the same question: <strong>at what point does buying skis make more sense than renting?</strong> The honest answer depends on how many days you ski, what rentals cost at your mountain, and whether you buy new or used. This guide walks through the decision the way experienced buyers make it — cost first, then boots, bindings and condition — so your first owned pair is the right pair, not just a cheap one.</p>
+
+    <h3>When does owning skis beat renting? Do the break-even maths</h3>
+    <p>The maths is simple: <b>days you ski per season × the daily rental cost, versus the price of a good used set plus one tune.</b> If you ski regularly through a season — and especially if you ski the same resort often — a quality used ski usually pays for itself quickly, and you stop re-fitting rental boots and re-adjusting rental bindings on every trip. You also get the same ski every day, which is how skiers actually improve. Skiing once a year on a single trip? Renting can still make sense, and a season rental can be a smart middle step for a fast-growing kid.</p>
+
+    <h3>Buy ski boots first: fit beats everything else</h3>
+    <p>If your budget only stretches to one purchase this season, make it <b>boots, not skis</b>. Boots are fit; skis are spec. A comfortable, well-fitted boot that you own beats a brand-new ski paired with a painful rental boot, every time — your boots are the connection between your feet and everything else. If you do buy skis first, bring your boots to the deal: the binding has to fit their sole length (BSL, printed on the heel in millimetres) and their sole type, alpine or GripWalk.</p>
+
+    <h3>Will a used ski fit the boots you already own?</h3>
+    <p>Sometimes — and this is the number-one compatibility check when buying used skis. <b>Demo bindings</b> slide on a track to fit almost any adult boot, which is why ex-rental and demo skis are such a forgiving first purchase. <b>Fixed bindings</b> were drilled for one BSL range, so ask the seller for that range in millimetres, and whether the binding accepts <b>alpine or GripWalk soles</b>, before you pay. Not sure which sole your boots have? Watch <a href="./videos/">GripWalk vs alpine — will my boots click in?</a> on the Ski Pick Videos page, then run the full check in our <a href="#checklist">5-question checklist for buying used skis</a>.</p>
+
+    <h3>What else does a first-time owner need?</h3>
+    <p>Beyond the skis themselves: poles sized to you, a helmet, and a way to carry the skis and store them somewhere dry. Budget for a <b>shop binding check and release test</b> before your first day on any used pair — that's a safety check, not an upsell, because release settings are set for your weight, height and level. Goggles and clothing are covered in Follow the Powder's What to Wear guides.</p>
+
+    <h3>Does a used ski need a wax or tune before your first day?</h3>
+    <p>Ask the seller when the pair was last tuned. <b>Sharp edges and a waxed base mean you can ski them this weekend.</b> A dry, white-looking base or rusty edges means you should budget for a wax and tune first. “Do I need to wax before I ski?” was one of the most common beginner questions in the whole FAQ library — it is always worth asking, and a straight answer is a good sign about the seller.</p>
+
+    <h3>Buying skis for a kid who will outgrow them</h3>
+    <p>Size children's skis by <b>weight and the runs they ski</b> — greens, blues or blacks — not by age alone. And don't overspend on a pair they will outgrow in a single season: that is exactly where used skis beat both daily rentals and buying new. When they outgrow them, that same pair becomes next season's trade-in or resale, which keeps the whole cycle affordable.</p>
+
+    <h3>How to judge used ski condition when you have only ever rented</h3>
+    <p>Renters are used to gear that just works, so condition is the part of buying used that feels risky. It doesn't have to be: use the same five checks experienced buyers use — model year plus days on snow, binding model and BSL range, core shots or edge damage, mount count, and when it was last tuned. They are laid out step by step in the <a href="#checklist">5-question used ski buying checklist</a> — copy them into any message to a seller and compare the answers pair by pair.</p>
+
+    <h3>Your first-season game plan</h3>
+    <p>Start with your numbers: run the <a href="#finder">ski finder</a> to get your length and waist-width range, then browse the <a href="./inventory/">current used ski inventory</a> for pairs that match your spec. Before you commit, ask the five checklist questions, confirm the binding fits your boots, and book the shop release check. Do that, and your first owned pair will ski better than the rentals you left behind — from day one.</p>
+  </article>
 </section>
 
 <!-- CHECKLIST -->
 <section id="checklist">
   <div class="sec-head">
-    <h2>The 5 questions smart buyers ask</h2>
-    <p>One buyer — Charlie, asking about a Kendo 88 — sent the best first message in the whole sample. Every question was the right one. Ask these of any used-ski seller.</p>
+    <h2>Buying used skis with confidence: the 5-question checklist</h2>
+    <p>The five questions to ask any seller before you buy a used ski — covering model year and days on snow, binding fit and GripWalk compatibility, core shots and edge damage, remount history, and the last tune.</p>
+  </div>
+  <div class="blog-prose">
+    <p>Buying used skis is the smartest way to own good gear for less — but only if you ask the right questions before money changes hands. One buyer, Charlie, asking about a Kendo 88, sent the best first message in the whole sample: five questions, every one of them the right one. Together they cover the things that actually decide whether a used ski is a bargain or a problem — <b>how much life is left in it, whether the bindings will fit your boots, and whether it is ready to ski this weekend</b>.</p>
+    <p>Start with size, because no bargain matters if the ski is the wrong length: stand it on its tail and use the chin-to-nose rule — chin for beginners, chin to nose for intermediates, nose to top of head for advanced intermediates. You can <a href="./videos/">Watch V1: the chin-to-nose rule</a> on the Ski Pick Videos page to see it measured in person, or run the <a href="#finder">ski finder</a> above to get your exact length and waist-width range. Then work through the five questions below, in order, with any seller.</p>
   </div>
   <div class="check-grid">
     <div class="panel">
       <ol class="five">
         <li><div class="n">1</div><div><b>What year — and how many days on snow?</b><p>Year alone means little. A 2024 ski with 3 days is a different ski from a 2024 with 60 days.</p><div class="ans">On Charlie's pair: “2024 — 2–3 days since last tune, base and edges excellent.”</div></div></li>
-        <li><div class="n">2</div><div><b>What binding, is it GripWalk compatible, and what boot sizes does it fit?</b><p>Ask for the BSL range in mm, and whether it's a demo binding (fits any boot) or fixed (drilled for one).</p><div class="ans">“Demo binding will fit BSL 259–386. Yes for GW.”</div></div></li>
+        <li><div class="n">2</div><div><b>What binding, is it GripWalk compatible, and what boot sizes does it fit?</b><p>Ask for the BSL range in mm, and whether it's a demo binding (fits any boot) or fixed (drilled for one).</p><div class="ans">“Demo binding will fit BSL 259–386. Yes for GW.”</div><p style="margin-top:8px">Not sure which soles your boots have? <a href="./videos/">GripWalk vs alpine — will my boots click in?</a></p></div></li>
         <li><div class="n">3</div><div><b>Any core shots, edge damage, delamination, or repairs?</b><p>The strongest advanced-buyer question there is. A straight yes/no per item is the answer you want.</p><div class="ans">“No core shots, edge damage or base repair. Only superficial surface scratches.”</div></div></li>
         <li><div class="n">4</div><div><b>Has it ever been remounted?</b><p>A ski can only be drilled so many times. Original mount is best; one plugged remount is fine; 3+ sets of holes, walk away.</p><div class="ans">“Original mount” — or honestly: “Mounted once before, holes plugged by the ski shop.”</div></div></li>
         <li><div class="n">5</div><div><b>When was it last tuned, and are the edges in good shape?</b><p>Sharp edges + a waxed base = ski it this weekend. Rusty edges or a dry, white base = budget a tune.</p><div class="ans">“They don't need a tune for a while. Just set the bindings and some wax, good to go.”</div></div></li>
@@ -640,35 +669,6 @@ Base &amp; edges:             core shots? edge damage? repairs?</div>
   </div>
   <div id="faqList"></div>
   <p class="rule-note" id="faqEmpty" style="display:none">No FAQ matches that search. Try a shorter word — “wax”, “boot”, “drilled”.</p>
-</section>
-
-<!-- ALERT -->
-<section id="alert">
-  <div class="sec-head">
-    <h2>Not ready to buy? Leave a my-size alert note</h2>
-    <p>Pairs turn over fast, and the buyers who discuss 3–5 pairs before buying are the most serious ones. Build your note here, copy it, and send it to the seller — when a pair in your spec comes in, the seller knows exactly who to message first.</p>
-  </div>
-  <div class="check-grid">
-    <div class="panel">
-      <h3>Build your note</h3>
-      <div class="field"><label for="aName">Your first name</label><input type="text" id="aName" placeholder="e.g. Ryan"></div>
-      <div class="field"><label for="aBudget">Budget (optional)</label><input type="text" id="aBudget" placeholder="e.g. under $300"></div>
-      <div class="field"><label for="aWhen">Timing (optional)</label><input type="text" id="aWhen" placeholder="e.g. no rush — this season"></div>
-      <p class="hint">Your finder spec from above is included automatically. Nothing is sent or stored by this page — the note is yours to copy and paste.</p>
-      <button type="button" class="btn primary" id="buildNote">Build my note</button>
-    </div>
-    <div>
-      <div class="alert-out" id="noteOut">Your note will appear here. Run the ski finder first if you haven't — it fills in your length, waist, level and terrain.</div>
-      <div class="copyrow">
-        <button type="button" class="btn dark" id="copyNote">Copy the note</button>
-      </div>
-      <div class="toast" id="noteToast" role="status"></div>
-      <div class="panel" style="margin-top:14px">
-        <h3 style="font-size:22px">For parents</h3>
-        <p style="color:var(--muted);margin:0">Kids outgrow skis mid-season. In your note, give your child's <b style="color:var(--ink)">weight and the runs they ski</b> (greens / blues / blacks) rather than just age — that's what decides flex and length, and it's what the seller will ask anyway.</p>
-      </div>
-    </div>
-  </div>
 </section>
 
 </main>
@@ -769,7 +769,7 @@ $("dlBlock").addEventListener("click",function(){
 
 /* ---------- FAQs ---------- */
 var FAQS=[
- {c:"sizing",q:"What length should I get for my height / weight?",a:"Ask with your stats attached — height, weight, level, where you ski. The rule: intermediate = chin to nose, advanced intermediate = nose to top of head. Zayden (6′4″, 175 lb, intermediate) was eyeing a 168 cm; for his size that was too short.",f:"Very common",l:"Beginner–Intermediate",lb:"lvl-b"},
+ {c:"sizing",q:"What length should I get for my height / weight?",a:"Ask with your stats attached — height, weight, level, where you ski. The rule: intermediate = chin to nose, advanced intermediate = nose to top of head. Zayden (6′4″, 175 lb, intermediate) was eyeing a 168 cm; for his size that was too short. See it measured in person: <a href='./videos/'>Watch V1: the chin-to-nose rule</a>.",f:"Very common",l:"Beginner–Intermediate",lb:"lvl-b"},
  {c:"sizing",q:"What size boots are the bindings set up for?",a:"Either a mounted BSL range in mm, or the best answer in used skis: “Demo binding — fits any boot size.” Beginners ask in mondo (size 26); intermediate+ buyers quote BSL in millimetres (e.g. 304 mm).",f:"Very common",l:"Neutral–Intermediate",lb:""},
  {c:"sizing",q:"What is the waist width / size underfoot?",a:"Stated in mm on the ski. It decides terrain fit: 80–90 mm East Coast groomers, 90–100 mm out West, 100+ for powder.",f:"Occasional",l:"Intermediate",lb:""},
  {c:"sizing",q:"Are these adult skis or juniors / kids skis?",a:"Some pairs are “for juniors and lightweight adults” — wood core, full sidewalls. Almost always asked by a parent; the real sizing inputs are the child's weight and the runs they ski.",f:"Occasional",l:"Beginner (parent)",lb:"lvl-b"},
@@ -778,10 +778,10 @@ var FAQS=[
  {c:"condition",q:"Any core shots, edge damage, delamination, or repairs?",a:"Expect a direct yes/no per item: “No core shots, edge damage or base repair. Only superficial surface scratches.” This is the strongest single advanced-buyer tell — beginners never use these words.",f:"Occasional, high-value",l:"Advanced",lb:"lvl-a"},
  {c:"condition",q:"Can you send a close-up of that scratch / gouge?",a:"Good sellers send close-ups and separate cosmetic from structural: top-sheet chips are cosmetic; p-tex fills shallow base scratches. Note: condition questions often turn into price negotiations — Zhong's scratch inspection became a $200 offer on a $270 pair.",f:"Common",l:"Intermediate–Advanced",lb:"lvl-a"},
  {c:"condition",q:"When were they last tuned / waxed? Do they need a tune?",a:"Two versions of this question: “Do I need to wax before I ski?” (beginner) vs “When last tuned, days since?” (intermediate+). A typical good answer: “Edges still sharp, base very good — just set the bindings and wax.”",f:"Common",l:"Beginner–Intermediate",lb:"lvl-b"},
- {c:"bindings",q:"Are these demo bindings? Will they fit my boots?",a:"The #1 compatibility question. Demo bindings slide to fit any adult boot — lift the tab, slide the heel, lock. Fixed bindings are drilled for one BSL and may need a shop remount.",f:"Very common",l:"Beginner–Intermediate",lb:"lvl-b"},
+ {c:"bindings",q:"Are these demo bindings? Will they fit my boots?",a:"The #1 compatibility question. Demo bindings slide to fit any adult boot — lift the tab, slide the heel, lock. Fixed bindings are drilled for one BSL and may need a shop remount. Sole type matters just as much: <a href='./videos/'>GripWalk vs alpine — will my boots click in?</a>",f:"Very common",l:"Beginner–Intermediate",lb:"lvl-b"},
  {c:"bindings",q:"What's the exact binding model and BSL range?",a:"Given in mm — e.g. demo fitting BSL 259–386, or a fixed range like 320–352. Quoting your own BSL in mm is a strong intermediate+ signal.",f:"Common",l:"Intermediate–Advanced",lb:"lvl-a"},
  {c:"bindings",q:"Have they been remounted / how many times drilled?",a:"“Original mount” is the best answer; “mounted once before, holes plugged by the ski shop” is fine and honest. A ski can only be drilled so many times — this is the second-strongest advanced tell.",f:"Common",l:"Advanced",lb:"lvl-a"},
- {c:"bindings",q:"Are the bindings GripWalk compatible?",a:"Most demo bindings fit both alpine and GripWalk soles; some older fixed bindings are alpine-only (“Only fit alpine sole, not GripWalk” — Look NX 9). Classic case: Stephen bought GripWalk boots, the boot shop asked questions he couldn't answer, and he came back to the seller.",f:"Common",l:"Intermediate",lb:""},
+ {c:"bindings",q:"Are the bindings GripWalk compatible?",a:"Most demo bindings fit both alpine and GripWalk soles; some older fixed bindings are alpine-only (“Only fit alpine sole, not GripWalk” — Look NX 9). Classic case: Stephen bought GripWalk boots, the boot shop asked questions he couldn't answer, and he came back to the seller. Check your own soles first: <a href='./videos/'>GripWalk vs alpine — will my boots click in?</a>",f:"Common",l:"Intermediate",lb:""},
  {c:"bindings",q:"What year are the bindings — still indemnified?",a:"The most expert question in the whole sample — exactly one buyer asked it. If a seller can't answer, they should say so plainly rather than guess. Treat anyone who asks it as an expert.",f:"Rare",l:"Advanced, top tier",lb:"lvl-a"},
  {c:"bindings",q:"Can I buy without bindings, or swap bindings?",a:"Per-pair: swaps depend on hole-pattern compatibility. One real example: a swap to Tyrolia Attack 11 for $30 extra, same binding holes.",f:"Occasional",l:"Intermediate–Advanced",lb:"lvl-a"},
  {c:"terrain",q:"Is this good for a beginner / a first non-rental set?",a:"Buyers usually describe the skier instead of asking the label (“for my girlfriend's first set… forgiving but performs if you push it”). A good seller recommends — and corrects mismatches, even against the pair you asked about.",f:"Common (as a theme)",l:"Beginner",lb:"lvl-b"},
@@ -818,26 +818,6 @@ $("faqCats").addEventListener("click",function(e){
   b.setAttribute("aria-pressed","true"); faqCat=b.getAttribute("data-cat"); renderFaqs();
 });
 renderFaqs();
-
-/* ---------- alert note ---------- */
-$("buildNote").addEventListener("click",function(){
-  if(!lastSpec) calculate(false);
-  var s=lastSpec, name=($("aName").value||"").trim(), bud=($("aBudget").value||"").trim(), when=($("aWhen").value||"").trim();
-  var lines=["Hi there — my-size alert note from the Ski Pick Guide:"];
-  if(name) lines.push("Name: "+name);
-  lines.push("Skier: "+s.ht+", "+s.wt+" · Level: "+s.level+" · Mostly: "+s.terrain);
-  lines.push("Looking for: "+s.len+", "+s.waist+" waist"+(s.mondo?" · Boot: "+s.mondo:""));
-  if(bud) lines.push("Budget: "+bud);
-  if(when) lines.push("Timing: "+when);
-  lines.push("If a pair in this spec comes in, please message me here. Thanks!");
-  $("noteOut").textContent=lines.join("\n");
-  $("noteOut").scrollIntoView({behavior:"smooth",block:"nearest"});
-});
-$("copyNote").addEventListener("click",function(){
-  var t=$("noteOut").textContent;
-  if(t.indexOf("Hi there")!==0){toast("noteToast","Build your note first, then copy it.");return}
-  copyText(t,"noteToast");
-});
 
 calculate(false);
 })();
