@@ -30,30 +30,32 @@ h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;line-heigh
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
 /* ---- Follow the Powder site header ---- */
-.ftp-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50}
-.ftp-bar{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:28px;min-height:58px}
-.ftp-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:21px;white-space:nowrap}
+.ftp-header{background:#0f1f30;color:#fff;position:sticky;top:0;z-index:50}
+.ftp-bar{max-width:1400px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:32px;min-height:76px}
+.ftp-logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-family:"Source Serif 4",Georgia,serif;font-weight:800;font-size:26px;letter-spacing:-.01em;white-space:nowrap}
 .ftp-logo svg{flex:0 0 auto}
-.ftp-links{display:flex;gap:26px;margin:0 auto;align-items:center}
-.ftp-links a{color:#b9c7d4;text-decoration:none;font-size:15px;font-weight:500;padding:6px 2px;white-space:nowrap}
-.ftp-links a:hover{color:#fff}
-.ftp-links a.active{color:#fff;font-weight:700;border-bottom:2px solid #fff}
+.ftp-links{display:flex;gap:34px;margin:0 auto;align-items:center}
+.ftp-links>a{color:#b9c7d4;text-decoration:none;font-size:17.5px;font-weight:500;padding:10px 2px 12px;white-space:nowrap}
+.ftp-links>a:hover{color:#fff}
+.ftp-links>a.active{color:#fff;font-weight:700;border-bottom:3px solid #fff}
 .ftp-dropdown{position:relative;display:inline-block}
-.ftp-drop-btn{background:none;border:none;color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:6px 2px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid #fff;min-height:32px}
-.ftp-drop-btn .caret{font-size:11px;line-height:1;opacity:.85;transition:transform .15s ease}
+.ftp-drop-btn{background:none;border:none;color:#fff;font-family:inherit;font-size:17.5px;font-weight:700;padding:10px 2px 12px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:7px;border-bottom:3px solid #fff;min-height:44px}
+.ftp-drop-btn .caret{font-size:11px;line-height:1;opacity:.9;transition:transform .15s ease}
 .ftp-dropdown:hover .ftp-drop-btn .caret,.ftp-dropdown:focus-within .ftp-drop-btn .caret,.ftp-dropdown.open .ftp-drop-btn .caret{transform:rotate(180deg)}
-.ftp-drop-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);min-width:200px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 44px rgba(6,18,30,.28),0 2px 8px rgba(6,18,30,.14);padding:6px;display:none;z-index:80;border:1px solid rgba(14,30,46,.08)}
-.ftp-drop-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.ftp-drop-menu{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);min-width:210px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 44px rgba(6,18,30,.28),0 2px 8px rgba(6,18,30,.14);padding:6px;display:none;z-index:80;border:1px solid rgba(14,30,46,.08)}
+.ftp-drop-menu::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
 .ftp-dropdown:hover .ftp-drop-menu,.ftp-dropdown:focus-within .ftp-drop-menu,.ftp-dropdown.open .ftp-drop-menu{display:block}
 .ftp-dropdown.no-hover .ftp-drop-menu{display:none}
-.ftp-drop-menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--ink)!important;font-size:15px;font-weight:600;padding:11px 12px;border-radius:9px;border-bottom:none!important;text-decoration:none;white-space:nowrap}
+.ftp-drop-menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--ink)!important;font-size:15.5px;font-weight:600;padding:11px 12px;border-radius:9px;border-bottom:none!important;text-decoration:none;white-space:nowrap}
 .ftp-drop-menu a:hover{background:var(--surface2);color:var(--ink)!important}
 .ftp-drop-menu a.current{background:var(--blue-soft);font-weight:700}
 .ftp-drop-menu a.current::after{content:"Current";font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);background:#fff;border:1px solid var(--line);padding:2px 7px;border-radius:999px}
 @media (prefers-color-scheme: dark){ .ftp-drop-menu{background:#fff;color:#16283a} .ftp-drop-menu a{color:#16283a!important} .ftp-drop-menu a:hover{background:#f1ece1} .ftp-drop-menu a.current{background:#e3edf5} }
-.ftp-tools{display:flex;align-items:center;gap:8px;margin-left:auto}
-.ftp-pill{border:1px solid rgba(255,255,255,.35);color:#e8eef3;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;white-space:nowrap}
-.ftp-cta{background:#fff;color:var(--navy)!important;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.ftp-tools{display:flex;align-items:center;gap:10px;margin-left:auto;flex:0 0 auto}
+.ftp-pill{border:1.5px solid rgba(255,255,255,.38);color:#fff;border-radius:999px;padding:9px 17px;font-size:15.5px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;line-height:1}
+.ftp-pill .caret{font-size:10px;opacity:.9}
+.ftp-cta{background:#fff;color:#0f1f30!important;border-radius:999px;padding:13px 24px;font-weight:800;font-size:16.5px;text-decoration:none;white-space:nowrap;line-height:1;display:inline-flex;align-items:center;min-height:48px}
+.ftp-cta:hover{background:#e8eef3}
 .guide-nav{background:var(--bg);border-bottom:1px solid var(--line)}
 .guide-nav-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:7px 0}
 .guide-nav-in::-webkit-scrollbar{display:none}
@@ -143,17 +145,32 @@ footer b{color:#fff}
 footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#fff;font-weight:700;margin-bottom:8px}
 footer p{margin:0 0 6px;max-width:76ch}
 @media (max-width:960px){ .inv-grid{grid-template-columns:1fr 1fr} .filter-grid{grid-template-columns:1fr 1fr} .how-grid{grid-template-columns:1fr} }
+@media (max-width:1080px){
+  .ftp-bar{gap:20px;padding:0 18px}
+  .ftp-links{gap:22px}
+  .ftp-links>a,.ftp-drop-btn{font-size:16px}
+  .ftp-logo{font-size:22px}
+  .ftp-cta{padding:11px 18px;font-size:15px;min-height:44px}
+  .ftp-pill{padding:8px 13px;font-size:14px}
+}
 @media (max-width:860px){
-  .ftp-links{display:flex;order:3;width:100%;margin:2px 0 4px;gap:0;justify-content:flex-start}
-  .ftp-links>a{display:none}
-  .ftp-dropdown{display:block}
+  .ftp-bar{gap:10px 14px;padding:10px 14px 12px;flex-wrap:wrap;min-height:0}
+  .ftp-logo{font-size:19px;gap:8px}
+  .ftp-logo svg{width:28px;height:28px}
+  .ftp-tools{margin-left:auto;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+  .ftp-pill{padding:7px 12px;font-size:13.5px}
+  .ftp-pill.units{display:none}
+  .ftp-cta{padding:9px 15px;font-size:14px;min-height:40px}
+  .ftp-links{display:flex;order:3;width:100%;margin:2px 0 0;gap:4px 20px;justify-content:flex-start;flex-wrap:wrap;align-items:center}
+  .ftp-links>a{display:inline-flex;font-size:15.5px;padding:7px 2px 9px}
+  .ftp-dropdown{display:inline-block}
+  .ftp-drop-btn{font-size:15.5px;padding:7px 2px 9px;min-height:40px}
   .ftp-drop-menu{left:0;transform:none;top:calc(100% + 8px)}
-  .ftp-pill{display:none}
-  .ftp-bar{gap:10px;padding:8px 14px;flex-wrap:wrap}
-  .ftp-logo{font-size:17px;gap:7px}
-  .ftp-logo svg{width:24px;height:24px}
-  .ftp-cta{padding:8px 13px;font-size:13.5px}
   .stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){
+  .ftp-pill.lang{display:none}
+  .ftp-logo{font-size:18px}
 }
 @media (max-width:560px){
   .guide-nav-in{flex-wrap:wrap;overflow-x:visible}
@@ -166,11 +183,11 @@ footer p{margin:0 0 6px;max-width:76ch}
 </head>
 <body>
 <header class="ftp-header"><div class="ftp-bar">
-  <a class="ftp-logo" href="https://followthepowder.com"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 22 L13 11 L17.5 17.5 L20.5 13.5 L26 22 Z" fill="#fff"/></svg> Follow the Powder</a>
+  <a class="ftp-logo" href="/"><svg width="38" height="38" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 22 L13 11 L17.5 17.5 L20.5 13.5 L26 22 Z" fill="#fff"/></svg> Follow the Powder</a>
   <nav class="ftp-links" aria-label="Follow the Powder">
-    <a href="https://followthepowder.com">Resorts</a>
-    <a href="https://followthepowder.com">What to Wear</a>
-    <a href="https://followthepowder.com">Learn</a>
+    <a href="/">Resorts</a>
+    <a href="/what-to-wear/">What to Wear</a>
+    <a href="/learn/">Learn</a>
     <div class="ftp-dropdown" id="guideDropdown">
       <button type="button" class="ftp-drop-btn" id="guideMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="guideMenu">Ski Pick Guide <span class="caret" aria-hidden="true">▾</span></button>
       <div class="ftp-drop-menu" id="guideMenu" role="menu" aria-labelledby="guideMenuBtn">
@@ -181,9 +198,9 @@ footer p{margin:0 0 6px;max-width:76ch}
     </div>
   </nav>
   <div class="ftp-tools">
-    <span class="ftp-pill">EN ▾</span>
-    <span class="ftp-pill">°F · In</span>
-    <a class="ftp-cta" href="https://followthepowder.com">Plan My Ski Day →</a>
+    <span class="ftp-pill lang">EN <span class="caret" aria-hidden="true">▾</span></span>
+    <span class="ftp-pill units">°F · In</span>
+    <a class="ftp-cta" href="/?plan=1">Plan My Ski Day →</a>
   </div>
 </div></header>
 <div class="guide-nav"><div class="wrap guide-nav-in">
