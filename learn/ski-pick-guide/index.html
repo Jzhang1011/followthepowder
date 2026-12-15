@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WQH2HB5M');</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
@@ -330,6 +337,10 @@ footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQH2HB5M"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <header class="ftp-header"><div class="ftp-bar">
   <a class="ftp-logo" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 22 L13 11 L17.5 17.5 L20.5 13.5 L26 22 Z" fill="#fff"/></svg> Follow the Powder</a>
   <nav class="ftp-links" aria-label="Follow the Powder">
@@ -341,7 +352,6 @@ footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#
       <div class="ftp-menu-panel" role="menu" aria-label="Ski Pick Guide">
         <a role="menuitem" href="#finder">Ski Finder</a>
         <a role="menuitem" href="./inventory/">Inventory</a>
-        <a role="menuitem" href="./videos/">Video</a>
       </div>
     </div>
   </nav>
@@ -547,7 +557,7 @@ footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#
       <tr><td>Powder days</td><td class="mono"><b>100–112 mm</b></td><td>Width keeps you on top instead of working through it.</td></tr>
       <tr><td>Park / twin tip</td><td class="mono"><b>85–95 mm</b></td><td>Mid-width with a twin or partial-twin tail for switch.</td></tr>
     </table>
-    <p style="margin-top:12px"><a href="#finder">← Back to the finder to get your numbers</a> · <a href="./videos/">Watch V1: the chin-to-nose rule</a></p>
+    <p style="margin-top:12px"><a href="#finder">← Back to the finder to get your numbers</a> · Watch V1: the chin-to-nose rule</p>
   </div>
 </section>
 
@@ -572,18 +582,6 @@ footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#
       <p>The five questions smart buyers ask before they pay — model year and days on snow, binding fit and GripWalk compatibility, core shots and edge damage, remount history, and the last tune — plus the spec block every listing should carry. The full checklist now lives on its own page.</p>
     </div>
     <a class="btn primary inv-link-btn" href="../5-question-checklist/">Read the 5-question checklist →</a>
-  </div>
-</section>
-
-<!-- VIDEOS LINK — the videos live on their own page -->
-<section id="videos">
-  <div class="inv-link-card">
-    <div class="inv-link-text">
-      <span class="kicker">The videos</span>
-      <h2>Ski Pick Videos</h2>
-      <p>Each video is one real buyer question, one answer, one visual proof — filmed in the garage, ski in hand. 30–60 seconds each, starting with V1: the chin-to-nose rule. Watch them all on their own page.</p>
-    </div>
-    <a class="btn primary inv-link-btn" href="./videos/">Watch the ski pick videos →</a>
   </div>
 </section>
 
@@ -703,7 +701,7 @@ $("copySpec").addEventListener("click",function(){
 
 /* ---------- FAQs ---------- */
 var FAQS=[
- {c:"sizing",q:"What length should I get for my height / weight?",a:"Ask with your stats attached — height, weight, level, where you ski. The rule: intermediate = chin to nose, advanced intermediate = nose to top of head. Zayden (6′4″, 175 lb, intermediate) was eyeing a 168 cm; for his size that was too short. See it measured in person: <a href='./videos/'>Watch V1: the chin-to-nose rule</a>.",f:"Very common",l:"Beginner–Intermediate",lb:"lvl-b"},
+ {c:"sizing",q:"What length should I get for my height / weight?",a:"Ask with your stats attached — height, weight, level, where you ski. The rule: intermediate = chin to nose, advanced intermediate = nose to top of head. Zayden (6′4″, 175 lb, intermediate) was eyeing a 168 cm; for his size that was too short. See it measured in person: Watch V1: the chin-to-nose rule.",f:"Very common",l:"Beginner–Intermediate",lb:"lvl-b"},
  {c:"sizing",q:"What size boots are the bindings set up for?",a:"Either a mounted BSL range in mm, or the best answer in used skis: “Demo binding — fits any boot size.” Beginners ask in mondo (size 26); intermediate+ buyers quote BSL in millimetres (e.g. 304 mm).",f:"Very common",l:"Neutral–Intermediate",lb:""},
  {c:"sizing",q:"What is the waist width / size underfoot?",a:"Stated in mm on the ski. It decides terrain fit: 80–90 mm East Coast groomers, 90–100 mm out West, 100+ for powder.",f:"Occasional",l:"Intermediate",lb:""},
  {c:"sizing",q:"Are these adult skis or juniors / kids skis?",a:"Some pairs are “for juniors and lightweight adults” — wood core, full sidewalls. Almost always asked by a parent; the real sizing inputs are the child's weight and the runs they ski.",f:"Occasional",l:"Beginner (parent)",lb:"lvl-b"},
@@ -712,10 +710,10 @@ var FAQS=[
  {c:"condition",q:"Any core shots, edge damage, delamination, or repairs?",a:"Expect a direct yes/no per item: “No core shots, edge damage or base repair. Only superficial surface scratches.” This is the strongest single advanced-buyer tell — beginners never use these words.",f:"Occasional, high-value",l:"Advanced",lb:"lvl-a"},
  {c:"condition",q:"Can you send a close-up of that scratch / gouge?",a:"Good sellers send close-ups and separate cosmetic from structural: top-sheet chips are cosmetic; p-tex fills shallow base scratches. Note: condition questions often turn into price negotiations — Zhong's scratch inspection became a $200 offer on a $270 pair.",f:"Common",l:"Intermediate–Advanced",lb:"lvl-a"},
  {c:"condition",q:"When were they last tuned / waxed? Do they need a tune?",a:"Two versions of this question: “Do I need to wax before I ski?” (beginner) vs “When last tuned, days since?” (intermediate+). A typical good answer: “Edges still sharp, base very good — just set the bindings and wax.”",f:"Common",l:"Beginner–Intermediate",lb:"lvl-b"},
- {c:"bindings",q:"Are these demo bindings? Will they fit my boots?",a:"The #1 compatibility question. Demo bindings slide to fit any adult boot — lift the tab, slide the heel, lock. Fixed bindings are drilled for one BSL and may need a shop remount. Sole type matters just as much: <a href='./videos/'>GripWalk vs alpine — will my boots click in?</a>",f:"Very common",l:"Beginner–Intermediate",lb:"lvl-b"},
+ {c:"bindings",q:"Are these demo bindings? Will they fit my boots?",a:"The #1 compatibility question. Demo bindings slide to fit any adult boot — lift the tab, slide the heel, lock. Fixed bindings are drilled for one BSL and may need a shop remount. Sole type matters just as much: GripWalk vs alpine — will my boots click in?",f:"Very common",l:"Beginner–Intermediate",lb:"lvl-b"},
  {c:"bindings",q:"What's the exact binding model and BSL range?",a:"Given in mm — e.g. demo fitting BSL 259–386, or a fixed range like 320–352. Quoting your own BSL in mm is a strong intermediate+ signal.",f:"Common",l:"Intermediate–Advanced",lb:"lvl-a"},
  {c:"bindings",q:"Have they been remounted / how many times drilled?",a:"“Original mount” is the best answer; “mounted once before, holes plugged by the ski shop” is fine and honest. A ski can only be drilled so many times — this is the second-strongest advanced tell.",f:"Common",l:"Advanced",lb:"lvl-a"},
- {c:"bindings",q:"Are the bindings GripWalk compatible?",a:"Most demo bindings fit both alpine and GripWalk soles; some older fixed bindings are alpine-only (“Only fit alpine sole, not GripWalk” — Look NX 9). Classic case: Stephen bought GripWalk boots, the boot shop asked questions he couldn't answer, and he came back to the seller. Check your own soles first: <a href='./videos/'>GripWalk vs alpine — will my boots click in?</a>",f:"Common",l:"Intermediate",lb:""},
+ {c:"bindings",q:"Are the bindings GripWalk compatible?",a:"Most demo bindings fit both alpine and GripWalk soles; some older fixed bindings are alpine-only (“Only fit alpine sole, not GripWalk” — Look NX 9). Classic case: Stephen bought GripWalk boots, the boot shop asked questions he couldn't answer, and he came back to the seller. Check your own soles first: GripWalk vs alpine — will my boots click in?",f:"Common",l:"Intermediate",lb:""},
  {c:"bindings",q:"What year are the bindings — still indemnified?",a:"The most expert question in the whole sample — exactly one buyer asked it. If a seller can't answer, they should say so plainly rather than guess. Treat anyone who asks it as an expert.",f:"Rare",l:"Advanced, top tier",lb:"lvl-a"},
  {c:"bindings",q:"Can I buy without bindings, or swap bindings?",a:"Per-pair: swaps depend on hole-pattern compatibility. One real example: a swap to Tyrolia Attack 11 for $30 extra, same binding holes.",f:"Occasional",l:"Intermediate–Advanced",lb:"lvl-a"},
  {c:"terrain",q:"Is this good for a beginner / a first non-rental set?",a:"Buyers usually describe the skier instead of asking the label (“for my girlfriend's first set… forgiving but performs if you push it”). A good seller recommends — and corrects mismatches, even against the pair you asked about.",f:"Common (as a theme)",l:"Beginner",lb:"lvl-b"},
