@@ -25,6 +25,19 @@
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
   <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../css/ski.css?v=9375fa4715" />
+<style>
+.spg-dd{position:relative;display:flex}
+.spg-dd::before{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
+.spg-btn{color:var(--on-night-mut);background:transparent;border:0;font:inherit;font-size:14px;font-weight:600;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.spg-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.spg-btn .spg-caret{font-size:10px;opacity:.8}
+.spg-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);z-index:40;min-width:170px;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(20,40,63,.22);padding:6px;display:none}
+.spg-menu a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;padding:9px 12px;border-radius:10px}
+.spg-menu a:hover{background:var(--glacier)}
+.spg-dd.open .spg-menu,.spg-dd:hover .spg-menu,.spg-dd:focus-within .spg-menu{display:block}
+.spg-dd.no-hover .spg-menu{display:none}
+.mnav .mnav-spg{padding-left:24px;font-size:13.5px}
+</style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -36,9 +49,17 @@
       <a class="brand" href="/"><img class="logo" src="../img/logo.svg" width="32" height="32" alt="" aria-hidden="true"><b data-i18n="title">Follow the Powder</b></a>
       <nav class="mainnav" id="mainnav" aria-label="Follow the Powder">
         <a href="/" data-i18n="nav_resorts">Resorts</a>
-        <a href="/what-to-wear/" data-i18n="nav_wear">What to Wear</a>
+        <a href="/what-to-wear/" data-i18n="nav_wear" aria-current="page">What to Wear</a>
         <a href="/learn/" data-i18n="nav_learn">Learn</a>
-      </nav>
+      <div class="spg-dd">
+          <button class="spg-btn" type="button" aria-haspopup="true" aria-expanded="false">Ski Pick Guide <span class="spg-caret" aria-hidden="true">▾</span></button>
+          <div class="spg-menu" role="menu">
+            <a href="/learn/ski-pick-guide/#finder" role="menuitem">Ski Finder</a>
+            <a href="/learn/ski-pick-guide/inventory/" role="menuitem">Inventory</a>
+            <a href="/learn/ski-pick-guide/videos/" role="menuitem">Video</a>
+          </div>
+        </div>
+        </nav>
       <div class="toggles">
         <div class="lang-dd">
           <button class="pill" type="button" data-lang-toggle aria-label="Language" aria-haspopup="true" aria-expanded="false">EN</button>
@@ -57,6 +78,9 @@
       <a href="/" data-i18n="nav_resorts">Resorts</a>
       <a href="/what-to-wear/" data-i18n="nav_wear">What to Wear</a>
       <a href="/learn/" data-i18n="nav_learn">Learn</a>
+      <a class="mnav-spg" href="/learn/ski-pick-guide/#finder">Ski Finder</a>
+      <a class="mnav-spg" href="/learn/ski-pick-guide/inventory/">Inventory</a>
+      <a class="mnav-spg" href="/learn/ski-pick-guide/videos/">Video</a>
       <a href="/?plan=1" class="mnav-cta"><span data-i18n="nav_plan">Plan My Ski Day</span> →</a>
       <div class="mnav-toggles">
         <button class="pill" type="button" data-units-toggle data-units-label aria-label="Units">°F</button>
@@ -118,5 +142,8 @@
   </div>
 
   <script type="module" src="../js/wear-page.js?v=9375fa4715"></script>
+<script>
+(function(){var dds=document.querySelectorAll('.spg-dd');dds.forEach(function(dd){var b=dd.querySelector('.spg-btn');b.addEventListener('click',function(e){e.stopPropagation();var was=dd.classList.contains('open');document.querySelectorAll('.spg-dd.open').forEach(function(x){x.classList.remove('open')});if(!was){dd.classList.add('open');dd.classList.remove('no-hover');b.setAttribute('aria-expanded','true')}else{b.setAttribute('aria-expanded','false')}});dd.querySelectorAll('.spg-menu a').forEach(function(a){a.addEventListener('click',function(){dd.classList.add('no-hover');dd.classList.remove('open');b.blur()})});dd.addEventListener('mouseleave',function(){dd.classList.remove('no-hover')})});document.addEventListener('click',function(e){if(!e.target.closest('.spg-dd')){document.querySelectorAll('.spg-dd.open').forEach(function(x){x.classList.remove('open')})}});})();
+</script>
 </body>
 </html>
