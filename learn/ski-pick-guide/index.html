@@ -164,12 +164,6 @@ select,input[type=number],input[type=text],input[type=search]{width:100%;min-hei
 .marks{flex:1;font-size:14px}
 .marks div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px dashed var(--line)}
 .marks div:first-child{border-top:none}
-/* scorer */
-.scorer-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start}
-.score-out{min-height:180px}
-.level-badge{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;background:var(--blue-soft);color:var(--blue)}
-.level-badge.beginner{background:var(--good-soft);color:var(--good)}
-.level-badge.advanced{background:var(--amber-soft);color:var(--amber)}
 /* checklist / spec */
 .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 .five{list-style:none;counter-reset:five;margin:0;padding:0}
@@ -222,7 +216,7 @@ select,input[type=number],input[type=text],input[type=search]{width:100%;min-hei
 @media (prefers-color-scheme: dark){ .faq-item summary .plus{color:var(--blue)} }
 .faq-item[open ] summary .plus{transform:rotate(45deg)}
 .faq-body{padding:0 18px 18px;color:var(--muted)}
-.faq-body .yan{color:var(--ink)}
+.faq-body .faq-ans{color:var(--ink)}
 .faq-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .pill{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--surface2);color:var(--muted)}
 .pill.freq{background:var(--amber-soft);color:var(--amber)}
@@ -253,7 +247,7 @@ footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#
   .ftp-logo{font-size:17px;gap:7px}
   .ftp-logo svg{width:24px;height:24px}
   .ftp-cta{padding:8px 13px;font-size:13.5px}
-  .hero-grid,.finder,.scorer-grid,.check-grid,.video-feature,.vgrid,.clips{grid-template-columns:1fr}
+  .hero-grid,.finder,.check-grid,.video-feature,.vgrid,.clips{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
   .result{position:static}
   .hero-tabs{border-radius:20px;width:auto}
@@ -349,7 +343,7 @@ footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#
   </div>
 </div></header>
 <div class="guide-nav"><div class="wrap guide-nav-in">
-  <a href="#finder" class="first">Ski finder</a><a href="#how-to-find">How to find the right ski</a><a href="#rent-to-own">Renting → owning</a><a href="#buyer-type">Buyer type</a><a href="#checklist">5-question checklist</a><a href="#videos">Videos</a><a href="#faqs">FAQs</a><a href="#alert">My-size alert note</a>
+  <a href="#finder" class="first">Ski finder</a><a href="#how-to-find">How to find the right ski</a><a href="#rent-to-own">Renting → owning</a><a href="#checklist">5-question checklist</a><a href="#videos">Videos</a><a href="#faqs">FAQs</a><a href="#alert">My-size alert note</a>
 </div></div>
 
 <header class="hero">
@@ -394,7 +388,7 @@ footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#
 <section id="finder" style="padding-top:12px">
   <div class="sec-head">
     <h2>The ski finder</h2>
-    <p>Four things decide the pick: your body, your level, where you ski, and your boots. Answer like you'd answer a seller — the recommendation uses the same rules Yan gives buyers in chat.</p>
+    <p>Four things decide the pick: your body, your level, where you ski, and your boots. Answer like you'd answer a seller — the recommendation uses the same rules the seller gives buyers in chat.</p>
   </div>
   <div class="finder">
     <div class="panel finder-main">
@@ -562,29 +556,8 @@ footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#
     <article class="rent-card"><h3>What else do I need besides skis?</h3><p>Poles (sized to you), a helmet, and a way to carry and store the skis dry. Budget for a <b>shop binding check / release test</b> before your first day on a used pair — that's a safety check, not an upsell. Goggles and clothing are covered in Follow the Powder's What to Wear guides.</p></article>
     <article class="rent-card"><h3>Do I need to wax or tune them before I ski?</h3><p>Ask the seller when they were last tuned. <b>Sharp edges + a waxed base = ski this weekend.</b> A dry, white-looking base or rusty edges means budget a wax / tune first. “Do I need to wax before I ski?” was one of the most beginner-coded questions in the whole library — it's a good question to ask.</p></article>
     <article class="rent-card"><h3>What about buying for a kid who'll outgrow them?</h3><p>Size by <b>weight and the runs they ski</b> (greens / blues / blacks), not by age alone. Don't overspend on a pair they'll outgrow in a season — that's exactly where used skis beat both rentals and new. When they outgrow them, that pair becomes next season's trade-in / resale.</p></article>
-    <article class="rent-card"><h3>How do I judge condition if I've only rented?</h3><p>Use the same five questions as experienced buyers: year + days on snow, binding &amp; BSL range, core shots / edge damage, mount count, last tune. They're laid out in the <a href="#checklist">5-question checklist</a> — copy them into any seller message, including Yan's.</p></article>
+    <article class="rent-card"><h3>How do I judge condition if I've only rented?</h3><p>Use the same five questions as experienced buyers: year + days on snow, binding &amp; BSL range, core shots / edge damage, mount count, last tune. They're laid out in the <a href="#checklist">5-question checklist</a> — copy them into any seller message.</p></article>
     <article class="rent-card"><h3>I'm not ready yet — what should I do?</h3><p>Run the <a href="#finder">finder</a> to get your spec, then leave a <a href="#alert">my-size alert note</a> with your length, waist, level and budget. When a pair in your spec comes in, you're first to hear — no need to watch listings every day.</p></article>
-  </div>
-</section>
-
-<!-- BUYER TYPE -->
-<section id="buyer-type">
-  <div class="sec-head">
-    <h2>What kind of buyer are you?</h2>
-    <p>From the library: your level shows in <em>which</em> questions you ask, not how many. Tap the questions you'd actually send a seller — this is the same 10-second scoring rule used to sort real buyer questions.</p>
-  </div>
-  <div class="scorer-grid">
-    <div class="panel">
-      <h3>Questions I'd ask</h3>
-      <div class="field"><div class="chips" id="signalChips"></div></div>
-      <p class="hint">Availability, price, shipping and pickup questions score zero — everyone asks them, they say nothing about level.</p>
-    </div>
-    <div class="panel score-out" aria-live="polite">
-      <h3>Your read</h3>
-      <p><span class="level-badge" id="scoreBadge">Logistics-only so far</span></p>
-      <p id="scoreText" style="color:var(--muted)">Tap a few questions. Two or more advanced signals = advanced buyer. Beginner signals only = beginner — and that's fine, it just means you should get the simple path, not the spec sheet.</p>
-      <p id="scoreAdvice" style="font-weight:600"></p>
-    </div>
   </div>
 </section>
 
@@ -592,12 +565,12 @@ footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#
 <section id="checklist">
   <div class="sec-head">
     <h2>The 5 questions smart buyers ask</h2>
-    <p>One buyer — Charlie, asking about a Kendo 88 — sent the best first message in the whole sample. Every question was the right one. Ask these of any used-ski seller. Including Yan.</p>
+    <p>One buyer — Charlie, asking about a Kendo 88 — sent the best first message in the whole sample. Every question was the right one. Ask these of any used-ski seller.</p>
   </div>
   <div class="check-grid">
     <div class="panel">
       <ol class="five">
-        <li><div class="n">1</div><div><b>What year — and how many days on snow?</b><p>Year alone means little. A 2024 ski with 3 days is a different ski from a 2024 with 60 days.</p><div class="ans">Yan on Charlie's pair: “2024 — 2–3 days since last tune, base and edges excellent.”</div></div></li>
+        <li><div class="n">1</div><div><b>What year — and how many days on snow?</b><p>Year alone means little. A 2024 ski with 3 days is a different ski from a 2024 with 60 days.</p><div class="ans">On Charlie's pair: “2024 — 2–3 days since last tune, base and edges excellent.”</div></div></li>
         <li><div class="n">2</div><div><b>What binding, is it GripWalk compatible, and what boot sizes does it fit?</b><p>Ask for the BSL range in mm, and whether it's a demo binding (fits any boot) or fixed (drilled for one).</p><div class="ans">“Demo binding will fit BSL 259–386. Yes for GW.”</div></div></li>
         <li><div class="n">3</div><div><b>Any core shots, edge damage, delamination, or repairs?</b><p>The strongest advanced-buyer question there is. A straight yes/no per item is the answer you want.</p><div class="ans">“No core shots, edge damage or base repair. Only superficial surface scratches.”</div></div></li>
         <li><div class="n">4</div><div><b>Has it ever been remounted?</b><p>A ski can only be drilled so many times. Original mount is best; one plugged remount is fine; 3+ sets of holes, walk away.</p><div class="ans">“Original mount” — or honestly: “Mounted once before, holes plugged by the ski shop.”</div></div></li>
@@ -707,7 +680,7 @@ Base &amp; edges:             core shots? edge damage? repairs?</div>
       <ol class="shots">
         <li><b>Format:</b> The checklist ticks off on screen as each question gets answered, ski in hand.</li>
         <li><b>The answers, on that pair:</b> 2024 · demo, BSL 259–386, GripWalk yes · no damage · no remount · tuned 2–3 days ago.</li>
-        <li><b>Close:</b> “Ask these five of any used-ski seller. Including me.”</li>
+        <li><b>Close:</b> “Ask these five of any used-ski seller.”</li>
       </ol>
       <div class="tagrow"><span class="tag pin">Pin this one — the anchor video</span></div>
     </article>
@@ -741,7 +714,7 @@ Base &amp; edges:             core shots? edge damage? repairs?</div>
 <section id="faqs">
   <div class="sec-head">
     <h2>The FAQ library</h2>
-    <p>The top questions from real buyers, with the answer Yan actually gives. Frequencies are tiers — “very common” means it showed up again and again.</p>
+    <p>The top questions from real buyers, with the answers that settle them. Frequencies are tiers — “very common” means it showed up again and again.</p>
   </div>
   <div class="faq-tools">
     <div class="searchbox"><input type="search" id="faqSearch" placeholder="Search FAQs — try “remount”, “GripWalk”, “ship”, “kid”…" aria-label="Search FAQs"></div>
@@ -763,7 +736,7 @@ Base &amp; edges:             core shots? edge damage? repairs?</div>
 <section id="alert">
   <div class="sec-head">
     <h2>Not ready to buy? Leave a my-size alert note</h2>
-    <p>Pairs turn over fast, and the buyers who discuss 3–5 pairs before buying are the most serious ones. Build your note here, copy it, and send it to Yan — when a pair in your spec comes in, he knows exactly who to message first.</p>
+    <p>Pairs turn over fast, and the buyers who discuss 3–5 pairs before buying are the most serious ones. Build your note here, copy it, and send it to the seller — when a pair in your spec comes in, the seller knows exactly who to message first.</p>
   </div>
   <div class="check-grid">
     <div class="panel">
@@ -782,7 +755,7 @@ Base &amp; edges:             core shots? edge damage? repairs?</div>
       <div class="toast" id="noteToast" role="status"></div>
       <div class="panel" style="margin-top:14px">
         <h3 style="font-size:22px">For parents</h3>
-        <p style="color:var(--muted);margin:0">Kids outgrow skis mid-season. In your note, give your child's <b style="color:var(--ink)">weight and the runs they ski</b> (greens / blues / blacks) rather than just age — that's what decides flex and length, and it's what Yan will ask anyway.</p>
+        <p style="color:var(--muted);margin:0">Kids outgrow skis mid-season. In your note, give your child's <b style="color:var(--ink)">weight and the runs they ski</b> (greens / blues / blacks) rather than just age — that's what decides flex and length, and it's what the seller will ask anyway.</p>
       </div>
     </div>
   </div>
@@ -792,7 +765,7 @@ Base &amp; edges:             core shots? edge damage? repairs?</div>
 
 <footer><div class="wrap">
   <div class="fbrand">Follow the Powder — Ski Pick Guide</div>
-  <p><b>Ski Pick Guide</b> · A Follow the Powder Learn guide · McLean, VA · Built Dec 14, 2026 from Yan's Ski Buyer FAQ Library, based on real buyer questions. Buyer examples use first name + ski model only. Frequencies are tiers, not exact counts.</p>
+  <p><b>Ski Pick Guide</b> · A Follow the Powder Learn guide · McLean, VA · Built Dec 14, 2026 from the Ski Buyer FAQ Library, based on real buyer questions. Buyer examples use first name + ski model only. Frequencies are tiers, not exact counts.</p>
   <p>This guide recommends specs, not specific pairs. Have binding release settings checked by a ski shop before you ski a used pair. For today's conditions, resorts and what to wear, head back to <a href="https://followthepowder.com" style="color:#fff;text-decoration:underline">followthepowder.com</a>.</p>
 </div></footer>
 
@@ -884,30 +857,6 @@ $("dlBlock").addEventListener("click",function(){
   var blob=new Blob([$("specBlock").textContent],{type:"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ski-listing-spec-block.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("blockToast","Downloaded ski-listing-spec-block.txt");
 });
 
-/* ---------- buyer-type scorer ---------- */
-var SIGNALS=[
- {t:"“What length for my height / weight?”",pts:"b"},{t:"“Is this good for a beginner / first set?”",pts:"b"},{t:"“Do I need to wax before I ski?”",pts:"b"},{t:"Buying for my kid, no stats yet",pts:"b"},{t:"“Do you have poles / boots to go with it?”",pts:"b"},
- {t:"Gives BSL in mm (e.g. 304 mm)",pts:"i"},{t:"“How many days on snow?”",pts:"i"},{t:"“When was it last tuned?”",pts:"i"},{t:"Asks waist width",pts:"i"},{t:"Names terrain: trees, moguls, groomers",pts:"i"},{t:"“Not too demanding for me?”",pts:"i"},
- {t:"“Any core shots / delamination?”",pts:"a"},{t:"Mount / remount history & hole count",pts:"a"},{t:"Rocker / camber profile",pts:"a"},{t:"Mount point / recommended line",pts:"a"},{t:"“Still on the indemnified list?”",pts:"a"}
-];
-var sigWrap=$("signalChips"); var picked={};
-SIGNALS.forEach(function(s,idx){
-  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s.t;b.setAttribute("aria-pressed","false");
-  b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")==="true";b.setAttribute("aria-pressed",on?"false":"true");picked[idx]=!on;score()});
-  sigWrap.appendChild(b);
-});
-function score(){
-  var a=0,i=0,bn=0; Object.keys(picked).forEach(function(k){if(!picked[k])return;var p=SIGNALS[k].pts;if(p==="a")a+=2;else if(p==="i")i+=1;else bn+=1});
-  var badge=$("scoreBadge"),txt=$("scoreText"),adv=$("scoreAdvice");
-  badge.className="level-badge";
-  if(a>=2){badge.textContent="Advanced buyer";badge.classList.add("advanced");txt.textContent="Two or more advanced signals. You inspect skis the way Charlie and Andrew did — with a checklist. Sellers should answer you fast and completely; if one won't, move on.";adv.textContent="Your path: the full 5-question checklist, plus mount point and base close-ups."}
-  else if(i>=2){badge.textContent="Intermediate buyer";txt.textContent="You give specs (BSL, days, terrain) instead of asking for them. You know what fits — you're comparing pairs, not learning the basics.";adv.textContent="Your path: finder spec + demo-vs-fixed + last tune."}
-  else if(bn>=1){badge.textContent="Beginner buyer";badge.classList.add("beginner");txt.textContent="Beginner signals only — and that's the most common profile in the chats. You don't need spec vocabulary; you need the right length, a forgiving ski, and a seller who'll steer you off the wrong pair.";adv.textContent="Your path: run the finder, watch V1 and V7, ask the wax question without embarrassment."}
-  else if(i===1){badge.textContent="Leaning intermediate";txt.textContent="One intermediate signal so far. Add a second — days on snow, waist, terrain — and a seller can pin your level in one message.";adv.textContent=""}
-  else{badge.textContent="Logistics-only so far";txt.textContent="Availability, price and pickup say nothing about level. If you move toward a recommendation, a good seller will ask height, weight and where you ski.";adv.textContent=""}
-}
-score();
-
 /* ---------- FAQs ---------- */
 var FAQS=[
  {c:"sizing",q:"What length should I get for my height / weight?",a:"Ask with your stats attached — height, weight, level, where you ski. The rule: intermediate = chin to nose, advanced intermediate = nose to top of head. Zayden (6′4″, 175 lb, intermediate) was eyeing a 168 cm; for his size that was too short.",f:"Very common",l:"Beginner–Intermediate",lb:"lvl-b"},
@@ -948,7 +897,7 @@ function renderFaqs(){
     return okCat&&okTerm;
   }).map(function(f){
     shown++;
-    return '<details class="faq-item"><summary>'+f.q+'<span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><p class="yan">'+f.a+'</p><div class="faq-meta"><span class="pill freq">'+f.f+'</span><span class="pill '+(f.lb||"")+'">Signal: '+f.l+'</span></div></div></details>';
+    return '<details class="faq-item"><summary>'+f.q+'<span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><p class="faq-ans">'+f.a+'</p><div class="faq-meta"><span class="pill freq">'+f.f+'</span><span class="pill '+(f.lb||"")+'">Signal: '+f.l+'</span></div></div></details>';
   }).join("");
   $("faqEmpty").style.display=shown?"none":"block";
 }
@@ -964,7 +913,7 @@ renderFaqs();
 $("buildNote").addEventListener("click",function(){
   if(!lastSpec) calculate(false);
   var s=lastSpec, name=($("aName").value||"").trim(), bud=($("aBudget").value||"").trim(), when=($("aWhen").value||"").trim();
-  var lines=["Hi Yan — my-size alert note from the Ski Pick Guide:"];
+  var lines=["Hi there — my-size alert note from the Ski Pick Guide:"];
   if(name) lines.push("Name: "+name);
   lines.push("Skier: "+s.ht+", "+s.wt+" · Level: "+s.level+" · Mostly: "+s.terrain);
   lines.push("Looking for: "+s.len+", "+s.waist+" waist"+(s.mondo?" · Boot: "+s.mondo:""));
@@ -976,7 +925,7 @@ $("buildNote").addEventListener("click",function(){
 });
 $("copyNote").addEventListener("click",function(){
   var t=$("noteOut").textContent;
-  if(t.indexOf("Hi Yan")!==0){toast("noteToast","Build your note first, then copy it.");return}
+  if(t.indexOf("Hi there")!==0){toast("noteToast","Build your note first, then copy it.");return}
   copyText(t,"noteToast");
 });
 
