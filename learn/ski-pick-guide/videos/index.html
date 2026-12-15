@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Ski Pick Videos | Follow the Powder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ee; --surface:#ffffff; --surface2:#f1ece1; --ink:#16283a; --muted:#66788a; --line:#e4ddcd;
+  --navy:#0e1e2e; --navy2:#1a344d; --blue:#245a8a; --blue-soft:#e3edf5;
+  --good:#1e6b34; --good-soft:#e0efe1; --amber:#8a5f10; --amber-soft:#f6ecd2; --radius:18px; --bottom-padding:0px;
+  --shadow:0 1px 3px rgba(18,35,52,.07),0 8px 24px rgba(18,35,52,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1620; --surface:#142433; --surface2:#1b3045; --ink:#ecf1f5; --muted:#9db0bf; --line:#2a415a; --blue:#8fc0e8; --blue-soft:#1b3347; --good:#7cc98f; --good-soft:#173528; --amber:#e8bc55; --amber-soft:#3a3013; --shadow:none; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;line-height:1.12;margin:0;font-weight:700}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+/* ---- Follow the Powder site header ---- */
+.ftp-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50}
+.ftp-bar{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:28px;min-height:58px}
+.ftp-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:21px;white-space:nowrap}
+.ftp-logo svg{flex:0 0 auto}
+.ftp-links{display:flex;gap:26px;margin:0 auto;align-items:center}
+.ftp-links a{color:#b9c7d4;text-decoration:none;font-size:15px;font-weight:500;padding:6px 2px;white-space:nowrap}
+.ftp-links a:hover{color:#fff}
+.ftp-tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.ftp-pill{border:1px solid rgba(255,255,255,.35);color:#e8eef3;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.ftp-cta{background:#fff;color:var(--navy)!important;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
+/* Ski Pick Guide dropdown in the top nav */
+.ftp-dropdown{position:relative;display:inline-block}
+.ftp-drop-btn{background:none;border:none;color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:6px 2px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid #fff;min-height:32px}
+.ftp-drop-btn .caret{font-size:11px;line-height:1;opacity:.85;transition:transform .15s ease}
+.ftp-dropdown:hover .ftp-drop-btn .caret,.ftp-dropdown:focus-within .ftp-drop-btn .caret,.ftp-dropdown.open .ftp-drop-btn .caret{transform:rotate(180deg)}
+.ftp-drop-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);min-width:200px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 44px rgba(6,18,30,.28),0 2px 8px rgba(6,18,30,.14);padding:6px;display:none;z-index:80;border:1px solid rgba(14,30,46,.08)}
+.ftp-drop-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.ftp-dropdown:hover .ftp-drop-menu,.ftp-dropdown:focus-within .ftp-drop-menu,.ftp-dropdown.open .ftp-drop-menu{display:block}
+.ftp-dropdown.no-hover .ftp-drop-menu{display:none}
+.ftp-drop-menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--ink)!important;font-size:15px;font-weight:600;padding:11px 12px;border-radius:9px;border-bottom:none!important;text-decoration:none;white-space:nowrap}
+.ftp-drop-menu a:hover{background:var(--surface2);color:var(--ink)!important}
+.ftp-drop-menu a.current{background:var(--blue-soft);font-weight:700}
+.ftp-drop-menu a.current::after{content:"Current";font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);background:#fff;border:1px solid var(--line);padding:2px 7px;border-radius:999px}
+@media (prefers-color-scheme: dark){ .ftp-drop-menu{background:#fff;color:#16283a} .ftp-drop-menu a{color:#16283a!important} .ftp-drop-menu a:hover{background:#f1ece1} .ftp-drop-menu a.current{background:#e3edf5} }
+/* guide sub-nav: pill tab bar */
+.guide-nav{background:var(--bg);border-bottom:1px solid var(--line)}
+.guide-nav-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:7px 0}
+.guide-nav-in::-webkit-scrollbar{display:none}
+.guide-nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;padding:7px 14px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+.guide-nav a:hover{background:var(--surface2)}
+.guide-nav a.first{background:var(--navy);color:#fff}
+/* hero */
+.hero{position:relative;color:#fff;background:var(--navy)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,38,.58),rgba(10,24,38,.74))}
+.hero-in{position:relative;padding:22px 0 24px}
+.crumb{font-size:13px;font-weight:600;letter-spacing:.04em;color:#c8d6e2;margin-bottom:9px}
+.crumb a{color:#c8d6e2;text-decoration:none}
+.crumb a:hover{color:#fff;text-decoration:underline}
+.hero h1{font-size:clamp(32px,4.4vw,46px);font-weight:800;max-width:24ch;color:#fff}
+.lede{font-size:16.5px;color:#d7e2ec;max-width:74ch;margin:10px 0 14px}
+.lede strong{color:#fff}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:15.5px;text-decoration:none;cursor:pointer;font-family:inherit;box-shadow:var(--shadow)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.on-dark{background:#fff;border-color:#fff;color:var(--navy);box-shadow:none}
+.btn.ghost-dark{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45);color:#fff;box-shadow:none;backdrop-filter:blur(4px)}
+.btn:active{transform:translateY(1px)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 4px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{font-family:"Source Serif 4",Georgia,serif;font-size:30px;display:block;line-height:1}
+.stat span{color:var(--muted);font-size:13.5px}
+/* sections */
+section{padding:32px 0 8px}
+.sec-head{max-width:760px;margin-bottom:16px}
+.sec-head h2{font-size:clamp(28px,4vw,38px)}
+.sec-head p{color:var(--muted);font-size:16.5px;margin:8px 0 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+/* format strip */
+.format-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.format-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.format-card .n{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.format-card h3{font-size:18.5px;margin-bottom:4px}
+.format-card p{margin:0;color:var(--muted);font-size:14px}
+/* featured V1 */
+.feature{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+.feature-frame{max-width:300px;margin:0 auto;width:100%}
+.feature-frame video{width:100%;height:auto;display:block;border-radius:16px;background:#0a141f;aspect-ratio:9/16}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--amber-soft);color:var(--amber);letter-spacing:.02em}
+.badge.ready{background:var(--good-soft);color:var(--good)}
+.badge.concept{background:var(--blue-soft);color:var(--blue)}
+.badge.pin{background:var(--navy);color:#fff}
+.feature h3{font-size:30px;margin:10px 0 6px}
+.meta-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.pill{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.quote{background:var(--surface2);border-radius:10px;padding:11px 13px;font-size:15px;margin:10px 0}
+.quote span{color:var(--muted)}
+.feature p{color:var(--muted);font-size:15px}
+.feature p b{color:var(--ink)}
+.draft-note{background:var(--amber-soft);color:var(--amber);border-radius:10px;padding:11px 13px;font-size:14.5px;margin-top:14px}
+.draft-note b{color:inherit}
+/* filter chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.chip{min-height:40px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:14.5px;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.lib-count{font-size:15px;color:var(--muted);margin:0 2px 12px}
+.lib-count b{color:var(--ink)}
+/* library divider */
+.lib-divider{grid-column:1 / -1;padding:10px 2px 0}
+.lib-divider h3{font-size:26px}
+.lib-divider p{color:var(--muted);font-size:15px;margin:6px 0 0;max-width:72ch}
+/* video cards */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.vcard.wide{grid-column:1 / -1}
+.vcard-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vnum{font-family:"JetBrains Mono",monospace;color:var(--blue);font-weight:700;font-size:13px;margin-right:2px}
+.vcard h3{font-size:24px;margin:8px 0 4px}
+.vcard .hook{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:16.5px;color:var(--ink);margin:6px 0 2px}
+.vcard p{color:var(--muted);font-size:14.5px}
+.vcard p b{color:var(--ink)}
+.vlabel{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.script{background:var(--surface2);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.6}
+.script p{margin:0 0 9px;color:var(--ink)}
+.script p:last-child{margin-bottom:0}
+.shots{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:14.5px}
+.shots li{margin:5px 0}
+.shots b{color:var(--ink)}
+.onscreen{display:flex;flex-wrap:wrap;gap:6px}
+.onscreen .tag{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
+.caption-line{font-size:14.5px;color:var(--muted);margin:4px 0 0}
+.caption-line b{color:var(--ink)}
+.vcard-photo{border-radius:12px;overflow:hidden;margin-top:14px}
+.vcard-photo img{width:100%;height:210px;object-fit:cover}
+.vcard-photo figcaption{font-size:13px;color:var(--muted);padding:7px 2px 0}
+/* filming notes */
+.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.order-list{list-style:none;margin:0;padding:0;counter-reset:ord}
+.order-list li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.order-list li:first-child{border-top:none;padding-top:2px}
+.order-list .ov{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--blue);flex:0 0 42px}
+.order-list span{color:var(--muted)}
+.order-list b{color:var(--ink)}
+.rules{list-style:none;margin:0;padding:0}
+.rules li{padding:10px 0 10px 30px;position:relative;border-top:1px dashed var(--line);font-size:15px;color:var(--muted)}
+.rules li:first-child{border-top:none;padding-top:2px}
+.rules li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:5px;border:2px solid var(--navy)}
+@media (prefers-color-scheme: dark){ .rules li::before{border-color:var(--blue)} }
+.rules li b{display:block;color:var(--ink)}
+/* cross links */
+.link-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.link-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);display:block}
+.link-card .k{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.link-card h3{font-size:22px;margin:5px 0 5px}
+.link-card p{margin:0;color:var(--muted);font-size:14.5px}
+.link-card .go{margin-top:10px;font-weight:700;font-size:14.5px;color:var(--blue)}
+/* footer */
+footer{margin-top:48px;background:var(--navy);color:#b9c7d4;padding:30px 0 38px;font-size:14px}
+footer b{color:#fff}
+footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#fff;font-weight:700;margin-bottom:8px}
+footer p{margin:0 0 6px;max-width:76ch}
+footer a{color:#fff}
+@media (max-width:860px){
+  .ftp-links{display:flex;order:3;width:100%;margin:2px 0 4px;gap:0;justify-content:flex-start}
+  .ftp-links>a{display:none}
+  .ftp-dropdown{display:block}
+  .ftp-drop-menu{left:0;transform:none;top:calc(100% + 8px)}
+  .ftp-pill{display:none}
+  .ftp-bar{gap:10px;padding:8px 14px;flex-wrap:wrap}
+  .ftp-logo{font-size:17px;gap:7px}
+  .ftp-logo svg{width:24px;height:24px}
+  .ftp-cta{padding:8px 13px;font-size:13.5px}
+  .stats{grid-template-columns:1fr 1fr}
+  .format-grid{grid-template-columns:1fr 1fr}
+  .feature,.vgrid,.notes-grid,.link-grid{grid-template-columns:1fr}
+  .feature-frame{max-width:280px}
+}
+@media (max-width:560px){
+  .format-grid{grid-template-columns:1fr}
+  .hero-in{padding:16px 0 18px}
+  .crumb{display:none}
+}
+</style>
+</head>
+<body>
+<header class="ftp-header"><div class="ftp-bar">
+  <a class="ftp-logo" href="https://followthepowder.com"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 22 L13 11 L17.5 17.5 L20.5 13.5 L26 22 Z" fill="#fff"/></svg> Follow the Powder</a>
+  <nav class="ftp-links" aria-label="Follow the Powder">
+    <a href="https://followthepowder.com">Resorts</a>
+    <a href="https://followthepowder.com">What to Wear</a>
+    <a href="https://followthepowder.com">Learn</a>
+    <div class="ftp-dropdown" id="guideDropdown">
+      <button type="button" class="ftp-drop-btn" id="guideMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="guideMenu">Ski Pick Guide <span class="caret" aria-hidden="true">▾</span></button>
+      <div class="ftp-drop-menu" id="guideMenu" role="menu" aria-labelledby="guideMenuBtn">
+        <a href="../#finder" role="menuitem">Ski Finder</a>
+        <a href="../inventory/" role="menuitem">Inventory</a>
+        <a href="#top" role="menuitem" class="current" aria-current="page">Video</a>
+      </div>
+    </div>
+  </nav>
+  <div class="ftp-tools">
+    <span class="ftp-pill">EN ▾</span>
+    <span class="ftp-pill">°F · In</span>
+    <a class="ftp-cta" href="https://followthepowder.com">Plan My Ski Day →</a>
+  </div>
+</div></header>
+<div class="guide-nav"><div class="wrap guide-nav-in">
+  <a href="#featured" class="first">Featured: V1 test clip</a><a href="#scripts">Scripts V1–V5</a><a href="#concepts">Concepts V6–V12</a><a href="#filming">Filming notes</a><a href="#more-guides">Guide &amp; inventory</a>
+</div></div>
+
+<header class="hero" id="top">
+  <img class="hero-bg" src="assets/groomer.jpg" alt="A skier standing at the top of a freshly groomed run above snow-covered peaks">
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="crumb"><a href="https://followthepowder.com">Follow the Powder</a> &nbsp;/&nbsp; Learn &nbsp;/&nbsp; <a href="../">Ski Pick Guide</a> &nbsp;/&nbsp; Videos</div>
+    <h1>Ski Pick Videos.</h1>
+    <p class="lede">Short videos built from <strong>real buyer questions</strong> — one question, one answer, one visual proof per video, filmed in the garage with the skis in hand. Real people on camera, no cartoons. V1 has a test clip you can watch now; scripts for V1–V5 are written and ready to film, and V6–V12 are planned out below.</p>
+    <div class="hero-actions">
+      <a class="btn on-dark" href="#featured">Watch the V1 test clip ↓</a>
+      <a class="btn ghost-dark" href="#scripts">Read the scripts</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" aria-label="The series at a glance">
+    <div class="stat"><b>12</b><span>videos planned, V1–V12</span></div>
+    <div class="stat"><b>5</b><span>full scripts written (V1–V5)</span></div>
+    <div class="stat"><b>30–60s</b><span>per video, hook in the first 3 seconds</span></div>
+    <div class="stat"><b>1</b><span>test clip filmed so far — V1, below</span></div>
+  </div>
+
+  <section aria-label="The format">
+    <div class="sec-head">
+      <h2>How every video is built</h2>
+      <p>The same four beats, every time — so a viewer who lands on any one of them knows exactly what they're getting.</p>
+    </div>
+    <div class="format-grid">
+      <article class="format-card"><div class="n">1</div><h3>Hook in 3 seconds</h3><p>The buyer's situation, stated as a challenge: “6′4″, 175 lb, intermediate — what length?”</p></article>
+      <article class="format-card"><div class="n">2</div><h3>The real question</h3><p>The buyer's own words on screen, with their first name and the ski they were asking about.</p></article>
+      <article class="format-card"><div class="n">3</div><h3>One clear answer</h3><p>A rule you can repeat: chin to nose. Demo means any boot. Original mount, good; three sets of holes, walk away.</p></article>
+      <article class="format-card"><div class="n">4</div><h3>One visual proof</h3><p>Tape marks on a ski, a binding tab sliding, two boot soles side by side. If the visual doesn't work on camera, the video doesn't work.</p></article>
+    </div>
+  </section>
+
+  <!-- FEATURED V1 -->
+  <section id="featured">
+    <div class="sec-head">
+      <h2>Featured — V1, the first test clip</h2>
+      <p>The only clip filmed so far, and it's a draft: a 9-second test of V1's opening beats, shot to check the setup before the full ~55-second version is filmed.</p>
+    </div>
+    <div class="panel feature">
+      <div class="feature-frame">
+        <video controls playsinline preload="metadata" src="assets/v1-real-person.mp4" aria-label="V1 draft test clip, real-person version: in a garage with a ski rack behind him, the seller delivers the hook line, then points to the chin and nose tape marks on the ski"></video>
+      </div>
+      <div>
+        <span class="badge">Draft test clip — not the final video</span>
+        <h3>V1 · What length should I get? The chin-to-nose rule</h3>
+        <div class="meta-row">
+          <span class="pill">Test clip: 9 sec · vertical</span>
+          <span class="pill">Full video: ~55 sec</span>
+          <span class="pill">Real-person version</span>
+          <span class="pill">Script ready — below</span>
+        </div>
+        <div class="quote">“Not quite sure what length I should go — what do you think?” <span>— Zayden, 6′4″, 175 lb, intermediate</span></div>
+        <p><b>What you're watching:</b> a garage, ski rack behind the seller, the hook line delivered to camera — then a point to the <b>chin and nose tape marks</b> on the ski standing next to the tall volunteer. It's the first two beats of the script: the question, and the start of the rule.</p>
+        <p><b>What the full video adds:</b> the advanced-intermediate range (nose to top of head), the too-short 168&nbsp;cm held up next to the right length, the waist rule for where you ski, and the closing line. The complete script is V1 in the scripts section below.</p>
+        <div class="draft-note"><b>Why it's labelled a draft:</b> this clip exists to test framing, light and the tape-mark visual — not to carry the whole lesson. Watch it for the setup; read the script for the video.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCRIPTS V1-V5 -->
+  <section id="scripts">
+    <div class="sec-head">
+      <h2>Scripts — V1 to V5, written and ready to film</h2>
+      <p>Each entry gives the buyer question it answers, the full spoken script, the filming steps, the on-screen text, and the caption to post with it. Filter the library or read straight through.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filter the video library">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All 12 videos</button>
+      <button type="button" class="chip" data-filter="script" aria-pressed="false">Scripts ready (V1–V5)</button>
+      <button type="button" class="chip" data-filter="concept" aria-pressed="false">Concepts (V6–V12)</button>
+    </div>
+    <p class="lib-count" id="libCount" aria-live="polite"></p>
+
+    <div class="vgrid" id="libGrid">
+
+    <article class="vcard" data-kind="script">
+      <div class="vcard-top"><span class="vnum">V1</span><span class="badge ready">Script ready</span><span class="pill">~55 sec</span><span class="pill">Test clip above</span></div>
+      <h3>What length should I get? The chin-to-nose rule</h3>
+      <p class="hook">Hook: “6′4″, 175 lb, intermediate — what length? The answer is on your own body.”</p>
+      <div class="vlabel">The buyer question it answers</div>
+      <div class="quote">“Not quite sure what length I should go — what do you think?” <span>— Zayden, 6′4″, 175 lb, intermediate, asking about a ski that turned out to be too short for him</span></div>
+      <div class="vlabel">Script — say it like this</div>
+      <div class="script">
+        <p>“Six-four, 175 pounds, intermediate skier — what length?</p>
+        <p>Here's the rule I give everyone. Stand the ski up next to you. Intermediate: between your chin and your nose. Advanced intermediate: nose to the top of your head.</p>
+        <p>Zayden was looking at a 168. For his size, that's too short — he'd outgrow it on the first run.</p>
+        <p>And where you ski matters. East Coast groomers, go 80 to 90 underfoot. Out West, 90 to 100.</p>
+        <p>So: chin to nose, right waist for where you ski. That's the length.”</p>
+      </div>
+      <div class="vlabel">Filming steps</div>
+      <ol class="shots">
+        <li><b>Volunteer:</b> Stand a ski next to a volunteer about Zayden's height, upright on its tail.</li>
+        <li><b>Tape the marks:</b> Mark chin, nose and forehead height on the ski with tape — this is the visual the test clip above is checking.</li>
+        <li><b>The mistake shot:</b> Hold the too-short 168 next to the right length, side by side, so the gap is obvious.</li>
+        <li><b>Recap to camera:</b> “Chin to nose, right waist for where you ski.”</li>
+      </ol>
+      <div class="vlabel">On-screen text</div>
+      <div class="onscreen"><span class="tag">Intermediate: chin → nose</span><span class="tag">Advanced: nose → top of head</span><span class="tag">East Coast: 80–90 mm waist</span></div>
+      <p class="caption-line"><b>Caption / CTA:</b> “What length should YOU get? Drop your height + weight in the comments.”</p>
+    </article>
+
+    <article class="vcard" data-kind="script">
+      <div class="vcard-top"><span class="vnum">V2</span><span class="badge ready">Script ready</span><span class="pill">~45 sec</span></div>
+      <h3>Will these bindings fit my boots? Demo bindings, explained</h3>
+      <p class="hook">Hook: “The question every buyer asks — and the 10-second answer that ends it.”</p>
+      <div class="vlabel">The buyer questions it answers</div>
+      <div class="quote">“Are the bindings demo bindings?” <span>— Jessica</span><br>“Are the bindings adjustable? I have 24.5 boots.” <span>— Chloe</span></div>
+      <div class="vlabel">Script — say it like this</div>
+      <div class="script">
+        <p>“The question every buyer asks: will these bindings fit my boots?</p>
+        <p>If they're demo bindings — yes. Demo bindings slide to fit any adult boot size. You lift this tab, slide the heel, lock it. Ten seconds.</p>
+        <p>Fixed bindings are different. They're drilled for one boot size. If your boots don't match, a shop has to remount them.</p>
+        <p>So when you message a seller, ask one thing: demo or fixed? Demo means any boot. Fixed means one boot size.”</p>
+      </div>
+      <div class="vlabel">Filming steps</div>
+      <ol class="shots">
+        <li><b>Hands on a demo binding:</b> Lift the tab, slide the heel piece, lock it — close up, no talking over the click.</li>
+        <li><b>The contrast:</b> Flip a fixed-binding ski over and point at its drill holes.</li>
+        <li><b>Close on the line:</b> “Demo = any boot. Fixed = one boot size.”</li>
+      </ol>
+      <div class="vlabel">On-screen text</div>
+      <div class="onscreen"><span class="tag">Demo = any boot</span><span class="tag">Fixed = one boot size</span></div>
+      <p class="caption-line"><b>Caption / CTA:</b> “Save this before you buy used skis.”</p>
+    </article>
+
+    <article class="vcard" data-kind="script">
+      <div class="vcard-top"><span class="vnum">V3</span><span class="badge ready">Script ready</span><span class="pill">~45 sec</span></div>
+      <h3>GripWalk vs alpine — will my boots click in?</h3>
+      <p class="hook">Hook: “You bought new boots. The shop asked a question you couldn't answer. This is the question.”</p>
+      <div class="vlabel">The buyer questions it answers</div>
+      <div class="quote">“I just got K2 GripWalk boots… should work, right?” <span>— Stephen</span><br>“Compatible with normal ski boots (not GripWalk)?” <span>— Allison</span></div>
+      <div class="vlabel">Script — say it like this</div>
+      <div class="script">
+        <p>“You bought new boots. The shop asked you a question you couldn't answer. This is the question.</p>
+        <p>There are two boot soles. Alpine — flat. GripWalk — rockered, with that rubber grip.</p>
+        <p>Most demo bindings take both. Some older fixed bindings take alpine only.</p>
+        <p>So before you pay, check the binding — or just ask the seller: ‘GripWalk compatible?’ If they don't know, that's your answer.”</p>
+      </div>
+      <div class="vlabel">Filming steps</div>
+      <ol class="shots">
+        <li><b>Two soles, side by side:</b> Close-up of a flat alpine sole and a rockered GripWalk sole.</li>
+        <li><b>Click both in:</b> Click each boot into the same binding on camera.</li>
+        <li><b>Point at the sole stamp:</b> The boot-sole length (BSL) is printed right on the sole — show viewers where to find theirs.</li>
+      </ol>
+      <div class="vlabel">On-screen text</div>
+      <div class="onscreen"><span class="tag">Alpine sole — flat</span><span class="tag">GripWalk sole — rockered</span><span class="tag">Most demo bindings: both</span></div>
+      <p class="caption-line"><b>Caption / CTA:</b> “Bought GripWalk boots? Check this first.”</p>
+      <figure class="vcard-photo">
+        <img src="assets/gripwalk.jpg" alt="The soles of a pair of GripWalk ski boots, showing the rockered rubber tread and the sole-length marking">
+        <figcaption>The proof shot this video needs: GripWalk tread, with the sole length stamped on the boot.</figcaption>
+      </figure>
+    </article>
+
+    <article class="vcard" data-kind="script">
+      <div class="vcard-top"><span class="vnum">V4</span><span class="badge ready">Script ready</span><span class="badge pin">Pin this one — the anchor video</span><span class="pill">~60 sec</span></div>
+      <h3>The 5 questions smart buyers ask — the checklist</h3>
+      <p class="hook">Hook: “This buyer sent 5 questions. Every one of them was the right one.”</p>
+      <div class="vlabel">The buyer question it answers</div>
+      <div class="quote">One buyer's five questions on a Kendo 88: year + days on snow? Binding model, GripWalk, BSL range? Core shots / edge damage / delamination? Ever remounted? Last tune + edge condition? <span>— Charlie</span></div>
+      <div class="vlabel">Script — say it like this</div>
+      <div class="script">
+        <p>“This buyer sent me five questions. Every one of them was the right one.</p>
+        <p>One — what year, and how many days on snow? Two — what binding, is it GripWalk, and what boot sizes does it fit? Three — any core shots, edge damage, delamination, or repairs? Four — has it ever been remounted? Five — when was it last tuned, and are the edges in good shape?</p>
+        <p>My answers, on this pair: 2024. Demo binding, fits BSL 259 to 386, yes for GripWalk. No damage. No remount. Tuned two to three days ago — base and edges excellent.</p>
+        <p>Ask these five of any used-ski seller. Including me.”</p>
+      </div>
+      <div class="vlabel">Filming steps</div>
+      <ol class="shots">
+        <li><b>Checklist on screen:</b> The five questions appear as text and tick off one by one as each is answered.</li>
+        <li><b>Ski in hand:</b> Answer while holding the actual ski the questions were about — turn it over for the damage and mount answers.</li>
+        <li><b>Post it pinned:</b> This is the anchor video for the series; link the other videos back to it.</li>
+      </ol>
+      <div class="vlabel">On-screen text</div>
+      <div class="onscreen"><span class="tag">The 5 questions, ticked off in order</span></div>
+      <p class="caption-line"><b>Caption / CTA:</b> “Pin this one — how to buy used skis. Send it to anyone shopping for their first set.”</p>
+    </article>
+
+    <article class="vcard wide" data-kind="script">
+      <div class="vcard-top"><span class="vnum">V5</span><span class="badge ready">Script ready</span><span class="pill">~45 sec</span></div>
+      <h3>How many times has this ski been drilled?</h3>
+      <p class="hook">Hook: “A ski can only be drilled so many times. Here's how to count.”</p>
+      <div class="vlabel">The buyer questions it answers</div>
+      <div class="quote">“Have they been mounted more than once, or just the one set of holes?” <span>— Ebrahim</span><br>“How many times has the ski been drilled?” <span>— Dakota</span></div>
+      <div class="vlabel">Script — say it like this</div>
+      <div class="script">
+        <p>“A ski can only be drilled so many times. Here's how to count.</p>
+        <p>Flip it over. This is the current mount. And these — these little plugged holes — that's a mount from before. A shop plugged them.</p>
+        <p>One mount, original holes: that's what you want. A second set, plugged properly: fine, just know it's there.</p>
+        <p>Three, four sets? Walk away — there's not much ski left to drill into.</p>
+        <p>Ask the seller: how many times drilled? If they don't know, look at the base yourself.”</p>
+      </div>
+      <div class="vlabel">Filming steps</div>
+      <ol class="shots">
+        <li><b>Flip the ski:</b> Current mount on camera first, then pan to the plugged holes from the earlier mount.</li>
+        <li><b>Side by side if you have them:</b> A ski with two sets of holes next to a single-mount ski.</li>
+        <li><b>Verdict scale to camera:</b> Original ✓ · one plugged remount, fine · 3+ sets, walk away.</li>
+      </ol>
+      <div class="vlabel">On-screen text</div>
+      <div class="onscreen"><span class="tag">Original mount ✓</span><span class="tag">Plugged holes = remounted once</span><span class="tag">3+ sets = walk away</span></div>
+      <p class="caption-line"><b>Caption / CTA:</b> “The advanced question beginners have never heard.”</p>
+    </article>
+
+    <div class="lib-divider" id="concepts">
+      <h3>Concepts — V6 to V12</h3>
+      <p>Planned, not yet scripted word-for-word. Each one already has its hook, its buyer question, the answer it teaches, and the visual that proves it — the same ingredients the V1–V5 scripts were written from.</p>
+    </div>
+
+    <article class="vcard" data-kind="concept">
+      <div class="vcard-top"><span class="vnum">V6</span><span class="badge concept">Concept</span><span class="pill">30–60 sec</span></div>
+      <h3>Scratches: cosmetic or dealbreaker? The base &amp; edge check</h3>
+      <p class="hook">Hook: “He zoomed into one photo and knocked $50 off. Was he right?”</p>
+      <div class="vlabel">The buyer questions it answers</div>
+      <div class="quote">“Could you send a close-up of that scuff / gouge on the left edge of the right ski's base?” <span>— Austin</span><br>“I took a closer look at the photos and there are quite a few scratches.” <span>— Zhong, whose inspection turned into a lower offer</span></div>
+      <div class="vlabel">The answer it teaches</div>
+      <p>Top-sheet chips are <b>cosmetic</b> — epoxy seals them. Shallow base scratches are normal wear, filled with p-tex at a tune. A <b>core shot or a cracked edge</b> is structural — that's the walk-away. Condition questions turn into price negotiations, so knowing the difference protects both sides.</p>
+      <div class="vlabel">Filming steps</div>
+      <ol class="shots">
+        <li><b>Three bases on camera:</b> (1) a top-sheet chip, (2) shallow base scratches, (3) a core shot / edge crack.</li>
+        <li><b>Label each one:</b> “Buy / negotiate / walk away” — one verdict per base, no hedging.</li>
+      </ol>
+    </article>
+
+    <article class="vcard" data-kind="concept">
+      <div class="vcard-top"><span class="vnum">V7</span><span class="badge concept">Concept</span><span class="pill">30–60 sec</span></div>
+      <h3>Do I need a wax or a tune before I ski these?</h3>
+      <p class="hook">Hook: “Fresh out of the box — or fresh from a previous owner. What do they actually need?”</p>
+      <div class="vlabel">The buyer questions it answers</div>
+      <div class="quote">“Do I need to wax the skis before I hit the slopes??” <span>— Stephen</span><br>“Please let me know if I need to tune them up or anything they need.” <span>— Tiffany</span></div>
+      <div class="vlabel">The answer it teaches</div>
+      <p>Often, very little: <b>“Edges are still sharp and the base is very good — just set the bindings and some wax, and they are good to go.”</b> A full tune is for rusty edges and a dry, white-looking base. The most beginner-coded question in the whole library — a perfect first-skis video.</p>
+      <div class="vlabel">Filming steps</div>
+      <ol class="shots">
+        <li><b>Fingernail test:</b> Run a fingernail down an edge — sharp catches, dull slides.</li>
+        <li><b>Two bases:</b> A dry base next to a freshly waxed one, same light.</li>
+      </ol>
+    </article>
+
+    <article class="vcard" data-kind="concept">
+      <div class="vcard-top"><span class="vnum">V8</span><span class="badge concept">Concept</span><span class="pill">30–60 sec</span></div>
+      <h3>Twin tip, full or partial — and do you need it?</h3>
+      <p class="hook">Hook: “She wanted a full twin tip. Here's what that actually means.”</p>
+      <div class="vlabel">The buyer questions it answers</div>
+      <div class="quote">“I am looking for full twin tip versus partial.” <span>— Lisa</span><br>“Is it all-mountain skis? Or a little twin tips at the end?” <span>— Grace</span></div>
+      <div class="vlabel">The answer it teaches</div>
+      <p><b>Twin tip</b> = raised tail, made for skiing backwards and the park. <b>Partial twin</b> = a raised tail that isn't a full twin. <b>Not twin</b> = directional, and better at carving. Buyers use the term constantly — 24 mentions in the chats — often without knowing what it buys them.</p>
+      <div class="vlabel">Filming steps</div>
+      <ol class="shots">
+        <li><b>Three tails on camera:</b> Full twin, partial twin, flat tail — flip each ski so the tail shape fills the frame.</li>
+        <li><b>One-line verdict per tail:</b> Park / a bit of everything / carving.</li>
+      </ol>
+      <figure class="vcard-photo">
+        <img src="assets/garage-rack.jpg" alt="A garage wall rack packed with alpine skis and poles — the rack the videos are filmed in front of">
+        <figcaption>The rack is the set: every video in the series is filmed in the garage, skis in hand.</figcaption>
+      </figure>
+    </article>
+
+    <article class="vcard" data-kind="concept">
+      <div class="vcard-top"><span class="vnum">V9</span><span class="badge concept">Concept</span><span class="pill">30–60 sec</span></div>
+      <h3>Buying skis for your kid? Ask weight, not age</h3>
+      <p class="hook">Hook: “Her daughter is 14 and still growing. The right question isn't her age.”</p>
+      <div class="vlabel">The buyer questions it answers</div>
+      <div class="quote">“I'm interested in purchasing these skis for my 14 year-old daughter. She's still growing so hasn't yet settled into her final pair of skis.” <span>— Sarah</span><br>“We are looking for our 13 yo son who is about 110 lbs.” <span>— Christie</span></div>
+      <div class="vlabel">The answer it teaches</div>
+      <p>Match flex to <b>weight and the runs they ski</b> (greens / blues / blacks), not to age: “These may be a bit too soft for him… will work for him if he does mostly blues.” And don't overspend on a pair they'll outgrow in a season — that's exactly where used skis win.</p>
+      <div class="vlabel">Filming steps</div>
+      <ol class="shots">
+        <li><b>Flex test by hand:</b> A junior ski flexed by hand next to an adult ski.</li>
+        <li><b>Chart overlay:</b> A simple weight-to-length guide for kids on screen while the rule is explained.</li>
+      </ol>
+    </article>
+
+    <article class="vcard" data-kind="concept">
+      <div class="vcard-top"><span class="vnum">V10</span><span class="badge concept">Concept</span><span class="pill">30–60 sec</span></div>
+      <h3>“What should I get?” The 3 questions asked back</h3>
+      <p class="hook">Hook: “He asked me to point him in the right direction. I asked three questions back.”</p>
+      <div class="vlabel">The buyer question it answers</div>
+      <div class="quote">“I see you have quite a variety — maybe you can point me in the right direction?” <span>— Zayden, shopping for himself (6′4″, 175 lb, intermediate) and his girlfriend (5′2″, 120 lb, slightly stronger, East Coast groomers)</span></div>
+      <div class="vlabel">The answer it teaches</div>
+      <p><b>Height + weight + where and how you ski</b> → length + waist + model. Show the worked example: roughly 180&nbsp;cm for him, 145–150&nbsp;cm for her. The consult itself is the point — it's the move that turns a browser into a buyer.</p>
+      <div class="vlabel">Filming steps</div>
+      <ol class="shots">
+        <li><b>At the rack:</b> Pull 2–3 options per person, one at a time.</li>
+        <li><b>One line per ski:</b> “Why this one” for each pair pulled — no spec-sheet reading.</li>
+      </ol>
+    </article>
+
+    <article class="vcard" data-kind="concept">
+      <div class="vcard-top"><span class="vnum">V11</span><span class="badge concept">Concept</span><span class="pill">30–60 sec</span></div>
+      <h3>Rocker, camber, stiffness — translated</h3>
+      <p class="hook">Hook: “Rear rocker makes it more playful. Metal makes it more demanding. Here's the translation.”</p>
+      <div class="vlabel">The buyer questions it answers</div>
+      <div class="quote">“They say the rear rocker makes the skis more playful.” <span>— Jeff</span><br>“What is their profile set up? And are they twin tipped? What's their stiffness?” <span>— a buyer asking all three at once</span></div>
+      <div class="vlabel">The answer it teaches</div>
+      <p><b>Rocker</b> = easier turn starts and float. <b>Camber</b> = grip and carving. <b>Metal laminate</b> = stable at speed but more demanding; <b>no metal</b> = easier to maneuver — the exact contrast given in a real consult between a metal ski and a metal-free one. Advanced vocabulary, beginner-friendly demo.</p>
+      <div class="vlabel">Filming steps</div>
+      <ol class="shots">
+        <li><b>Press it flat:</b> Press a ski on the floor to show the camber gap closing.</li>
+        <li><b>Rock the ends:</b> Tip and tail rocker shown by rocking the ski on a flat surface.</li>
+        <li><b>Flex both:</b> A metal ski and a non-metal ski flexed side by side.</li>
+      </ol>
+    </article>
+
+    <article class="vcard wide" data-kind="concept">
+      <div class="vcard-top"><span class="vnum">V12</span><span class="badge concept">Concept</span><span class="pill">30–60 sec</span></div>
+      <h3>Is this ski too demanding for me? The honest mismatch call</h3>
+      <p class="hook">Hook: “I told him not to buy the ski he asked about. Here's why.”</p>
+      <div class="vlabel">The buyer questions it answers</div>
+      <div class="quote">“I am more of an intermediate skier and am not sure if they are the best option for me.” <span>— Nicole</span><br>“She wants something that's not too demanding but when she wants to push…” <span>— Ryan, buying for someone else</span></div>
+      <div class="vlabel">The answer it teaches</div>
+      <p>The honest steer: too soft, too stiff, or too short for this skier — and the alternative recommended instead. The trust move is <b>saying no to the wrong ski</b>, even when it's the one for sale. Best saved for later in the series, once viewers already believe the sizing advice.</p>
+      <div class="vlabel">Filming steps</div>
+      <ol class="shots">
+        <li><b>Two skis side by side:</b> The one they asked about vs the one recommended.</li>
+        <li><b>One-line reason:</b> Why the second ski wins for this skier — weight, level, or terrain.</li>
+      </ol>
+    </article>
+    </div>
+  </section>
+
+  <!-- FILMING NOTES -->
+  <section id="filming">
+    <div class="sec-head">
+      <h2>Filming notes</h2>
+      <p>How the series gets shot: real people, in the garage, in the order buyers actually get stuck.</p>
+    </div>
+    <div class="notes-grid">
+      <div class="panel">
+        <h3 style="font-size:22px;margin-bottom:8px">Order to film &amp; post</h3>
+        <p style="color:var(--muted);font-size:14.5px;margin:0 0 6px">Sizing and fit first, condition checks second, bindings third, terrain and level last. Post V4 — the 5-question checklist — as the pinned anchor and link the rest back to it.</p>
+        <ol class="order-list">
+          <li><span class="ov">V1</span><span><b>Length: the chin-to-nose rule</b> — film first; test clip already shot</span></li>
+          <li><span class="ov">V2</span><span><b>Demo bindings</b> — the fit question every buyer asks</span></li>
+          <li><span class="ov">V7</span><span><b>Wax or tune?</b> — the beginner on-ramp</span></li>
+          <li><span class="ov">V4</span><span><b>The 5 questions</b> — the pinned anchor video</span></li>
+          <li><span class="ov">V3</span><span><b>GripWalk vs alpine</b> — the boot-shop confusion</span></li>
+          <li><span class="ov">V6</span><span><b>Scratches: cosmetic or dealbreaker?</b></span></li>
+          <li><span class="ov">V5</span><span><b>How many times drilled?</b></span></li>
+          <li><span class="ov">V8</span><span><b>Twin tip, full or partial</b></span></li>
+          <li><span class="ov">V9</span><span><b>Kids: weight, not age</b></span></li>
+          <li><span class="ov">V10</span><span><b>The 3-question consult</b></span></li>
+          <li><span class="ov">V11</span><span><b>Rocker, camber, stiffness — translated</b></span></li>
+          <li><span class="ov">V12</span><span><b>Too demanding? The honest “no”</b> — the trust-builder, saved for last</span></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3 style="font-size:22px;margin-bottom:8px">House rules for every shoot</h3>
+        <ul class="rules">
+          <li><b>Real people only</b><span>The series is filmed with a real seller and real volunteers in the garage — no animation, no stick figures.</span></li>
+          <li><b>Keep the answers word-for-word where quoted</b><span>The lines in the V1–V5 scripts come from real buyer conversations, not invented copy.</span></li>
+          <li><b>One visual proof per video</b><span>If the visual doesn't work on camera, the video doesn't work — reshoot the visual, not the script.</span></li>
+          <li><b>Film in shooting order, not number order</b><span>V1 → V2 → V4 → V3 → V5 for the scripted five: sizing first, then bindings, then the checklist anchor — the order buyers get stuck in.</span></li>
+          <li><b>Skip what buyers never ask</b><span>Deliberately not in the series: turn radius and DIN settings. Buyers essentially never asked about them — videos follow buyer questions, not spec sheets.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE OF THE GUIDE -->
+  <section id="more-guides">
+    <div class="sec-head">
+      <h2>The rest of the Ski Pick Guide</h2>
+      <p>The videos teach the checks. The guide runs them for your size, and the inventory shows the pairs on the rack right now.</p>
+    </div>
+    <div class="link-grid">
+      <a class="link-card" href="../#finder">
+        <span class="k">Ski Pick Guide</span>
+        <h3>The Ski Finder</h3>
+        <p>Enter height, weight, level and where you ski — get a length range, a waist range, and the checks to run before you pay. V1's chin-to-nose rule, automated.</p>
+        <div class="go">Open the finder →</div>
+      </a>
+      <a class="link-card" href="../inventory/">
+        <span class="k">Ski Pick Guide</span>
+        <h3>Current Ski Inventory</h3>
+        <p>Every ski, binding and boot currently on the rack, with a photo of the actual item, its price, and the specs the videos tell you to ask about.</p>
+        <div class="go">Browse the inventory →</div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fbrand">Follow the Powder — Ski Pick Videos</div>
+  <p><b>Ski Pick Videos</b> · A Follow the Powder Learn page · McLean, VA · The video library for the Ski Pick Guide: 12 videos (V1–V12) built from real buyer questions. Scripts for V1–V5 are written; V1's clip above is a draft test, labelled as such. Buyer examples use first name + ski model only.</p>
+  <p>Have binding release settings checked by a ski shop before you ski a used pair. For today's conditions, resorts and what to wear, head back to <a href="https://followthepowder.com">followthepowder.com</a>.</p>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+/* ---- Ski Pick Guide dropdown (top nav) ---- */
+var dd = document.getElementById('guideDropdown');
+var btn = document.getElementById('guideMenuBtn');
+if (dd && btn){
+  function setOpen(open){
+    dd.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var willOpen = !dd.classList.contains('open');
+    if (willOpen) dd.classList.remove('no-hover');
+    setOpen(willOpen);
+  });
+  dd.querySelectorAll('.ftp-drop-menu a').forEach(function(a){
+    a.addEventListener('click', function(){
+      setOpen(false);
+      a.blur();
+      dd.classList.add('no-hover');
+    });
+  });
+  dd.addEventListener('mouseleave', function(){ dd.classList.remove('no-hover'); });
+  document.addEventListener('click', function(e){
+    if (!dd.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') setOpen(false);
+  });
+}
+/* ---- Library filter ---- */
+var cards = Array.prototype.slice.call(document.querySelectorAll('#libGrid .vcard[data-kind]'));
+var divider = document.getElementById('concepts');
+var countEl = document.getElementById('libCount');
+function applyFilter(kind){
+  var shown = 0;
+  cards.forEach(function(c){
+    var show = kind === 'all' || c.getAttribute('data-kind') === kind;
+    c.style.display = show ? '' : 'none';
+    if (show) shown++;
+  });
+  if (divider) divider.style.display = (kind === 'script') ? 'none' : '';
+  if (countEl){
+    countEl.innerHTML = kind === 'all'
+      ? 'Showing <b>12</b> videos — 5 scripts ready, 7 concepts'
+      : (kind === 'script'
+        ? 'Showing <b>5</b> videos with full scripts (V1–V5)'
+        : 'Showing <b>7</b> video concepts (V6–V12)');
+  }
+}
+document.querySelectorAll('.chip[data-filter]').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    document.querySelectorAll('.chip[data-filter]').forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
+    chip.setAttribute('aria-pressed', 'true');
+    applyFilter(chip.getAttribute('data-filter'));
+  });
+});
+applyFilter('all');
+})();
+</script>
+</body>
+</html>
