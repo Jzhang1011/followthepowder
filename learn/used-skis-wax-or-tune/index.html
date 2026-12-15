@@ -32,17 +32,18 @@ h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;line-heigh
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
 /* ---- Follow the Powder site header ---- */
 .ftp-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50}
-.ftp-bar{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:28px;min-height:58px}
-.ftp-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:21px;white-space:nowrap}
+.ftp-bar{max-width:1280px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:28px;min-height:74px}
+.ftp-logo{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:23px;white-space:nowrap}
 .ftp-logo svg{flex:0 0 auto}
-.ftp-links{display:flex;gap:26px;margin:0 auto;align-items:center}
-.ftp-links a{color:#b9c7d4;text-decoration:none;font-size:15px;font-weight:500;padding:6px 2px;white-space:nowrap}
+.ftp-links{display:flex;gap:32px;margin:0 auto;align-items:center}
+.ftp-links a{color:#b9c7d4;text-decoration:none;font-size:16px;font-weight:500;padding:8px 2px;white-space:nowrap}
 .ftp-links a:hover{color:#fff}
-.ftp-tools{display:flex;align-items:center;gap:8px;margin-left:auto}
-.ftp-pill{border:1px solid rgba(255,255,255,.35);color:#e8eef3;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;white-space:nowrap}
-.ftp-cta{background:#fff;color:var(--navy)!important;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.ftp-tools{display:flex;align-items:center;gap:9px;margin-left:auto}
+.ftp-pill{border:1px solid rgba(255,255,255,.45);color:#e8eef3;border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.ftp-pill .caret{font-size:10px;line-height:1;opacity:.85}
+.ftp-cta{background:#fff;color:var(--navy)!important;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15.5px;text-decoration:none;white-space:nowrap}
 .ftp-dropdown{position:relative;display:inline-block}
-.ftp-drop-btn{background:none;border:none;color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:6px 2px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid transparent;min-height:36px}
+.ftp-drop-btn{background:none;border:none;color:#fff;font-family:inherit;font-size:16px;font-weight:700;padding:10px 2px 13px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid #fff;min-height:36px}
 .ftp-drop-btn .caret{font-size:11px;line-height:1;opacity:.85;transition:transform .15s ease}
 .ftp-dropdown:hover .ftp-drop-btn .caret,.ftp-dropdown:focus-within .ftp-drop-btn .caret,.ftp-dropdown.open .ftp-drop-btn .caret{transform:rotate(180deg)}
 .ftp-drop-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);min-width:200px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 44px rgba(6,18,30,.28),0 2px 8px rgba(6,18,30,.14);padding:6px;display:none;z-index:80;border:1px solid rgba(14,30,46,.08)}
@@ -158,12 +159,13 @@ footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#
 footer p{margin:0 0 6px;max-width:76ch}
 footer a{color:#fff}
 @media (max-width:860px){
-  .ftp-links{display:flex;order:3;width:100%;margin:2px 0 4px;gap:0;justify-content:flex-start}
-  .ftp-links>a{display:none}
+  .ftp-links{display:flex;order:3;width:100%;margin:2px 0 4px;gap:14px;justify-content:flex-start;flex-wrap:wrap}
+  .ftp-links a{font-size:14.5px;padding:6px 2px}
   .ftp-dropdown{display:block}
-  .ftp-drop-menu{left:0;transform:none;top:calc(100% + 8px)}
-  .ftp-pill{display:none}
-  .ftp-bar{gap:10px;padding:8px 14px;flex-wrap:wrap}
+  .ftp-drop-btn{font-size:14.5px;padding:8px 2px 10px}
+  .ftp-drop-menu{left:auto;right:0;transform:none;top:calc(100% + 8px)}
+  .ftp-pill{padding:6px 11px;font-size:12.5px}
+  .ftp-bar{gap:10px;padding:8px 14px;flex-wrap:wrap;min-height:0}
   .ftp-logo{font-size:17px;gap:7px}
   .ftp-logo svg{width:24px;height:24px}
   .ftp-cta{padding:8px 13px;font-size:13.5px}
@@ -187,13 +189,13 @@ footer a{color:#fff}
 </head>
 <body>
 <header class="ftp-header"><div class="ftp-bar">
-  <a class="ftp-logo" href="https://followthepowder.com"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 22 L13 11 L17.5 17.5 L20.5 13.5 L26 22 Z" fill="#fff"/></svg> Follow the Powder</a>
+  <a class="ftp-logo" href="/"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 22 L13 11 L17.5 17.5 L20.5 13.5 L26 22 Z" fill="#fff"/></svg> Follow the Powder</a>
   <nav class="ftp-links" aria-label="Follow the Powder">
-    <a href="https://followthepowder.com">Resorts</a>
-    <a href="https://followthepowder.com">What to Wear</a>
-    <a href="https://followthepowder.com">Learn</a>
+    <a href="/">Resorts</a>
+    <a href="/what-to-wear/">What to Wear</a>
+    <a href="/learn/">Learn</a>
     <div class="ftp-dropdown" id="guideDropdown">
-      <button type="button" class="ftp-drop-btn" id="guideMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="guideMenu">Ski Pick Guide <span class="caret" aria-hidden="true">▾</span></button>
+      <button type="button" class="ftp-drop-btn" id="guideMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="guideMenu" aria-current="page">Ski Pick Guide <span class="caret" aria-hidden="true">▾</span></button>
       <div class="ftp-drop-menu" id="guideMenu" role="menu" aria-labelledby="guideMenuBtn">
         <a href="../ski-pick-guide/#finder" role="menuitem">Ski Finder</a>
         <a href="../ski-pick-guide/inventory/" role="menuitem">Inventory</a>
@@ -202,9 +204,9 @@ footer a{color:#fff}
     </div>
   </nav>
   <div class="ftp-tools">
-    <span class="ftp-pill">EN ▾</span>
+    <span class="ftp-pill">EN <span class="caret" aria-hidden="true">▾</span></span>
     <span class="ftp-pill">°F · In</span>
-    <a class="ftp-cta" href="https://followthepowder.com">Plan My Ski Day →</a>
+    <a class="ftp-cta" href="/?plan=1">Plan My Ski Day →</a>
   </div>
 </div></header>
 <div class="guide-nav"><div class="wrap guide-nav-in">
