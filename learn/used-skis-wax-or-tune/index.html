@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Do Used Skis Need a Wax or a Tune Before You Ski Them? | Follow the Powder</title>
+<meta name="description" content="Bought used skis? Learn how to tell if they are ready to ski this weekend or need a wax or a full tune first — dry base vs. waxed base, the fingernail edge test, and what the seller's answer to 'when was it last tuned?' really tells you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ee; --surface:#ffffff; --surface2:#f1ece1; --ink:#16283a; --muted:#66788a; --line:#e4ddcd;
+  --navy:#0e1e2e; --navy2:#1a344d; --blue:#245a8a; --blue-soft:#e3edf5;
+  --good:#1e6b34; --good-soft:#e0efe1; --amber:#8a5f10; --amber-soft:#f6ecd2; --radius:18px; --bottom-padding:0px;
+  --shadow:0 1px 3px rgba(18,35,52,.07),0 8px 24px rgba(18,35,52,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1620; --surface:#142433; --surface2:#1b3045; --ink:#ecf1f5; --muted:#9db0bf; --line:#2a415a; --blue:#8fc0e8; --blue-soft:#1b3347; --good:#7cc98f; --good-soft:#173528; --amber:#e8bc55; --amber-soft:#3a3013; --shadow:none; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;line-height:1.12;margin:0;font-weight:700}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+/* ---- Follow the Powder site header ---- */
+.ftp-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50}
+.ftp-bar{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:28px;min-height:58px}
+.ftp-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:21px;white-space:nowrap}
+.ftp-logo svg{flex:0 0 auto}
+.ftp-links{display:flex;gap:26px;margin:0 auto;align-items:center}
+.ftp-links a{color:#b9c7d4;text-decoration:none;font-size:15px;font-weight:500;padding:6px 2px;white-space:nowrap}
+.ftp-links a:hover{color:#fff}
+.ftp-tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.ftp-pill{border:1px solid rgba(255,255,255,.35);color:#e8eef3;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.ftp-cta{background:#fff;color:var(--navy)!important;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.ftp-dropdown{position:relative;display:inline-block}
+.ftp-drop-btn{background:none;border:none;color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:6px 2px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid transparent;min-height:36px}
+.ftp-drop-btn .caret{font-size:11px;line-height:1;opacity:.85;transition:transform .15s ease}
+.ftp-dropdown:hover .ftp-drop-btn .caret,.ftp-dropdown:focus-within .ftp-drop-btn .caret,.ftp-dropdown.open .ftp-drop-btn .caret{transform:rotate(180deg)}
+.ftp-drop-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);min-width:200px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 44px rgba(6,18,30,.28),0 2px 8px rgba(6,18,30,.14);padding:6px;display:none;z-index:80;border:1px solid rgba(14,30,46,.08)}
+.ftp-drop-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.ftp-dropdown:hover .ftp-drop-menu,.ftp-dropdown:focus-within .ftp-drop-menu,.ftp-dropdown.open .ftp-drop-menu{display:block}
+.ftp-dropdown.no-hover .ftp-drop-menu{display:none}
+.ftp-drop-menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--ink)!important;font-size:15px;font-weight:600;padding:11px 12px;border-radius:9px;border-bottom:none!important;text-decoration:none;white-space:nowrap}
+.ftp-drop-menu a:hover{background:var(--surface2);color:var(--ink)!important}
+@media (prefers-color-scheme: dark){ .ftp-drop-menu{background:#fff;color:#16283a} .ftp-drop-menu a{color:#16283a!important} .ftp-drop-menu a:hover{background:#f1ece1} }
+/* guide sub-nav */
+.guide-nav{background:var(--bg);border-bottom:1px solid var(--line)}
+.guide-nav-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:7px 0}
+.guide-nav-in::-webkit-scrollbar{display:none}
+.guide-nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;padding:7px 14px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+.guide-nav a:hover{background:var(--surface2)}
+.guide-nav a.first{background:var(--navy);color:#fff}
+/* hero */
+.hero{position:relative;color:#fff;background:var(--navy)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,38,.60),rgba(10,24,38,.78))}
+.hero-in{position:relative;padding:22px 0 24px}
+.crumb{font-size:13px;font-weight:600;letter-spacing:.04em;color:#c8d6e2;margin-bottom:9px}
+.crumb a{color:#c8d6e2;text-decoration:none}
+.crumb a:hover{color:#fff;text-decoration:underline}
+.hero h1{font-size:clamp(32px,4.4vw,46px);font-weight:800;max-width:24ch;color:#fff}
+.lede{font-size:16.5px;color:#d7e2ec;max-width:74ch;margin:10px 0 14px}
+.lede strong{color:#fff}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:15.5px;text-decoration:none;cursor:pointer;font-family:inherit;box-shadow:var(--shadow)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.on-dark{background:#fff;border-color:#fff;color:var(--navy);box-shadow:none}
+.btn.ghost-dark{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45);color:#fff;box-shadow:none;backdrop-filter:blur(4px)}
+.btn:active{transform:translateY(1px)}
+/* layout */
+section{padding:30px 0 8px}
+.sec-head{max-width:760px;margin-bottom:16px}
+.sec-head h2{font-size:clamp(28px,4vw,38px)}
+.sec-head p{color:var(--muted);font-size:16.5px;margin:8px 0 0}
+.article{max-width:840px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+/* blog article */
+.blog-article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px 32px;box-shadow:var(--shadow)}
+.blog-article h2{font-size:clamp(26px,3.4vw,32px);margin:34px 0 10px;scroll-margin-top:90px}
+.blog-article h2:first-child{margin-top:0}
+.blog-article h3{font-size:21px;margin:22px 0 7px}
+.blog-article p{margin:0 0 13px;color:var(--muted);font-size:16px;line-height:1.68}
+.blog-article p b,.blog-article p strong{color:var(--ink)}
+.blog-article ul,.blog-article ol{margin:0 0 14px;padding-left:22px;color:var(--muted);font-size:15.5px;line-height:1.65}
+.blog-article li{margin:6px 0}
+.blog-article li b{color:var(--ink)}
+.blog-lede{font-size:17.5px!important;color:var(--ink)!important;line-height:1.6!important}
+.callout{background:var(--surface2);border-radius:12px;padding:15px 17px;margin:16px 0}
+.callout p{margin:0;font-size:15.5px}
+.callout p+p{margin-top:8px}
+.callout .callout-title{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:17px;color:var(--ink);margin-bottom:5px}
+/* two-col cards */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 4px}
+.duo-card{background:var(--surface2);border-radius:14px;padding:17px 18px}
+.duo-card h3{font-size:19px;margin-bottom:6px}
+.duo-card p{margin:0;font-size:14.5px}
+/* styled checklist (not interactive checkboxes) */
+.checklist{list-style:none;margin:12px 0 4px;padding:0}
+.checklist li{padding:11px 0 11px 30px;position:relative;border-top:1px dashed var(--line);color:var(--muted);font-size:15px;line-height:1.55}
+.checklist li:first-child{border-top:none}
+.checklist li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:5px;border:2px solid var(--navy)}
+@media (prefers-color-scheme: dark){ .checklist li::before{border-color:var(--blue)} }
+.checklist li b{display:block;color:var(--ink)}
+/* condition visual */
+.cond-visual{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 6px}
+.cond-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.cond-card svg{width:100%;height:auto;display:block}
+.cond-body{padding:14px 16px 16px}
+.cond-tag{display:inline-block;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;margin-bottom:8px}
+.cond-tag.bad{background:var(--amber-soft);color:var(--amber)}
+.cond-tag.good{background:var(--good-soft);color:var(--good)}
+.cond-body h3{font-size:19px;margin-bottom:5px}
+.cond-body p{margin:0;font-size:14.5px}
+.cond-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+/* decision table */
+.dec-table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:14.5px}
+.dec-table th,.dec-table td{text-align:left;padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+.dec-table thead th{font-family:"Source Serif 4",Georgia,serif;font-size:16px;border-top:none}
+.dec-table td:first-child{font-weight:700}
+.dec-table .yes{color:var(--good);font-weight:700}
+.dec-table .no{color:var(--amber);font-weight:700}
+/* checker */
+.checker{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin:18px 0 6px}
+.checker .panel{padding:20px}
+.field{margin:13px 0}
+.field:first-child{margin-top:0}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+.field .hint{font-weight:400;color:var(--muted);font-size:13px}
+.field select{width:100%;min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15.5px}
+.check-result .big{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(23px,3.4vw,30px);line-height:1.15}
+.check-result p{color:var(--muted);font-size:15px;margin:8px 0 0}
+.check-result p b{color:var(--ink)}
+.verdict{display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--good-soft);color:var(--good);margin-bottom:10px}
+.verdict.tune{background:var(--amber-soft);color:var(--amber)}
+/* cross links */
+.link-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.link-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);display:block}
+.link-card .k{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.link-card h3{font-size:22px;margin:5px 0 5px}
+.link-card p{margin:0;color:var(--muted);font-size:14.5px}
+.link-card .go{margin-top:10px;font-weight:700;font-size:14.5px;color:var(--blue)}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide-grid .link-card h3{font-size:20px}
+/* footer */
+footer{margin-top:48px;background:var(--navy);color:#b9c7d4;padding:30px 0 38px;font-size:14px}
+footer b{color:#fff}
+footer .fbrand{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#fff;font-weight:700;margin-bottom:8px}
+footer p{margin:0 0 6px;max-width:76ch}
+footer a{color:#fff}
+@media (max-width:860px){
+  .ftp-links{display:flex;order:3;width:100%;margin:2px 0 4px;gap:0;justify-content:flex-start}
+  .ftp-links>a{display:none}
+  .ftp-dropdown{display:block}
+  .ftp-drop-menu{left:0;transform:none;top:calc(100% + 8px)}
+  .ftp-pill{display:none}
+  .ftp-bar{gap:10px;padding:8px 14px;flex-wrap:wrap}
+  .ftp-logo{font-size:17px;gap:7px}
+  .ftp-logo svg{width:24px;height:24px}
+  .ftp-cta{padding:8px 13px;font-size:13.5px}
+  .duo,.cond-visual,.checker,.guide-grid{grid-template-columns:1fr}
+  .link-grid{grid-template-columns:1fr}
+  .blog-article{padding:22px 18px}
+  /* decision table stacks: each row becomes a card */
+  .dec-table thead{display:none}
+  .dec-table,.dec-table tbody,.dec-table tr,.dec-table td{display:block;width:100%}
+  .dec-table tr{border-top:1px solid var(--line);padding:8px 0}
+  .dec-table td{border-top:none;padding:4px 12px}
+  .dec-table td::before{content:attr(data-h);display:block;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .dec-table td:first-child{font-size:16px}
+  .dec-table td:first-child::before{display:none}
+}
+@media (max-width:560px){
+  .hero-in{padding:16px 0 18px}
+  .crumb{display:none}
+}
+</style>
+</head>
+<body>
+<header class="ftp-header"><div class="ftp-bar">
+  <a class="ftp-logo" href="https://followthepowder.com"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 22 L13 11 L17.5 17.5 L20.5 13.5 L26 22 Z" fill="#fff"/></svg> Follow the Powder</a>
+  <nav class="ftp-links" aria-label="Follow the Powder">
+    <a href="https://followthepowder.com">Resorts</a>
+    <a href="https://followthepowder.com">What to Wear</a>
+    <a href="https://followthepowder.com">Learn</a>
+    <div class="ftp-dropdown" id="guideDropdown">
+      <button type="button" class="ftp-drop-btn" id="guideMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="guideMenu">Ski Pick Guide <span class="caret" aria-hidden="true">▾</span></button>
+      <div class="ftp-drop-menu" id="guideMenu" role="menu" aria-labelledby="guideMenuBtn">
+        <a href="../ski-pick-guide/#finder" role="menuitem">Ski Finder</a>
+        <a href="../ski-pick-guide/inventory/" role="menuitem">Inventory</a>
+        <a href="../ski-pick-guide/videos/" role="menuitem">Video</a>
+      </div>
+    </div>
+  </nav>
+  <div class="ftp-tools">
+    <span class="ftp-pill">EN ▾</span>
+    <span class="ftp-pill">°F · In</span>
+    <a class="ftp-cta" href="https://followthepowder.com">Plan My Ski Day →</a>
+  </div>
+</div></header>
+<div class="guide-nav"><div class="wrap guide-nav-in">
+  <a href="#short-answer" class="first">The short answer</a><a href="#base-edge-check">Base &amp; edge check</a><a href="#ready">Ready to ski</a><a href="#tune-first">Tune first</a><a href="#seller-question">“When was it last tuned?”</a><a href="#decision">Decision table</a><a href="#check-yours">Check your pair</a>
+</div></div>
+
+<header class="hero" id="top">
+  <img class="hero-bg" src="assets/waxing-bench.webp" alt="A skier hot-waxing a ski base with an orange waxing iron on a tuning bench">
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="crumb"><a href="https://followthepowder.com">Follow the Powder</a> &nbsp;/&nbsp; Learn &nbsp;/&nbsp; <a href="../renting-to-owning/">Renting to Owning</a> &nbsp;/&nbsp; Wax or Tune</div>
+    <h1>Do used skis need a wax or a tune before you ski them?</h1>
+    <p class="lede">Sometimes neither, sometimes one, sometimes both. It depends on two things you can check in sixty seconds — <strong>what the base looks like and what the edges feel like</strong> — and on one question you ask before you buy: <strong>“When was it last tuned?”</strong> This guide shows you both checks, with pictures.</p>
+    <div class="hero-actions">
+      <a class="btn on-dark" href="#base-edge-check">See the base &amp; edge check ↓</a>
+      <a class="btn ghost-dark" href="#decision">Skip to the decision table</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="article">
+
+<section aria-label="Introduction">
+  <div class="blog-article" style="margin-top:22px">
+    <p class="blog-lede">“Do I need to wax these before I hit the slopes?” is one of the most common questions a first-time used ski buyer asks — and it matters, because the answer decides whether your new-to-you skis are ready this weekend or need a shop visit first, and whether that shop visit should already be in your budget.</p>
+    <p>This article is the wax-and-tune chapter of the <a href="../renting-to-owning/">Renting to Owning guide — when buying your first skis beats renting</a>, expanded on its own. It covers the difference between a <b>wax</b> and a <b>tune</b>, how to read a ski base and edge at a glance, the signs a pair is ready to ski this weekend, the signs it needs work first, and how to decode the seller's answer to the one question that tells you which pair you are buying.</p>
+  </div>
+</section>
+
+<!-- SHORT ANSWER -->
+<section aria-label="Wax vs tune: the short answer">
+  <article class="blog-article">
+    <h2 id="short-answer">Wax vs. tune: what is the difference, and which does a used ski need?</h2>
+    <p>Buyers use “wax” and “tune” as if they were the same job. They are not — and the difference is exactly what decides your first weekend.</p>
+    <div class="duo">
+      <div class="duo-card">
+        <h3>A wax is about glide</h3>
+        <p>Hot wax is ironed into the ski's base, scraped and brushed. It makes the ski <b>glide smoothly and consistently</b>, protects the base from drying out, and takes minutes to an hour. A wax does nothing for dull edges. If the base looks dry but the edges are sharp, a wax alone may be all you need.</p>
+      </div>
+      <div class="duo-card">
+        <h3>A tune is the full service</h3>
+        <p>A tune (or full tune) covers <b>edges and base together</b>: edges sharpened and de-burred, base cleaned and repaired if needed, structure refreshed, then a wax to finish. It is what a ski gets when it has sat for seasons, when edges are dull or rusty, or when you simply do not know its history.</p>
+      </div>
+    </div>
+    <p>So the real question is never “wax or nothing?” It is a three-way call:</p>
+    <ul>
+      <li><b>Ready to ski</b> — recently tuned and stored dry: ski this weekend, perhaps after a quick wax.</li>
+      <li><b>Wax first</b> — edges sharp, base dry: one wax and you are done.</li>
+      <li><b>Tune first</b> — dull or rusty edges, dry base, unknown history: budget a full tune before your first day.</li>
+    </ul>
+    <p>Here is how to tell which pair is in front of you.</p>
+
+    <h2 id="base-edge-check">How to check a used ski's base and edges in sixty seconds</h2>
+    <p>You do not need tools, a bench, or experience. You need light and a fingernail. Two checks — one for the base, one for the edge — tell you almost everything.</p>
+
+    <div class="cond-visual" role="group" aria-label="Comparison of a dry ski base and a freshly waxed ski base">
+      <div class="cond-card">
+        <svg viewBox="0 0 400 190" role="img" aria-label="Illustration of a dry ski base: pale, chalky and white-grey, with a dull, rough-looking edge">
+          <rect x="0" y="0" width="400" height="190" fill="#ece7db"/>
+          <g transform="rotate(-7 200 95)">
+            <rect x="-30" y="52" width="460" height="86" rx="10" fill="#c9c2b2"/>
+            <rect x="-30" y="52" width="460" height="10" fill="#a9a08c"/>
+            <rect x="-30" y="128" width="460" height="10" fill="#a9a08c"/>
+            <ellipse cx="90" cy="88" rx="52" ry="16" fill="#ddd6c6" opacity=".8"/>
+            <ellipse cx="235" cy="104" rx="66" ry="18" fill="#d5cdb9" opacity=".7"/>
+            <ellipse cx="330" cy="80" rx="40" ry="12" fill="#e2dccb" opacity=".8"/>
+            <path d="M20 96 L120 92 M180 84 L300 88 M60 112 L210 108" stroke="#b3ab97" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="150" cy="70" r="4" fill="#9c7a4a"/><circle cx="168" cy="73" r="3" fill="#9c7a4a"/><circle cx="158" cy="122" r="3.5" fill="#9c7a4a"/>
+          </g>
+          <text x="16" y="30" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#8a5f10">DRY BASE</text>
+        </svg>
+        <div class="cond-body">
+          <span class="cond-tag bad">Tune first</span>
+          <h3>Dry base: pale, white and chalky</h3>
+          <p>A base starved of wax turns <b>white-grey and chalky</b>, especially along the edges, and feels rough or “hairy” to a fingertip. It will still slide — slowly, grabbily, and worse in spring snow. Rust freckles on the edge, like the spots above, mean it was also stored damp.</p>
+        </div>
+      </div>
+      <div class="cond-card">
+        <svg viewBox="0 0 400 190" role="img" aria-label="Illustration of a freshly waxed ski base: deep black, even and glossy, with a bright polished edge">
+          <defs>
+            <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+              <stop offset=".45" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="400" height="190" fill="#22374c"/>
+          <g transform="rotate(-7 200 95)">
+            <rect x="-30" y="52" width="460" height="86" rx="10" fill="#131c26"/>
+            <rect x="-30" y="52" width="460" height="86" rx="10" fill="url(#sheen)"/>
+            <rect x="-30" y="52" width="460" height="9" fill="#d9e2ea"/>
+            <rect x="-30" y="129" width="460" height="9" fill="#d9e2ea"/>
+            <path d="M-10 74 L410 66" stroke="#ffffff" stroke-opacity=".16" stroke-width="10"/>
+            <path d="M20 96 L380 90 M40 114 L360 108" stroke="#2c3e50" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <text x="16" y="30" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#ffffff">FRESHLY WAXED BASE</text>
+        </svg>
+        <div class="cond-body">
+          <span class="cond-tag good">Ready to ski</span>
+          <h3>Waxed base: dark, even and glossy</h3>
+          <p>A waxed base is <b>deep black (or deep in its base colour), even, and slightly glossy</b> — light moves across it. The steel edges are bright, not brown. This is what “stored dry and tuned recently” looks like, and it is the pair you can ski this weekend.</p>
+        </div>
+      </div>
+    </div>
+    <p class="cond-note">Reading a base in a listing photo: sellers photograph bases badly, so ask for one base photo in good light. Pale and chalky along the edges is the tell — it shows up even in a phone picture.</p>
+
+    <h3>The fingernail edge test: sharp catches, dull slides</h3>
+    <p>Edges are the half of the check you cannot see in a photo, so do it in person or ask the seller to do it on a video call. Rest a fingernail lightly on the edge, at about 45°, and draw it gently <em>across</em> the edge — never along it.</p>
+    <div class="cond-visual" role="group" aria-label="Illustration of the fingernail edge test on a sharp edge and a dull edge">
+      <div class="cond-card">
+        <svg viewBox="0 0 400 190" role="img" aria-label="Fingernail catching on a sharp ski edge and shaving off a thin curl of nail">
+          <rect x="0" y="0" width="400" height="190" fill="#eef3f7"/>
+          <rect x="30" y="128" width="340" height="26" rx="4" fill="#22374c"/>
+          <path d="M30 128 L370 128 L356 112 L44 112 Z" fill="#c8d4de"/>
+          <path d="M44 112 L356 112" stroke="#f4f8fb" stroke-width="3"/>
+          <g transform="rotate(38 218 62)">
+            <rect x="196" y="18" width="44" height="72" rx="20" fill="#e8b08c"/>
+            <path d="M196 66 a22 16 0 0 0 44 0 l0 10 a22 10 0 0 1 -44 0 Z" fill="#f7e8da"/>
+          </g>
+          <path d="M238 108 q10 -8 18 -4" stroke="#b98a5e" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M252 96 l14 -10 M258 104 l16 -6" stroke="#1e6b34" stroke-width="3" stroke-linecap="round"/>
+          <text x="16" y="30" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#1e6b34">SHARP — IT CATCHES</text>
+        </svg>
+        <div class="cond-body">
+          <span class="cond-tag good">Ready to ski</span>
+          <h3>Sharp edge: your nail catches</h3>
+          <p>A sharp edge <b>grabs your fingernail and shaves a tiny curl</b> off it as you draw across. That bite is what grips on hard, icy snow. If both edges catch along most of the ski, the edge half of the tune is already done.</p>
+        </div>
+      </div>
+      <div class="cond-card">
+        <svg viewBox="0 0 400 190" role="img" aria-label="Fingernail sliding smoothly over a dull, rounded ski edge without catching">
+          <rect x="0" y="0" width="400" height="190" fill="#f6ecd2"/>
+          <rect x="30" y="128" width="340" height="26" rx="4" fill="#4a4234"/>
+          <path d="M30 128 L370 128 Q362 110 344 112 L56 112 Q38 110 30 128 Z" fill="#a89a7d"/>
+          <g transform="rotate(38 218 62)">
+            <rect x="196" y="18" width="44" height="72" rx="20" fill="#e8b08c"/>
+            <path d="M196 66 a22 16 0 0 0 44 0 l0 10 a22 10 0 0 1 -44 0 Z" fill="#f7e8da"/>
+          </g>
+          <path d="M262 92 q26 6 44 2" stroke="#8a5f10" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1 7"/>
+          <path d="M300 84 l12 10 l-14 4" stroke="#8a5f10" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <text x="16" y="30" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#8a5f10">DULL — IT SLIDES</text>
+        </svg>
+        <div class="cond-body">
+          <span class="cond-tag bad">Tune first</span>
+          <h3>Dull edge: your nail slides off</h3>
+          <p>A dull edge feels <b>rounded and smooth — your nail skates across it</b> and comes away clean. On soft snow you might not notice. On a hard morning or an icy traverse, that ski will not hold a turn. Dull edges are a tune, not a wax.</p>
+        </div>
+      </div>
+    </div>
+    <p>Check in a few places along each edge — under the binding is where wear concentrates. One dull patch near a rock strike is a small repair; dull from tip to tail means the ski has not seen a file in a long time.</p>
+  </article>
+</section>
+
+<!-- READY TO SKI -->
+<section aria-label="When used skis are ready to ski this weekend">
+  <article class="blog-article">
+    <h2 id="ready">When are used skis ready to ski this weekend?</h2>
+    <p class="blog-lede">A pair is ready to ski this weekend when it was <b>tuned recently — within its last few days on snow — and stored dry</b> ever since. That combination is what you are hoping the seller describes, and the base and edge checks above are how you confirm it.</p>
+    <ul class="checklist">
+      <li><b>The base is dark, even and glossy</b><span>No white, chalky dryness along the edges. The wax in the base has not oxidised away, so the ski will glide properly from the first run.</span></li>
+      <li><b>Both edges catch a fingernail</b><span>Sharp along most of their length, with no rust freckles. Rust means damp storage; sharp and bright means the edges were left waxed and dry.</span></li>
+      <li><b>It was stored dry, indoors</b><span>A closet, a rack, a dry corner of a house — not a damp garage floor or a wet ski bag. Storage is half of condition: a tuned ski stored wet can rust in a single off-season.</span></li>
+      <li><b>The tune is recent in ski days, not just in dates</b><span>“Tuned last season, skied twice since” is recent. “Tuned two seasons ago, skied forty days since” is not — wax wears off with use, roughly every few days on snow.</span></li>
+    </ul>
+    <p>On a pair like this, the honest pre-weekend routine is short: have the bindings checked and set for you, click in, and go. A quick wax is never wasted — it is cheap insurance for glide — but it is optional, not a condition of skiing. If this is the pair in front of you, spend your energy on the other checks instead: <a href="../judge-used-ski-condition/">how to judge used ski condition beyond the base and edges</a>, and <a href="../will-used-skis-fit-my-boots/">whether the bindings fit your boots</a>.</p>
+
+    <h2 id="tune-first">When should you budget a wax or a tune before your first day?</h2>
+    <p>Budget the work first when the ski's recent past is written on it — or when nobody can tell you its recent past at all.</p>
+    <ul class="checklist">
+      <li><b>Dry, white-looking base → at least a wax</b><span>A chalky base is dried-out base material. It is slow, it grabs in warm snow, and it keeps drying until it is waxed. If the edges are sharp, a wax alone fixes it.</span></li>
+      <li><b>Dull edges → a tune, not just a wax</b><span>Wax cannot sharpen steel. Edges that slide under a fingernail will slide on hard snow too. Edge work is the core of a shop tune.</span></li>
+      <li><b>Rust spots on the edges → a tune</b><span>Light surface rust is common after damp storage and comes off in a tune. It is also a clue about how the ski lived — check the rest of it a little more carefully.</span></li>
+      <li><b>It sat in a garage for seasons → a full tune</b><span>Years of sitting means dried base, oxidised edges, and dust in everything. Assume the full service and price the pair accordingly — the ski underneath is often perfectly good.</span></li>
+      <li><b>“Never tuned” or “no idea” → a full tune</b><span>Unknown history is treated the same as bad history. A tune resets the pair to a known starting point, and from then on you know exactly where it stands.</span></li>
+    </ul>
+    <p>None of these is a dealbreaker. A dry base and dull edges are <b>wear, not damage</b> — they are precisely what a tune exists to fix, and a fairly priced pair that needs one can be a better buy than a shiny pair with structural problems. The mistake is not buying a ski that needs a tune; it is buying one without knowing, and discovering it on an icy first run. Put the tune in the maths from the start: as the <a href="../break-even-owning-vs-renting/">break-even guide to owning vs. renting skis</a> puts it, the honest cost of owning is <b>used price + one tune</b> — and it is still usually less than a season of rentals.</p>
+    <div class="callout">
+      <div class="callout-title">Wax it yourself, or take it to a shop?</div>
+      <p>A wax is the one job many owners learn to do at home — an iron, a block of wax and a scraper are the whole kit, and it is genuinely satisfying. Edge work is different: files, guides and a practiced hand. For a first used pair, let a shop do the first full tune, then maintain the wax yourself between shop visits.</p>
+    </div>
+  </article>
+</section>
+
+<!-- SELLER QUESTION -->
+<section aria-label="What the seller's answer about the last tune tells you">
+  <article class="blog-article">
+    <h2 id="seller-question">“When was it last tuned?” — how the seller's answer tells you which ski you are buying</h2>
+    <p>Of all the questions in the <a href="../5-question-checklist/">5-question checklist smart used ski buyers ask</a>, this is the one whose answer predicts your first weekend. Sellers answer it in predictable ways — here is how to hear each one.</p>
+    <table class="dec-table">
+      <thead><tr><th scope="col">The seller says</th><th scope="col">What it usually means</th><th scope="col">Your move</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-h="Seller says">“Tuned at the end of last season, skied twice since”</td>
+          <td data-h="What it means">The best answer there is. Wax and edges are close to fresh, and the owner maintained the ski on a schedule.</td>
+          <td data-h="Your move"><span class="yes">Ski it this weekend</span> — verify with the base and fingernail checks, then just ski.</td>
+        </tr>
+        <tr>
+          <td data-h="Seller says">“Tuned before I listed them / tuned and never skied since”</td>
+          <td data-h="What it means">A seller who preps a ski for sale. The base should look freshly waxed — dark and glossy — which is easy to verify in photos.</td>
+          <td data-h="Your move"><span class="yes">Ski it this weekend</span> — if the base in the photos matches the claim.</td>
+        </tr>
+        <tr>
+          <td data-h="Seller says">“Waxed regularly, edges done a while ago”</td>
+          <td data-h="What it means">A cared-for ski whose edges may be the weak half. Glide will be fine; grip depends on the fingernail test.</td>
+          <td data-h="Your move"><span class="yes">Probably ski it</span> — check the edges; budget an edge tune if they slide.</td>
+        </tr>
+        <tr>
+          <td data-h="Seller says">“A couple of seasons ago, I think”</td>
+          <td data-h="What it means">Vague usually means longer. Expect a dried base even if the ski looks clean in photos.</td>
+          <td data-h="Your move"><span class="no">Budget a tune</span> — and let that be part of your price conversation.</td>
+        </tr>
+        <tr>
+          <td data-h="Seller says">“Never — they've just been in the garage”</td>
+          <td data-h="What it means">Honest, and common with low-use skis. The ski may have very few days on it — it just slept through them unprotected.</td>
+          <td data-h="Your move"><span class="no">Budget a full tune</span> — then judge the pair on its (often excellent) underlying condition.</td>
+        </tr>
+        <tr>
+          <td data-h="Seller says">“No idea — they were my partner's / I bought them used too”</td>
+          <td data-h="What it means">No history at all. Not a red flag about the ski, but you inherit all the uncertainty.</td>
+          <td data-h="Your move"><span class="no">Budget a full tune</span> — a tune turns an unknown pair into a known one.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Notice the pattern: the answer tells you about more than wax. Owners who can date their last tune usually stored the ski dry, know its days on snow, and can answer the rest of your questions just as precisely. A seller who cannot answer this one rarely answers the others well either — which is useful information about the pair, whichever way you decide. For the visual version of these checks — a dry base next to a freshly waxed one, and the fingernail test on camera — see <a href="../ski-pick-guide/videos/">the Ski Pick Videos on whether used skis need a wax or a tune</a>.</p>
+  </article>
+</section>
+
+<!-- DECISION TABLE + CHECKER -->
+<section aria-label="Ready to ski vs tune first: the decision table">
+  <article class="blog-article">
+    <h2 id="decision">Ready to ski vs. tune first: the decision table</h2>
+    <p>Everything above, on one table. Find your pair's row and you have your answer — and your budget line.</p>
+    <table class="dec-table">
+      <thead><tr><th scope="col">What you find</th><th scope="col">Verdict</th><th scope="col">Do this</th></tr></thead>
+      <tbody>
+        <tr><td data-h="What you find">Base dark and glossy · edges catch a fingernail · tuned within its last few ski days · stored dry</td><td data-h="Verdict"><span class="yes">Ready to ski</span></td><td data-h="Do this">Binding check, set release for you, ski this weekend. Optional quick wax.</td></tr>
+        <tr><td data-h="What you find">Base slightly pale · edges sharp · tuned last season, light use since</td><td data-h="Verdict"><span class="yes">Ready after a wax</span></td><td data-h="Do this">One hot wax — at home or in a shop — then ski.</td></tr>
+        <tr><td data-h="What you find">Base white and chalky · edges sharp</td><td data-h="Verdict"><span class="no">Wax first</span></td><td data-h="Do this">A proper hot wax (the base may drink two coats). Edges need nothing.</td></tr>
+        <tr><td data-h="What you find">Base fine · edges slide under a fingernail</td><td data-h="Verdict"><span class="no">Tune first</span></td><td data-h="Do this">Shop tune for the edges; wax is included or added at the end.</td></tr>
+        <tr><td data-h="What you find">Base dry · edges dull or rusty · sat in a garage for seasons</td><td data-h="Verdict"><span class="no">Full tune first</span></td><td data-h="Do this">Full shop tune before your first day — and price the pair with the tune included.</td></tr>
+        <tr><td data-h="What you find">History unknown · seller can't say when it was last tuned</td><td data-h="Verdict"><span class="no">Full tune first</span></td><td data-h="Do this">Treat unknown as untuned. The tune resets the pair to a known starting point.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="check-yours">Not sure which row is yours? Check your pair</h3>
+    <p>Answer the three checks honestly and get the verdict for the pair in front of you.</p>
+    <div class="checker">
+      <div class="panel" style="box-shadow:none">
+        <div class="field">
+          <label for="baseLook">The base looks… <span class="hint">— in good light, along the edges</span></label>
+          <select id="baseLook">
+            <option value="glossy">Dark, even and glossy</option>
+            <option value="pale">A little pale or faded</option>
+            <option value="dry">White, chalky and dry</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edgeFeel">The fingernail test says the edges are…</label>
+          <select id="edgeFeel">
+            <option value="sharp">Sharp — my nail catches</option>
+            <option value="mixed">Sharp in places, dull in others</option>
+            <option value="dull">Dull — my nail slides off</option>
+            <option value="rusty">Rusty in spots</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="history">The seller's answer to “when was it last tuned?”</label>
+          <select id="history">
+            <option value="recent">Recently — within its last few ski days</option>
+            <option value="season">Last season, light use since</option>
+            <option value="vague">Vague — “a while ago”</option>
+            <option value="never">Never, or no idea</option>
+          </select>
+        </div>
+      </div>
+      <div class="panel check-result" aria-live="polite" style="box-shadow:none">
+        <span class="verdict" id="checkVerdict">Ready to ski</span>
+        <div class="big" id="checkHeadline">—</div>
+        <p id="checkDetail">—</p>
+      </div>
+    </div>
+    <p>Whichever verdict you land on, one step never changes: <b>have a ski shop check the bindings and test the release settings for your weight and skier type before your first run.</b> A tune makes a ski glide and grip; the binding check is what makes it safe. If you are still assembling the whole kit, <a href="../what-else-do-you-need-besides-skis/">what else you need besides skis — poles, a helmet and that binding check</a> covers the rest of the list.</p>
+  </article>
+</section>
+
+<!-- RELATED GUIDES -->
+<section aria-label="More Renting to Owning guides">
+  <div class="sec-head">
+    <h2>More from Renting to Owning</h2>
+    <p>This guide is one chapter of the full renting-to-owning series. The hub ties it together; the chapters below answer the questions that come before and after this one.</p>
+  </div>
+  <div class="guide-grid">
+    <a class="link-card" href="../renting-to-owning/">
+      <span class="k">The hub</span>
+      <h3>Renting to Owning</h3>
+      <p>The full guide: when buying your first skis beats renting, with every chapter in order.</p>
+      <div class="go">Read the full guide →</div>
+    </a>
+    <a class="link-card" href="../judge-used-ski-condition/">
+      <span class="k">Condition</span>
+      <h3>How to Judge Used Ski Condition</h3>
+      <p>Year, days on snow, mounts and core shots — the full condition check beyond bases and edges.</p>
+      <div class="go">Judge a pair like a buyer →</div>
+    </a>
+    <a class="link-card" href="../break-even-owning-vs-renting/">
+      <span class="k">The maths</span>
+      <h3>When Owning Beats Renting</h3>
+      <p>The break-even maths — used price plus one tune vs. your season of rentals.</p>
+      <div class="go">Do the break-even maths →</div>
+    </a>
+    <a class="link-card" href="../will-used-skis-fit-my-boots/">
+      <span class="k">Boot fit</span>
+      <h3>Will Used Skis Fit My Boots?</h3>
+      <p>Demo vs. fixed bindings, BSL ranges and GripWalk — the other check to pass before you ski.</p>
+      <div class="go">Check binding fit →</div>
+    </a>
+  </div>
+</section>
+
+<!-- NEXT STEPS -->
+<section aria-label="Your next steps">
+  <div class="sec-head">
+    <h2>Put it to work</h2>
+    <p>Know your spec, shop the rack, and see the checks done on real skis.</p>
+  </div>
+  <div class="link-grid">
+    <a class="link-card" href="../ski-pick-guide/#finder">
+      <span class="k">Step 1 · Get your spec</span>
+      <h3>The Ski Finder</h3>
+      <p>Calculate your ideal used ski length and waist width from your height, weight, level and terrain — the numbers every listing should be judged against.</p>
+      <div class="go">Find my ski size →</div>
+    </a>
+    <a class="link-card" href="../ski-pick-guide/inventory/">
+      <span class="k">Step 2 · Shop the rack</span>
+      <h3>Current Ski Inventory</h3>
+      <p>Browse used skis for sale with photos, prices and specs — then ask each seller when their pair was last tuned.</p>
+      <div class="go">Browse used skis →</div>
+    </a>
+    <a class="link-card" href="../ski-pick-guide/videos/">
+      <span class="k">Step 3 · See it done</span>
+      <h3>Ski Pick Videos</h3>
+      <p>Short videos on the wax-or-tune check, the sizing rule, demo bindings and GripWalk fit — one real buyer question per video.</p>
+      <div class="go">Watch the videos →</div>
+    </a>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="fbrand">Follow the Powder — Used Skis: Wax or Tune</div>
+  <p><b>Used Skis: Wax or Tune</b> · A Follow the Powder Learn guide · Part of <a href="../renting-to-owning/">Renting to Owning</a> and the Ski Pick Guide, built from real buyer questions. This guide explains checks and services, not specific pairs — confirm price and availability on the inventory page.</p>
+  <p>Have binding release settings checked by a ski shop before you ski a used pair. For today's conditions, resorts and what to wear, head back to <a href="https://followthepowder.com">followthepowder.com</a>.</p>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+/* ---- Ski Pick Guide dropdown (top nav) ---- */
+var dd = document.getElementById('guideDropdown');
+var btn = document.getElementById('guideMenuBtn');
+if (dd && btn){
+  function setOpen(open){
+    dd.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var willOpen = !dd.classList.contains('open');
+    if (willOpen) dd.classList.remove('no-hover');
+    setOpen(willOpen);
+  });
+  dd.querySelectorAll('.ftp-drop-menu a').forEach(function(a){
+    a.addEventListener('click', function(){
+      setOpen(false);
+      a.blur();
+      dd.classList.add('no-hover');
+    });
+  });
+  dd.addEventListener('mouseleave', function(){ dd.classList.remove('no-hover'); });
+  document.addEventListener('click', function(e){
+    if (!dd.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') setOpen(false);
+  });
+}
+/* ---- Ready-to-ski checker ---- */
+function checkPair(){
+  var base = document.getElementById('baseLook').value;
+  var edge = document.getElementById('edgeFeel').value;
+  var hist = document.getElementById('history').value;
+  var verdict = document.getElementById('checkVerdict');
+  var headline = document.getElementById('checkHeadline');
+  var detail = document.getElementById('checkDetail');
+  var score = 0;
+  if (base === 'pale') score += 1;
+  if (base === 'dry') score += 2;
+  if (edge === 'mixed') score += 1;
+  if (edge === 'dull') score += 2;
+  if (edge === 'rusty') score += 2;
+  if (hist === 'season') score += 1;
+  if (hist === 'vague') score += 2;
+  if (hist === 'never') score += 3;
+  if (score <= 1){
+    verdict.textContent = 'Ready to ski';
+    verdict.className = 'verdict';
+    headline.textContent = 'Ski it this weekend';
+    detail.innerHTML = 'Recent tune, healthy base, edges that bite — this pair needs nothing before its first day beyond the standard <b>binding check and release test</b>. A quick wax is optional, not required.';
+  } else if (score <= 3 && edge !== 'dull' && edge !== 'rusty'){
+    verdict.textContent = 'Wax first';
+    verdict.className = 'verdict tune';
+    headline.textContent = 'One wax, then ski';
+    detail.innerHTML = 'The edges are doing their job, but the base wants feeding. <b>One hot wax</b> — at home or in a shop — and this pair is ready. Budget the wax, not a full tune.';
+  } else {
+    verdict.textContent = 'Tune first';
+    verdict.className = 'verdict tune';
+    headline.textContent = 'Budget a full tune';
+    detail.innerHTML = 'Between the base, the edges and the history, this pair wants a <b>full shop tune before your first day</b>. That is wear, not damage — just price it in: used price + one tune is the honest cost of the pair.';
+  }
+}
+['baseLook','edgeFeel','history'].forEach(function(id){
+  document.getElementById(id).addEventListener('change', checkPair);
+});
+checkPair();
+})();
+</script>
+</body>
+</html>
