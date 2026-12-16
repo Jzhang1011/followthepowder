@@ -11,7 +11,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Demo bindings slide to fit any adult boot size. Fixed bindings are drilled for one size. Watch the 50-second guide and read the full transcript." />
+<meta name="description" content="Demo bindings slide to fit any adult boot size. Fixed bindings are drilled for one size. Watch the 50-second guide." />
 <link rel="icon" href="data:," />
 <title>Will These Bindings Fit My Boots? Demo vs Fixed Bindings — Follow the Powder</title>
 <style>
@@ -140,6 +140,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     box-shadow:0 2px 14px rgba(25,34,44,.05);
   }
 
+  /* Share */
+  .share-bar{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    margin:0 0 22px;
+  }
+  .share-label{
+    font-size:.82rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--muted); margin-right:2px;
+  }
+  .share-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    text-decoration:none; font-weight:700; font-size:.9rem;
+    padding:9px 14px; border-radius:999px; min-height:44px;
+    border:1px solid var(--line); background:#fff; color:var(--navy);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .share-btn:hover{ border-color:#cdbf9f; background:var(--accent-soft); }
+  .share-btn svg{ width:17px; height:17px; flex:0 0 auto; }
+
+  /* Video + takeaways side by side */
+  .video-layout{
+    display:grid; grid-template-columns:minmax(300px,380px) 1fr;
+    gap:22px; align-items:stretch; margin-bottom:22px;
+  }
+  .video-layout .video-card, .video-layout .takeaways{ margin-bottom:0; }
+
   /* Video */
   .video-card{ padding:22px 22px 18px; margin-bottom:22px; }
   .video-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
@@ -155,7 +181,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   /* Takeaways */
   .takeaways{ padding:26px 28px 10px; margin-bottom:22px; border-top:4px solid var(--accent); }
-  .takeaways h2, .transcript h2, .next h2{
+  .takeaways h2, .next h2{
     font-family:var(--serif); font-size:1.55rem; margin:0 0 6px; color:var(--navy); line-height:1.2;
   }
   .takeaways .sub{ color:var(--muted); margin:0 0 18px; }
@@ -178,14 +204,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     font-family:var(--serif); font-size:1.05rem;
   }
   .rule-line b{ color:#f2c979; }
-
-  /* Transcript */
-  .transcript{ padding:26px 28px 12px; margin-bottom:22px; }
-  .transcript .sub{ color:var(--muted); margin:0 0 16px; font-size:.94rem; }
-  .transcript p{ font-size:1.06rem; line-height:1.75; color:#26323d; margin:0 0 16px; }
-  .transcript p:first-of-type::first-letter{
-    font-family:var(--serif); font-size:1.4em; font-weight:700; color:var(--navy);
-  }
 
   /* Next cards */
   .next{ margin:30px 0 10px; }
@@ -215,6 +233,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .footer-links a:hover{ color:#fff; text-decoration:underline; }
   .footer-bottom{ padding-top:18px; font-size:.86rem; color:#93a3b0; display:flex; gap:12px; flex-wrap:wrap; justify-content:space-between; }
 
+  @media (max-width:860px){
+    .video-layout{ grid-template-columns:1fr; }
+    .video-layout .player{ width:min(360px, 100%); }
+  }
   @media (max-width:640px){
     .header-inner{ gap:10px; }
     .brand{ font-size:1.08rem; }
@@ -222,7 +244,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .main-nav > a, .dropdown-toggle{ padding:8px 9px; font-size:.9rem; }
     .dropdown-menu{ left:0; right:auto; }
     .header-actions{ margin-left:0; }
-    .takeaways,.transcript{ padding:22px 20px 8px; }
+    .takeaways{ padding:22px 20px 8px; }
     .video-card{ padding:16px 14px 14px; }
     .link-grid{ grid-template-columns:1fr; }
     .article{ padding-top:24px; }
@@ -239,14 +261,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="https://followthepowder.com/" aria-label="Follow the Powder home"><span class="brand-mark" aria-hidden="true">❄</span>Follow the Powder</a>
+    <a class="brand" href="/" aria-label="Follow the Powder home"><span class="brand-mark" aria-hidden="true">❄</span>Follow the Powder</a>
 
     <nav class="main-nav" aria-label="Main">
-      <a href="https://followthepowder.com/">Resorts</a>
-      <a href="https://followthepowder.com/what-to-wear/">What to Wear</a>
-      <a href="https://followthepowder.com/learn/" aria-current="page">Learn</a>
+      <a href="/">Resorts</a>
+      <a href="/what-to-wear/">What to Wear</a>
+      <a href="/learn/" aria-current="page">Learn</a>
       <div class="dropdown" id="guideDropdown">
         <button class="dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" id="guideToggle">
           Ski Pick Guide <span class="chev" aria-hidden="true">▾</span>
@@ -262,7 +285,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="header-actions">
       <span class="pill" aria-label="Language: English">EN</span>
       <span class="pill" aria-label="Units: Fahrenheit and inches">°F · In</span>
-      <a class="cta-pill" href="https://followthepowder.com/?plan=1">Plan My Ski Day</a>
+      <a class="cta-pill" href="/?plan=1">Plan My Ski Day</a>
     </div>
   </div>
 </header>
@@ -270,7 +293,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="wrap">
   <article class="article">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="https://followthepowder.com/learn/">Learn</a><span aria-hidden="true">›</span>
+      <a href="/learn/">Learn</a><span aria-hidden="true">›</span>
       <a href="../ski-pick-guide/">Ski Pick Guide</a><span aria-hidden="true">›</span>
       <span>Bindings video</span>
     </nav>
@@ -286,9 +309,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="meta">
       <span>Follow the Powder</span><span class="dot" aria-hidden="true"></span>
       <span>Published December 15, 2026</span><span class="dot" aria-hidden="true"></span>
-      <span>Video + transcript</span>
+      <span>Video guide</span>
     </div>
 
+    <div class="share-bar" aria-label="Share this page">
+      <span class="share-label">Share</span>
+      <a class="share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ffollowthepowder.com%2Flearn%2Fwill-these-bindings-fit-my-boots%2F&amp;text=Will%20These%20Bindings%20Fit%20My%20Boots%3F%20Demo%20vs%20Fixed%20Bindings" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        X
+      </a>
+      <a class="share-btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Share on Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+      <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffollowthepowder.com%2Flearn%2Fwill-these-bindings-fit-my-boots%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+        Facebook
+      </a>
+      <a class="share-btn" href="https://www.youtube.com/watch?v=TLTY984VIt0" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.3-.4-4.8a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.4A2.5 2.5 0 0 0 1.4 7.2C1 8.7 1 12 1 12s0 3.3.4 4.8a2.5 2.5 0 0 0 1.8 1.8c1.5.4 8.8.4 8.8.4s7.3 0 8.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.8.4-4.8zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>
+        YouTube
+      </a>
+    </div>
+
+    <div class="video-layout">
     <section class="card video-card" aria-label="Video">
       <div class="video-head">
         <h2>Watch: Demo vs fixed bindings</h2>
@@ -337,15 +381,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span><b>Fixed</b> = one boot size</span>
       </div>
     </section>
-
-    <section class="card transcript" aria-labelledby="transcript-title">
-      <h2 id="transcript-title">Transcript</h2>
-      <p class="sub">Full transcript of the video above.</p>
-      <p>The question every buyer asks: will these bindings fit my boots? If they&rsquo;re demo bindings — yes.</p>
-      <p>Demo bindings slide to fit any adult boot size. You lift this tab, slide the heel, lock it. Ten seconds.</p>
-      <p>Fixed bindings are different. They&rsquo;re drilled for one boot size. If your boots don&rsquo;t match, a shop has to remount them.</p>
-      <p>So when you message a seller, ask one thing: demo or fixed? Demo means any boot. Fixed means one boot size.</p>
-    </section>
+    </div>
 
     <section class="next" aria-labelledby="next-title">
       <h2 id="next-title">Keep going</h2>
@@ -377,9 +413,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="footer-links">
         <div>
           <h3>Explore</h3>
-          <a href="https://followthepowder.com/">Resorts</a>
-          <a href="https://followthepowder.com/what-to-wear/">What to Wear</a>
-          <a href="https://followthepowder.com/learn/">Learn</a>
+          <a href="/">Resorts</a>
+          <a href="/what-to-wear/">What to Wear</a>
+          <a href="/learn/">Learn</a>
         </div>
         <div>
           <h3>Ski Pick Guide</h3>
