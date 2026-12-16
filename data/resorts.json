@@ -4721,6 +4721,100 @@
     -149.08914,
     60.9806
    ]
+  },
+  "i70-baltimore-frederick": {
+   "name": {
+    "en": "I-70 (Baltimore \u2192 Frederick)",
+    "zh": "I-70\uff08\u5df4\u5c14\u7684\u6469 \u2192 \u5f17\u96f7\u5fb7\u91cc\u514b\uff09"
+   },
+   "routes": [
+    "I-70"
+   ],
+   "bbox": [
+    -77.45,
+    39.3,
+    -76.65,
+    39.55
+   ]
+  },
+  "us15-frederick-emmitsburg": {
+   "name": {
+    "en": "US-15 (Frederick \u2192 Emmitsburg)",
+    "zh": "US-15\uff08\u5f17\u96f7\u5fb7\u91cc\u514b \u2192 \u57c3\u7c73\u8328\u5821\uff09"
+   },
+   "routes": [
+    "US-15",
+    "U.S. 15"
+   ],
+   "bbox": [
+    -77.45,
+    39.4,
+    -77.2,
+    39.75
+   ]
+  },
+  "pa16-emmitsburg-liberty": {
+   "name": {
+    "en": "PA-16 / MD-140 (Emmitsburg \u2192 Liberty Mountain)",
+    "zh": "PA-16 / MD-140\uff08\u57c3\u7c73\u8328\u5821 \u2192 Liberty Mountain\uff09"
+   },
+   "routes": [
+    "PA-16",
+    "MD-140"
+   ],
+   "bbox": [
+    -77.45,
+    39.68,
+    -77.3,
+    39.8
+   ]
+  },
+  "i64-charleston-lewisburg": {
+   "name": {
+    "en": "I-64 (Charleston \u2192 Lewisburg)",
+    "zh": "I-64\uff08\u67e5\u5c14\u65af\u987f \u2192 \u5218\u6613\u65af\u5821\uff09"
+   },
+   "routes": [
+    "I-64"
+   ],
+   "bbox": [
+    -81.75,
+    37.75,
+    -80.4,
+    38.4
+   ]
+  },
+  "us219-lewisburg-marlinton": {
+   "name": {
+    "en": "US-219 (Lewisburg \u2192 Marlinton)",
+    "zh": "US-219\uff08\u5218\u6613\u65af\u5821 \u2192 \u9a6c\u6797\u987f\uff09"
+   },
+   "routes": [
+    "US-219",
+    "U.S. 219"
+   ],
+   "bbox": [
+    -80.45,
+    37.8,
+    -79.95,
+    38.25
+   ]
+  },
+  "wv66-marlinton-snowshoe": {
+   "name": {
+    "en": "WV-66 / Snowshoe Drive (Marlinton \u2192 Snowshoe)",
+    "zh": "WV-66 / Snowshoe Drive\uff08\u9a6c\u6797\u987f \u2192 Snowshoe\uff09"
+   },
+   "routes": [
+    "WV-66",
+    "Snowshoe Drive"
+   ],
+   "bbox": [
+    -80.1,
+    38.2,
+    -79.9,
+    38.45
+   ]
   }
  },
  "resorts": [
@@ -11735,6 +11829,132 @@
    "summitSource": "Summit 1,476 ft / 450 m (Blue Mountain)",
    "baseSource": "Base 755 ft / 230 m (Blue Mountain)",
    "wxGroup": 25
+  },
+  {
+   "id": "liberty",
+   "ticket": {"from": 105, "currency": "USD", "url": "https://www.libertymountainresort.com/plan-your-trip/lift-access/tickets.aspx", "asOf": "2026-12-16"},
+   "name": {
+    "en": "Liberty Mountain Resort",
+    "zh": "Liberty Mountain Resort\uff08\u81ea\u7531\u5c71\uff09"
+   },
+   "short": "Liberty",
+   "passes": [
+    "epic"
+   ],
+   "region": "NE",
+   "tz": "America/New_York",
+   "lat": 39.7608,
+   "lon": -77.3708,
+   "baseElevM": 174,
+   "summitElevM": 363,
+   "driveMin": 85,
+   "driveSource": "Road-distance estimate from BWI airport, no traffic (2026-12-16)",
+   "gateway": "BWI",
+   "routeNote": {
+    "en": "BWI \u2192 I-70 W \u2192 US-15 N \u2192 MD-140 W / PA-16 W to Liberty Mountain Resort.",
+    "zh": "\u5df4\u5c14\u7684\u6469\u673a\u573a \u2192 I-70 \u897f \u2192 US-15 \u5317 \u2192 MD-140 \u897f / PA-16 \u897f\u5230 Liberty Mountain Resort\u3002"
+   },
+   "route": [
+    {
+     "seg": "i70-baltimore-frederick",
+     "closure": "caution"
+    },
+    {
+     "seg": "us15-frederick-emmitsburg",
+     "closure": "caution"
+    },
+    {
+     "seg": "pa16-emmitsburg-liberty",
+     "closure": "nogo"
+    }
+   ],
+   "links": {
+    "site": "https://www.libertymountainresort.com/",
+    "webcams": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/mountain-cams.aspx",
+    "report": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx"
+   },
+   "webcams": [],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Liberty_Mountain_Resort_front.JPG/960px-Liberty_Mountain_Resort_front.JPG",
+    "credit": "Baileypalblue",
+    "license": "Public domain",
+    "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Liberty_Mountain_Resort_front.JPG"
+   },
+   "parking": {
+    "lat": 39.7608,
+    "lon": -77.3708
+   },
+   "summitLat": 39.7658,
+   "summitLon": -77.3745,
+   "summitSource": "Summit 1,190 ft / 363 m (Liberty Mountain Resort)",
+   "baseSource": "Base 570 ft / 174 m (Liberty Mountain Resort)",
+   "wxGroup": 26
+  },
+  {
+   "id": "snowshoe",
+   "ticket": {"from": 100, "currency": "USD", "url": "https://www.snowshoemtn.com/plan-your-trip/lift-tickets-season-pass", "asOf": "2026-12-16"},
+   "name": {
+    "en": "Snowshoe Mountain",
+    "zh": "Snowshoe Mountain\uff08\u96ea\u978b\u5c71\uff09"
+   },
+   "short": "Snowshoe",
+   "passes": [
+    "ikon"
+   ],
+   "region": "NE",
+   "tz": "America/New_York",
+   "lat": 38.40889,
+   "lon": -79.99472,
+   "baseElevM": 1020,
+   "summitElevM": 1478,
+   "driveMin": 160,
+   "driveSource": "Road-distance estimate from CRW airport, no traffic (2026-12-16)",
+   "gateway": "CRW",
+   "routeNote": {
+    "en": "CRW \u2192 I-64 E \u2192 US-219 N \u2192 WV-66 E / Snowshoe Drive to Snowshoe Mountain. The Village sits at the summit.",
+    "zh": "\u67e5\u5c14\u65af\u987f\u673a\u573a \u2192 I-64 \u4e1c \u2192 US-219 \u5317 \u2192 WV-66 \u4e1c / Snowshoe Drive \u5230 Snowshoe Mountain\u3002\u6751\u5e84\u4f4d\u4e8e\u5c71\u9876\u3002"
+   },
+   "route": [
+    {
+     "seg": "i64-charleston-lewisburg",
+     "closure": "caution"
+    },
+    {
+     "seg": "us219-lewisburg-marlinton",
+     "closure": "caution"
+    },
+    {
+     "seg": "wv66-marlinton-snowshoe",
+     "closure": "nogo"
+    }
+   ],
+   "links": {
+    "site": "https://www.snowshoemtn.com/",
+    "webcams": "https://www.snowshoemtn.com/media-room/village-camera",
+    "report": "https://www.snowshoemtn.com/mountain-info/mountain-report"
+   },
+   "webcams": [],
+   "intel": null,
+   "intelFrom": "catalog",
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Top_of_Snowshoe_Western_Territory.jpg/960px-Top_of_Snowshoe_Western_Territory.jpg",
+    "credit": "VermontPowderKing",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Top_of_Snowshoe_Western_Territory.jpg"
+   },
+   "parking": {
+    "lat": 38.40889,
+    "lon": -79.99472
+   },
+   "summitLat": 38.40889,
+   "summitLon": -79.99472,
+   "summitSource": "Summit 4,848 ft / 1,478 m (Snowshoe Mountain, top of lifts)",
+   "baseSource": "Base 3,348 ft / 1,020 m (Snowshoe Mountain)",
+   "wxGroup": 26
   }
  ],
  "cameras": [

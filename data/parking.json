@@ -3822,6 +3822,92 @@
       "tz": "America/New_York",
       "checked": "2026-12-01",
       "notes": []
+    },
+    "liberty": {
+      "headline": "Free parking at the base",
+      "today": [
+        {
+          "status": "free",
+          "label": "free surface lots at the base, no reservation"
+        }
+      ],
+      "infoUrl": "https://www.libertymountainresort.com/",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.libertymountainresort.com/"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Base lots",
+          "group": "free",
+          "price": "Free",
+          "when": "Free surface parking at the base lodge. No paid or reservation program was published when checked Dec 16, 2026."
+        }
+      ],
+      "tz": "America/New_York",
+      "checked": "2026-12-16",
+      "notes": [
+        "Day-trip hill an hour from DC and Baltimore; lots fill on weekend mornings."
+      ]
+    },
+    "snowshoe": {
+      "headline": "Free lots C–E; Lot A paid Thu–Sun",
+      "today": [
+        {
+          "status": "free",
+          "label": "free parking in Top of the World Lots C, D and E, at Silver Creek and The Inn — free shuttle"
+        },
+        {
+          "status": "paid",
+          "label": "Top of the World Lot A: free Mon–Wed (non-holiday), $10 Thu–Fri, $20 Sat–Sun, $25 holidays; Ikon and Snowshoe Unlimited passholders park free"
+        }
+      ],
+      "infoUrl": "https://www.snowshoemtn.com/discover-snowshoe/getting-here/shuttle-service-and-parking",
+      "moreBookings": [],
+      "sources": [
+        {
+          "url": "https://www.snowshoemtn.com/discover-snowshoe/getting-here/shuttle-service-and-parking"
+        }
+      ],
+      "lots": [
+        {
+          "name": "Top of the World Lots C, D and E",
+          "group": "free",
+          "price": "Free",
+          "when": "Free at all times, with free on-mountain shuttle to the Village."
+        },
+        {
+          "name": "Silver Creek and The Inn at Snowshoe",
+          "group": "free",
+          "price": "Free",
+          "when": "Free at all times, with free shuttle."
+        },
+        {
+          "name": "Top of the World Lot A",
+          "group": "paid",
+          "price": "$10–$25 / day",
+          "when": "Paid from Dec 10, 2026: free Mon–Wed (non-holiday), $10 Thu–Fri, $20 Sat–Sun, $25 holiday periods. Ikon and Snowshoe Unlimited passholders park free. Card only."
+        },
+        {
+          "name": "Skidder Lot (premium, by The Depot)",
+          "group": "paid",
+          "price": "$40 / day",
+          "when": "Premium day parking slopeside by The Depot; free Mon–Wed (non-holiday). Card only."
+        },
+        {
+          "name": "Village Lot",
+          "group": "lodging",
+          "price": "Lodging guests only",
+          "when": "Reserved for Village lodging homeowners and guests."
+        }
+      ],
+      "tz": "America/New_York",
+      "checked": "2026-12-16",
+      "notes": [
+        "2026/27 winter policy. The Village sits at the summit; day parking is at Top of the World or Silver Creek with a free shuttle."
+      ]
     }
   }
 }

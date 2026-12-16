@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-26",
+ "updated": "2026-12-16",
  "note": "Coordinates and elevations from each resort's Wikipedia infobox (src) unless detail=full (verified in resorts.json) or noted; pass membership from ikonpass.com, epicpass.com and indypass.com for the 2026/27 season. passes:[] = none of Ikon, Epic or Indy. Photos: Wikimedia Commons, licence + author in photo{}; no photo = neutral placeholder.",
  "regions": [
   {
@@ -2595,6 +2595,73 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Whiteface_Mountain_from_Lake_Placid_Airport.JPG"
    }
+  }  ,
+  {
+   "id": "liberty",
+   "ticket": {"from": 105, "currency": "USD", "url": "https://www.libertymountainresort.com/plan-your-trip/lift-access/tickets.aspx", "asOf": "2026-12-16"},
+   "name": "Liberty Mountain Resort",
+   "aliases": [
+    "Liberty Mountain",
+    "Ski Liberty"
+   ],
+   "city": "Fairfield",
+   "state": "PA",
+   "country": "US",
+   "region": "northeast",
+   "range": "South Mountain",
+   "passes": [
+    "epic"
+   ],
+   "lat": 39.7608,
+   "lon": -77.3708,
+   "baseElevM": 174,
+   "summitElevM": 363,
+   "tz": "America/New_York",
+   "url": "https://www.libertymountainresort.com/",
+   "detail": "full",
+   "src": "https://en.wikipedia.org/wiki/Liberty_Mountain_Resort",
+   "summitLat": 39.7658,
+   "summitLon": -77.3745,
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Liberty_Mountain_Resort_front.JPG/960px-Liberty_Mountain_Resort_front.JPG",
+    "credit": "Baileypalblue",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Liberty_Mountain_Resort_front.JPG"
+   },
+   "report": {"p": "vail", "host": "www.libertymountainresort.com", "terrain": "/the-mountain/mountain-conditions/lift-and-terrain-status.aspx", "snow": "/the-mountain/mountain-conditions/snow-and-weather-report.aspx"}
+  },
+  {
+   "id": "snowshoe",
+   "ticket": {"from": 100, "currency": "USD", "url": "https://www.snowshoemtn.com/plan-your-trip/lift-tickets-season-pass", "asOf": "2026-12-16"},
+   "name": "Snowshoe Mountain",
+   "aliases": [
+    "Snowshoe"
+   ],
+   "city": "Snowshoe",
+   "state": "WV",
+   "country": "US",
+   "region": "northeast",
+   "range": "Allegheny Mountains",
+   "passes": [
+    "ikon"
+   ],
+   "lat": 38.40889,
+   "lon": -79.99472,
+   "baseElevM": 1020,
+   "summitElevM": 1478,
+   "tz": "America/New_York",
+   "url": "https://www.snowshoemtn.com/",
+   "detail": "full",
+   "src": "https://en.wikipedia.org/wiki/Snowshoe_Mountain",
+   "summitLat": 38.40889,
+   "summitLon": -79.99472,
+   "photo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Top_of_Snowshoe_Western_Territory.jpg/960px-Top_of_Snowshoe_Western_Territory.jpg",
+    "credit": "VermontPowderKing",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Top_of_Snowshoe_Western_Territory.jpg"
+   },
+   "report": {"p": "mtnpowder", "ids": [2]}
   }
  ]
 }

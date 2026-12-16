@@ -1,6 +1,6 @@
 # Follow the Powder
 
-> Live ski conditions for 77 North American resorts: fresh snow in the last 24 hours, base depth, terrain open, lifts, road conditions, and what to wear — updated every 15 minutes.
+> Live ski conditions for 79 North American resorts: fresh snow in the last 24 hours, base depth, terrain open, lifts, road conditions, and what to wear — updated every 15 minutes.
 
 ## Live data
 
@@ -80,9 +80,11 @@
 - [Hunter Mountain](https://followthepowder.com/resorts/hunter/): Hunter, NY, US (Catskill Mountains)
 - [Jay Peak](https://followthepowder.com/resorts/jay-peak/): Jay, VT, US (Green Mountains)
 - [Killington](https://followthepowder.com/resorts/killington/): Killington, VT, US (Green Mountains)
+- [Liberty Mountain Resort](https://followthepowder.com/resorts/liberty/): Fairfield, PA, US (South Mountain)
 - [Loon Mountain](https://followthepowder.com/resorts/loon/): Lincoln, NH, US (White Mountains)
 - [Mount Snow](https://followthepowder.com/resorts/mount-snow/): West Dover, VT, US (Green Mountains)
 - [Okemo](https://followthepowder.com/resorts/okemo/): Ludlow, VT, US (Green Mountains)
+- [Snowshoe Mountain](https://followthepowder.com/resorts/snowshoe/): Snowshoe, WV, US (Allegheny Mountains)
 - [Stowe](https://followthepowder.com/resorts/stowe/): Stowe, VT, US (Green Mountains)
 - [Stratton](https://followthepowder.com/resorts/stratton/): Stratton, VT, US (Green Mountains)
 - [Sugarbush](https://followthepowder.com/resorts/sugarbush/): Warren, VT, US (Green Mountains)
