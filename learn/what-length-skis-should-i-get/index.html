@@ -68,6 +68,16 @@ button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]
 .post-meta .tag{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--blue-soft);color:var(--blue);letter-spacing:.02em}
 .lede{font-size:17.5px;color:var(--muted);max-width:66ch;margin:10px 0 0}
 .lede strong{color:var(--ink)}
+/* share bar — top of page, above the video */
+.share-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.share-label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.share-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;box-shadow:var(--shadow);line-height:1}
+.share-btn svg{width:18px;height:18px;flex:0 0 auto;display:block}
+.share-btn:hover{background:var(--surface2);border-color:var(--blue);color:var(--blue)}
+.share-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* video + takeaways — side by side on desktop */
+.hero-split{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:stretch;margin:22px 0 0}
+.hero-split .video-card,.hero-split .takeaways{margin:0}
 /* video player — vertical 9:16 */
 .video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:26px 0 0}
 .video-frame{max-width:330px;margin:0 auto;width:100%}
@@ -86,13 +96,6 @@ button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]
 .takeaways li b{color:var(--ink)}
 .takeaways li span{color:var(--muted)}
 .takeaways li span b{color:var(--ink)}
-/* transcript */
-.transcript{margin:34px 0 0}
-.transcript h2{font-size:clamp(26px,4vw,34px)}
-.transcript .sub{color:var(--muted);font-size:15px;margin:8px 0 16px}
-.transcript-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px}
-.transcript-card p{font-size:17px;line-height:1.75;margin:0 0 16px}
-.transcript-card p:last-child{margin-bottom:0}
 /* cross links */
 .link-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:34px 0 0}
 .link-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);display:block}
@@ -116,11 +119,17 @@ footer a{color:#fff}
   .ftp-drop-menu{left:0;transform:none;top:calc(100% + 8px)}
   .link-grid{grid-template-columns:1fr}
 }
+@media (max-width:760px){
+  .hero-split{grid-template-columns:1fr}
+  .hero-split .video-frame{max-width:340px}
+}
 @media (max-width:560px){
   .crumb{display:none}
   .video-card{padding:14px}
-  .transcript-card{padding:20px}
   .takeaways{padding:18px 20px}
+  .share-bar{gap:8px}
+  .share-btn{padding:8px 12px;font-size:13.5px}
+  .share-label{width:100%;margin-right:0}
 }
 </style>
 </head>
@@ -129,6 +138,7 @@ footer a{color:#fff}
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQH2HB5M"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
 <header class="ftp-header"><div class="ftp-bar">
   <a class="ftp-logo" href="https://followthepowder.com/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 22 L13 11 L17.5 17.5 L20.5 13.5 L26 22 Z" fill="#fff"/></svg> Follow the Powder</a>
   <nav class="ftp-links" aria-label="Follow the Powder">
@@ -162,13 +172,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="lede">Six-four, 175 pounds, intermediate skier — what length? Stand the ski up next to you and use the <strong>chin-to-nose rule</strong>: the right length for your level, plus the right waist width for where you ski.</p>
   </div>
 
+  <div class="share-bar" aria-label="Share this page">
+    <span class="share-label">Share</span>
+    <a class="share-btn" href="https://twitter.com/intent/tweet?text=What%20Length%20Skis%20Should%20I%20Get%3F%20The%20Chin-to-Nose%20Rule&amp;url=https%3A%2F%2Ffollowthepowder.com%2Flearn%2Fwhat-length-skis-should-i-get%2F" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L24.2 22h-6.3l-4.9-6.4L7.4 22H4.2l7.3-8.3L3.6 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg><span>X</span></a>
+    <a class="share-btn" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Share on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+    <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffollowthepowder.com%2Flearn%2Fwhat-length-skis-should-i-get%2F" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg><span>Facebook</span></a>
+    <a class="share-btn" href="https://youtube.com/shorts/sgf8nxQGIoE" target="_blank" rel="noopener" aria-label="Watch and share on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg><span>YouTube</span></a>
+  </div>
+
+  <div class="hero-split">
   <div class="video-card">
     <div class="video-frame">
       <div class="ratio">
         <iframe src="https://www.youtube.com/embed/sgf8nxQGIoE" title="What Length Skis Should I Get? The Chin-to-Nose Rule" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
-    <p class="video-cap">Watch on <a href="https://youtube.com/shorts/sgf8nxQGIoE" target="_blank" rel="noopener">YouTube</a> · Full transcript below</p>
+    <p class="video-cap">Watch on <a href="https://youtube.com/shorts/sgf8nxQGIoE" target="_blank" rel="noopener">YouTube</a></p>
   </div>
 
   <section class="takeaways" aria-labelledby="takeaways-h">
@@ -181,16 +200,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><span class="tick" aria-hidden="true">✓</span><span><b>Match the waist to where you ski:</b> East Coast groomers, <b>80–90mm</b> underfoot. Out West, <b>90–100mm</b>.</span></li>
     </ul>
   </section>
-
-  <section class="transcript" aria-labelledby="transcript-h">
-    <h2 id="transcript-h">Transcript</h2>
-    <p class="sub">The full video, word for word.</p>
-    <div class="transcript-card">
-      <p>Six-four, 175 pounds, intermediate skier — what length? Here's the rule I give everyone. Stand the ski up next to you. Intermediate: between your chin and your nose. Advanced intermediate: nose to the top of your head.</p>
-      <p>Zayden was looking at a 168. For his size, that's too short — he'd outgrow it on the first run. And where you ski matters. East Coast groomers, go 80 to 90 underfoot. Out West, 90 to 100.</p>
-      <p>So: chin to nose, right waist for where you ski. That's the length.</p>
-    </div>
-  </section>
+  </div>
 
   <div class="link-grid">
     <a class="link-card" href="../ski-pick-guide/">
