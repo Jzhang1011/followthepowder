@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WQH2HB5M');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Demo bindings slide to fit any adult boot size. Fixed bindings are drilled for one size. Watch the 50-second guide and read the full transcript." />
+<link rel="icon" href="data:," />
+<title>Will These Bindings Fit My Boots? Demo vs Fixed Bindings — Follow the Powder</title>
+<style>
+  :root{
+    --cream:#f6f4ef;
+    --navy:#19222c;
+    --navy-2:#222f3d;
+    --ink:#1c2733;
+    --muted:#5b6a76;
+    --line:#e5e0d5;
+    --card:#ffffff;
+    --accent:#b7792b;
+    --accent-soft:#fdf6e9;
+    --teal:#1f5c57;
+    --radius:18px;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  button,[role="button"],summary{ min-height:2.25rem; }
+
+  /* ---------- Header ---------- */
+  .site-header{
+    background:var(--navy);
+    color:#fff;
+    position:sticky; top:0; z-index:50;
+    box-shadow:0 1px 0 rgba(0,0,0,.15);
+  }
+  .header-inner{
+    max-width:1120px; margin:0 auto;
+    padding:0 20px;
+    min-height:64px;
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+    padding-top:10px; padding-bottom:10px;
+  }
+  .brand{
+    font-family:var(--serif);
+    font-size:1.22rem; font-weight:700; letter-spacing:.01em;
+    text-decoration:none; white-space:nowrap; line-height:1;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand-mark{
+    width:30px; height:30px; border-radius:50%;
+    background:#fff; color:var(--navy);
+    display:grid; place-items:center; font-size:17px; flex:0 0 auto;
+  }
+  .main-nav{
+    display:flex; align-items:center; gap:4px; flex-wrap:wrap;
+    margin-left:6px;
+  }
+  .main-nav > a, .dropdown-toggle{
+    color:#e8edf1; text-decoration:none; font-size:.94rem; font-weight:600;
+    padding:9px 11px; border-radius:999px; background:none; border:0; cursor:pointer;
+    font-family:var(--sans); display:inline-flex; align-items:center; gap:6px;
+    min-height:40px;
+  }
+  .main-nav > a:hover, .dropdown-toggle:hover{ background:rgba(255,255,255,.10); color:#fff; }
+  .main-nav > a[aria-current="page"]{ background:rgba(255,255,255,.14); color:#fff; }
+  .dropdown{ position:relative; }
+  .dropdown-toggle .chev{ font-size:.7rem; opacity:.8; transition:transform .15s ease; }
+  .dropdown.open .dropdown-toggle .chev{ transform:rotate(180deg); }
+  .dropdown-menu{
+    position:absolute; top:calc(100% + 8px); left:0;
+    background:#fff; color:var(--ink);
+    border-radius:14px; box-shadow:0 16px 40px rgba(15,25,35,.25);
+    padding:8px; min-width:220px; display:none;
+  }
+  .dropdown.open .dropdown-menu{ display:block; }
+  .dropdown-menu a{
+    display:block; text-decoration:none; padding:11px 12px; border-radius:10px;
+  }
+  .dropdown-menu a:hover{ background:var(--cream); }
+  .dropdown-menu a strong{ display:block; font-size:.95rem; }
+  .dropdown-menu a span{ display:block; font-size:.82rem; color:var(--muted); margin-top:1px; }
+  .header-actions{
+    margin-left:auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  }
+  .pill{
+    border:1px solid rgba(255,255,255,.28); color:#eef2f5;
+    background:transparent; border-radius:999px; padding:7px 12px;
+    font-size:.84rem; font-weight:600; min-height:36px; display:inline-flex; align-items:center;
+  }
+  .cta-pill{
+    background:#fff; color:var(--navy); text-decoration:none;
+    border-radius:999px; padding:9px 16px; font-weight:700; font-size:.9rem;
+    display:inline-flex; align-items:center; min-height:40px; white-space:nowrap;
+  }
+  .cta-pill:hover{ background:#eef2f5; }
+
+  /* ---------- Layout ---------- */
+  .wrap{ max-width:880px; margin:0 auto; padding:0 20px; }
+  .article{ padding:34px 0 8px; }
+  .breadcrumb{
+    font-size:.86rem; color:var(--muted); display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    margin-bottom:18px;
+  }
+  .breadcrumb a{ text-decoration:none; font-weight:600; color:var(--teal); padding:6px 2px; }
+  .breadcrumb a:hover{ text-decoration:underline; }
+  .eyebrow-row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+  .tag{
+    background:var(--navy); color:#fff; font-size:.76rem; font-weight:700;
+    letter-spacing:.06em; text-transform:uppercase; padding:6px 10px; border-radius:999px;
+  }
+  .tag.light{ background:#fff; color:var(--muted); border:1px solid var(--line); letter-spacing:0; text-transform:none; font-weight:600; }
+  h1{
+    font-family:var(--serif); font-weight:700; line-height:1.08;
+    font-size:clamp(2.05rem, 5.2vw, 3.35rem); margin:0 0 16px; letter-spacing:-.01em;
+    color:var(--navy);
+  }
+  .lede{ font-size:1.13rem; line-height:1.65; color:#35424e; margin:0 0 10px; max-width:680px; }
+  .meta{ color:var(--muted); font-size:.92rem; margin:14px 0 26px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .meta .dot{ width:4px; height:4px; border-radius:50%; background:#b9b2a3; }
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:0 2px 14px rgba(25,34,44,.05);
+  }
+
+  /* Video */
+  .video-card{ padding:22px 22px 18px; margin-bottom:22px; }
+  .video-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+  .video-head h2{ font-family:var(--serif); font-size:1.25rem; margin:0; color:var(--navy); }
+  .video-head span{ font-size:.86rem; color:var(--muted); font-weight:600; }
+  .player{
+    width:min(360px, 100%); margin:0 auto;
+    aspect-ratio:9/16; background:#0d141b; border-radius:16px; overflow:hidden;
+    box-shadow:0 14px 34px rgba(25,34,44,.22);
+  }
+  .player iframe{ width:100%; height:100%; border:0; display:block; }
+  .video-caption{ text-align:center; color:var(--muted); font-size:.9rem; margin:14px auto 2px; max-width:520px; }
+
+  /* Takeaways */
+  .takeaways{ padding:26px 28px 10px; margin-bottom:22px; border-top:4px solid var(--accent); }
+  .takeaways h2, .transcript h2, .next h2{
+    font-family:var(--serif); font-size:1.55rem; margin:0 0 6px; color:var(--navy); line-height:1.2;
+  }
+  .takeaways .sub{ color:var(--muted); margin:0 0 18px; }
+  .take-list{ list-style:none; margin:0; padding:0; }
+  .take-list li{
+    display:flex; gap:16px; padding:16px 0; border-top:1px solid #f0ece2;
+  }
+  .take-list li:first-child{ border-top:0; padding-top:4px; }
+  .num{
+    flex:0 0 auto; width:38px; height:38px; border-radius:50%;
+    background:var(--accent-soft); color:var(--accent); border:1px solid #f0dfbc;
+    display:grid; place-items:center; font-family:var(--serif); font-weight:700; font-size:1.05rem;
+    margin-top:2px;
+  }
+  .take-list strong{ display:block; font-size:1.02rem; margin-bottom:3px; }
+  .take-list p{ margin:0; color:#3d4a56; }
+  .rule-line{
+    margin:8px 0 18px; background:var(--navy); color:#fff; border-radius:12px;
+    padding:16px 18px; display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between;
+    font-family:var(--serif); font-size:1.05rem;
+  }
+  .rule-line b{ color:#f2c979; }
+
+  /* Transcript */
+  .transcript{ padding:26px 28px 12px; margin-bottom:22px; }
+  .transcript .sub{ color:var(--muted); margin:0 0 16px; font-size:.94rem; }
+  .transcript p{ font-size:1.06rem; line-height:1.75; color:#26323d; margin:0 0 16px; }
+  .transcript p:first-of-type::first-letter{
+    font-family:var(--serif); font-size:1.4em; font-weight:700; color:var(--navy);
+  }
+
+  /* Next cards */
+  .next{ margin:30px 0 10px; }
+  .next h2{ margin-bottom:14px; }
+  .link-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .link-card{
+    display:block; text-decoration:none; padding:22px; border-radius:var(--radius);
+    background:#fff; border:1px solid var(--line); box-shadow:0 2px 14px rgba(25,34,44,.05);
+    transition:border-color .15s ease, transform .15s ease;
+    min-height:44px;
+  }
+  .link-card:hover{ border-color:#cdbf9f; transform:translateY(-2px); }
+  .link-card .kicker{ font-size:.78rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; display:block; }
+  .link-card strong{ font-family:var(--serif); font-size:1.3rem; line-height:1.25; display:block; color:var(--navy); margin-bottom:8px; }
+  .link-card p{ margin:0 0 14px; color:var(--muted); font-size:.95rem; }
+  .link-card .go{ font-weight:700; color:var(--teal); font-size:.94rem; }
+
+  /* Footer */
+  .site-footer{ background:var(--navy); color:#cbd5dd; margin-top:44px; }
+  .footer-inner{ max-width:1120px; margin:0 auto; padding:36px 20px 30px; }
+  .footer-top{ display:flex; gap:28px; flex-wrap:wrap; justify-content:space-between; padding-bottom:22px; border-bottom:1px solid rgba(255,255,255,.14); }
+  .footer-brand{ font-family:var(--serif); color:#fff; font-size:1.25rem; font-weight:700; margin-bottom:8px; }
+  .footer-top p{ margin:0; max-width:340px; font-size:.94rem; line-height:1.6; }
+  .footer-links{ display:flex; gap:44px; flex-wrap:wrap; }
+  .footer-links h3{ color:#fff; font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; margin:0 0 10px; }
+  .footer-links a{ display:block; color:#cbd5dd; text-decoration:none; padding:6px 0; font-size:.95rem; min-height:36px; }
+  .footer-links a:hover{ color:#fff; text-decoration:underline; }
+  .footer-bottom{ padding-top:18px; font-size:.86rem; color:#93a3b0; display:flex; gap:12px; flex-wrap:wrap; justify-content:space-between; }
+
+  @media (max-width:640px){
+    .header-inner{ gap:10px; }
+    .brand{ font-size:1.08rem; }
+    .main-nav{ order:3; width:100%; }
+    .main-nav > a, .dropdown-toggle{ padding:8px 9px; font-size:.9rem; }
+    .dropdown-menu{ left:0; right:auto; }
+    .header-actions{ margin-left:0; }
+    .takeaways,.transcript{ padding:22px 20px 8px; }
+    .video-card{ padding:16px 14px 14px; }
+    .link-grid{ grid-template-columns:1fr; }
+    .article{ padding-top:24px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .link-card{transition:none}
+  }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQH2HB5M"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="https://followthepowder.com/" aria-label="Follow the Powder home"><span class="brand-mark" aria-hidden="true">❄</span>Follow the Powder</a>
+
+    <nav class="main-nav" aria-label="Main">
+      <a href="https://followthepowder.com/">Resorts</a>
+      <a href="https://followthepowder.com/what-to-wear/">What to Wear</a>
+      <a href="https://followthepowder.com/learn/" aria-current="page">Learn</a>
+      <div class="dropdown" id="guideDropdown">
+        <button class="dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" id="guideToggle">
+          Ski Pick Guide <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="dropdown-menu" role="menu" aria-labelledby="guideToggle">
+          <a href="../ski-pick-guide/" role="menuitem"><strong>Ski Pick Guide</strong><span>How to choose the right pair</span></a>
+          <a href="../ski-pick-guide/#finder" role="menuitem"><strong>Ski Finder</strong><span>Answer a few questions, get a pick</span></a>
+          <a href="../ski-pick-guide/inventory/" role="menuitem"><strong>Inventory</strong><span>Browse current skis for sale</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <span class="pill" aria-label="Language: English">EN</span>
+      <span class="pill" aria-label="Units: Fahrenheit and inches">°F · In</span>
+      <a class="cta-pill" href="https://followthepowder.com/?plan=1">Plan My Ski Day</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="article">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://followthepowder.com/learn/">Learn</a><span aria-hidden="true">›</span>
+      <a href="../ski-pick-guide/">Ski Pick Guide</a><span aria-hidden="true">›</span>
+      <span>Bindings video</span>
+    </nav>
+
+    <div class="eyebrow-row">
+      <span class="tag">Video Guide</span>
+      <span class="tag light">Bindings · 0:50</span>
+    </div>
+
+    <h1>Will These Bindings Fit My Boots? Demo vs Fixed Bindings</h1>
+    <p class="lede">It is the first question to ask about any pair of skis — and the answer takes ten seconds to check. Watch the short video, then keep the one question that tells you everything.</p>
+
+    <div class="meta">
+      <span>Follow the Powder</span><span class="dot" aria-hidden="true"></span>
+      <span>Published December 15, 2026</span><span class="dot" aria-hidden="true"></span>
+      <span>Video + transcript</span>
+    </div>
+
+    <section class="card video-card" aria-label="Video">
+      <div class="video-head">
+        <h2>Watch: Demo vs fixed bindings</h2>
+        <span>YouTube Short · Vertical</span>
+      </div>
+      <div class="player">
+        <iframe
+          src="https://www.youtube.com/embed/TLTY984VIt0"
+          title="Will These Bindings Fit My Boots? Demo vs Fixed Bindings — YouTube Short"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="video-caption">Demo bindings slide to fit. Fixed bindings don&rsquo;t. Here&rsquo;s how to tell which pair you&rsquo;re looking at — before you buy.</p>
+    </section>
+
+    <section class="card takeaways" aria-labelledby="takeaways-title">
+      <h2 id="takeaways-title">Key takeaways</h2>
+      <p class="sub">The whole video in three lines.</p>
+      <ul class="take-list">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <div>
+            <strong>Demo bindings fit any adult boot</strong>
+            <p>They slide to fit any adult boot size — lift the tab, slide the heel, lock it. Ten seconds, no tools, no shop visit.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <div>
+            <strong>Fixed bindings fit one boot size</strong>
+            <p>They&rsquo;re drilled for one boot size. If your boots don&rsquo;t match that size, a shop has to remount them before you can ski them.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <div>
+            <strong>Ask before you buy</strong>
+            <p>When you message a seller, ask one thing: &ldquo;demo or fixed?&rdquo; That single answer tells you whether the bindings will fit your boots as they are.</p>
+          </div>
+        </li>
+      </ul>
+      <div class="rule-line" aria-label="Rule to remember">
+        <span><b>Demo</b> = any boot</span>
+        <span><b>Fixed</b> = one boot size</span>
+      </div>
+    </section>
+
+    <section class="card transcript" aria-labelledby="transcript-title">
+      <h2 id="transcript-title">Transcript</h2>
+      <p class="sub">Full transcript of the video above.</p>
+      <p>The question every buyer asks: will these bindings fit my boots? If they&rsquo;re demo bindings — yes.</p>
+      <p>Demo bindings slide to fit any adult boot size. You lift this tab, slide the heel, lock it. Ten seconds.</p>
+      <p>Fixed bindings are different. They&rsquo;re drilled for one boot size. If your boots don&rsquo;t match, a shop has to remount them.</p>
+      <p>So when you message a seller, ask one thing: demo or fixed? Demo means any boot. Fixed means one boot size.</p>
+    </section>
+
+    <section class="next" aria-labelledby="next-title">
+      <h2 id="next-title">Keep going</h2>
+      <div class="link-grid">
+        <a class="link-card" href="../ski-pick-guide/">
+          <span class="kicker">Start here</span>
+          <strong>Ski Pick Guide</strong>
+          <p>Sizing, bindings, and the questions smart buyers ask before they commit to a pair.</p>
+          <span class="go">Read the guide →</span>
+        </a>
+        <a class="link-card" href="../ski-pick-guide/inventory/">
+          <span class="kicker">Browse skis</span>
+          <strong>Current Ski Inventory</strong>
+          <p>See what&rsquo;s available now — with photos, prices, lengths, and binding type on every pair.</p>
+          <span class="go">Browse the inventory →</span>
+        </a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Follow the Powder</div>
+        <p>Practical ski guides, resort planning, and help picking the right pair — written for everyday skiers.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h3>Explore</h3>
+          <a href="https://followthepowder.com/">Resorts</a>
+          <a href="https://followthepowder.com/what-to-wear/">What to Wear</a>
+          <a href="https://followthepowder.com/learn/">Learn</a>
+        </div>
+        <div>
+          <h3>Ski Pick Guide</h3>
+          <a href="../ski-pick-guide/#finder">Ski Finder</a>
+          <a href="../ski-pick-guide/inventory/">Inventory</a>
+          <a href="../ski-pick-guide/">Full Guide</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Follow the Powder</span>
+      <span>Learn · Ski Pick Guide</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var dd = document.getElementById('guideDropdown');
+    var btn = document.getElementById('guideToggle');
+    if(!dd || !btn) return;
+    function close(){
+      dd.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+    }
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = dd.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function(e){
+      if(!dd.contains(e.target)) close();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') close();
+    });
+    dd.querySelectorAll('.dropdown-menu a').forEach(function(a){
+      a.addEventListener('click', close);
+    });
+  })();
+</script>
+</body>
+</html>
