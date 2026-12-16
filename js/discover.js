@@ -1,10 +1,10 @@
 // Resort discovery (default home) + basic resort view for catalog resorts without a full dashboard.
 // Data: data/catalog.json (static, verified) + api/catalog-conditions.json (Open-Meteo model, refreshed hourly by
 // the ski-data Worker; resort-published base depth / terrain open / lifts / 24 h snow where Follow the Powder reads a public feed) + api/forecast.json?r=<id> (basic view).
-import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt, shareRow } from './core.js?v=d4abb4aab5';
-import { STR } from './i18n.js?v=d4abb4aab5';
-import { getRoute, getTable } from './start.js?v=d4abb4aab5';
-import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=d4abb4aab5';
+import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt, shareRow } from './core.js?v=85f9ac3739';
+import { STR } from './i18n.js?v=85f9ac3739';
+import { getRoute, getTable } from './start.js?v=85f9ac3739';
+import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=85f9ac3739';
 
 const S = {
   en: {

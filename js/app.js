@@ -7,14 +7,14 @@ import { openMeteoUrl, splitOpenMeteo, dailyRows, hourlyRows, weatherEmoji, cars
   wsdotPassUrl, wsdotAlertsUrl, slimWaPasses, slimWaAlerts, tripcheckUrl, slimOrRoads,
   alaskaMapIconsUrl, slimAkMapIcons,
   driveBcEventsUrl, slimBcEvents, albertaMapIconsUrl, slimAbMapIcons,
-  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt, shareRow } from './core.js?v=d4abb4aab5';
-import { STR, PACK_DEFAULT } from './i18n.js?v=d4abb4aab5';
-import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=d4abb4aab5';
-import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=d4abb4aab5';
-import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=d4abb4aab5';
-import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=d4abb4aab5';
-import { wearCard } from './wear.js?v=d4abb4aab5';
-import { loadParking, renderParking } from './parking.js?v=d4abb4aab5';
+  ontarioMapIconsUrl, slimOnMapIcons, qcWfsUrl, slimQcRoads, outfitFor, resortUrl, ticketTxt, shareRow } from './core.js?v=85f9ac3739';
+import { STR, PACK_DEFAULT } from './i18n.js?v=85f9ac3739';
+import { selectCameras, routeSegments, inCO, inUT, inRK, inPNW, inCAN } from './route.js?v=85f9ac3739';
+import { dl, initAnalytics, selectResort, resortCompare, forecast, startSet, pageView, resortSearch, resortFilter, resortSaved, compareStarted, resortDetailView, forecastViewed, clothingWidgetViewed, clothingRecommendationGenerated, packingListViewed, packingItemChecked } from './analytics.js?v=85f9ac3739';
+import { loadStart, saveStart, closestAirport, isAutoStart, hasManualStart, autoLocate, getRoute, mountStartUI } from './start.js?v=85f9ac3739';
+import { initDiscover, loadCatalog, loadConditions, renderDiscover, resolveResort, resortFromUrl, addRecent, showBasic, renderBasic, renderPlan, renderAlts, catalogReport, catalogResort, favs, toggleFav } from './discover.js?v=85f9ac3739';
+import { wearCard } from './wear.js?v=85f9ac3739';
+import { loadParking, renderParking } from './parking.js?v=85f9ac3739';
 
 const LS = {
   get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -879,9 +879,9 @@ function renderResortCards() {
 
 function renderIntel() {
   const r = resort(); const i = intelFor(r); const u = U(); const el = $('#intel');
-  const head = `<div class="sec-h"><h2>${esc(t('intel_h'))} · ${esc(r.short)}</h2>${badge('intel', r)}</div>`;
+  const head = `<div class="sec-h"><h2>${esc(t('intel_h'))} · ${esc(r.short)}</h2><a class="small" href="${esc(r.links.report)}" target="_blank" rel="noopener">${esc(t('report'))} ↗</a>${badge('intel', r)}</div>`;
   if (!i || !i.ok) {
-    el.innerHTML = `${head}<p class="muted">${esc(intelNa(r))}${i?.error ? ` <span class="small">(${esc(i.error)})</span>` : ''} · <a href="${esc(r.links.report)}" target="_blank" rel="noopener">${esc(t('report'))} ↗</a></p>`;
+    el.innerHTML = `${head}<p class="muted">${esc(intelNa(r))}${i?.error ? ` <span class="small">(${esc(i.error)})</span>` : ''}</p>`;
     return;
   }
   const na = `<span class="na">${esc(t('unavailable_short'))}</span>`;
