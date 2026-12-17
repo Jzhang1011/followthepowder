@@ -23,6 +23,11 @@ export const CAT_KEYS = CATS.map(c => c.key);
 export const catalogCatOf = key => CATS.find(c => c.key === key)?.catalog || null;
 export const keyOfCatalogCat = cat => CATS.find(c => c.catalog === cat)?.key || null;
 
+// Warmth is a CATEGORY-RELATIVE ordinal, never a universal scale: a "warm" (3) base
+// layer and a "warm" (3) jacket are not equivalent, and the engine never compares
+// warmth across categories. pickForSlot only ever sees items from one category, and
+// TARGETS below translate each band into what that slot needs on its own scale
+// (e.g. a cold day wants jacket 3 but base layer 2).
 // Target warmth (1 lightweight … 4 very warm) per slot per band. 0 = warmth does not
 // matter (goggles, helmet). `optional` slots are not a gap when missing in that band.
 export const TARGETS = {
