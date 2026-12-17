@@ -6,9 +6,9 @@
 // (rules in js/wardrobe-rec.js). Analytics events carry categories/bands only —
 // never item names, brands, or wardrobe contents.
 import './site.js';
-import { locale, units, t } from './site.js?v=e42d850e69';
-import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=e42d850e69';
-import { dl } from './analytics.js?v=e42d850e69';
+import { locale, units, t } from './site.js?v=3c615309b7';
+import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=3c615309b7';
+import { dl } from './analytics.js?v=3c615309b7';
 import { CATS, CAT_KEYS, catalogCatOf, keyOfCatalogCat, DEFAULT_WARMTH, recommend } from './wardrobe-rec.js?v=c4a255e7c9';
 
 const $ = s => document.querySelector(s);
@@ -99,6 +99,9 @@ function renderDashboard() {
 }
 
 /* ---------------- add item ---------------- */
+const NO_WARMTH = ['goggles', 'helmet'];
+const warmHint = key => NO_WARMTH.includes(key) ? '' :
+  `<p class="mw-hint">${esc(tt('mw_warm_hint', catLabel(key).toLowerCase()))}<br>${esc(t('mw_scale_' + key))}</p>`;
 function warmthPicker(cur, attr) {
   return `<div class="mw-warm" role="group" aria-label="${esc(t('mw_warmth'))}">
     ${[1, 2, 3, 4].map(w => `<button type="button" class="mw-chip${w === cur ? ' on' : ''}" ${attr}="${w}">${esc(warmthLabel(w))}</button>`).join('')}</div>`;
@@ -125,16 +128,18 @@ function renderAdd() {
       </button>`).join('')}</div>`
       : `<p class="muted">${esc(t('mw_no_results'))}</p>`;
   }
+  const selKey = selProduct ? (keyOfCatalogCat(selProduct.category) || 'jacket') : 'jacket';
   const selPanel = addTab === 'catalog' && selProduct ? `<div class="mw-sel">
       <b>${esc(dispName(selProduct.brand, selProduct.product_name))}</b>
-      <span>${esc(t('mw_warmth'))}</span>${warmthPicker(selWarmth, 'data-sel-warmth')}
+      ${NO_WARMTH.includes(selKey) ? '' : `<span>${esc(t('mw_warmth'))}</span>${warmthPicker(selWarmth, 'data-sel-warmth')}${warmHint(selKey)}`}
       <div class="mw-row"><button type="button" class="mw-btn" data-add-selected>${esc(t('mw_add_btn'))}</button>
       <button type="button" class="mw-btn2" data-cancel-sel>${esc(t('mw_cancel'))}</button></div></div>` : '';
   const customForm = addTab === 'custom' ? `<form id="mw-custom" class="mw-form">
       <label>${esc(t('mw_name'))}<input name="name" required maxlength="80" placeholder="${esc(t('mw_name_ph'))}"></label>
       <label>${esc(t('mw_brand'))}<input name="brand" maxlength="40" placeholder="${esc(t('mw_brand_ph'))}"></label>
       <label>${esc(t('mw_category'))}<select name="category">${CAT_KEYS.map(k => `<option value="${k}">${esc(catLabel(k))}</option>`).join('')}</select></label>
-      <label>${esc(t('mw_warmth'))}<select name="warmth">${[1, 2, 3, 4].map(w => `<option value="${w}"${w === 2 ? ' selected' : ''}>${esc(warmthLabel(w))}</option>`).join('')}</select></label>
+      <label id="mw-custom-warm">${esc(t('mw_warmth'))}<select name="warmth">${[1, 2, 3, 4].map(w => `<option value="${w}"${w === 2 ? ' selected' : ''}>${esc(warmthLabel(w))}</option>`).join('')}</select></label>
+      <div id="mw-custom-hint">${warmHint('base-top')}</div>
       <label>${esc(t('mw_notes'))}<input name="notes" maxlength="80"></label>
       <div class="mw-row"><button type="submit" class="mw-btn">${esc(t('mw_add_btn'))}</button></div></form>` : '';
   el.innerHTML = `<div class="mw-panel"><h2>${esc(t('mw_add_h'))}</h2>
@@ -153,6 +158,14 @@ function renderAdd() {
     const again = $('#mw-search'); if (again) { again.focus(); again.setSelectionRange(pos, pos); }
   });
   const form = $('#mw-custom');
+  if (form) {
+    const catSel = form.querySelector('select[name="category"]');
+    const syncHint = () => {
+      const h = $('#mw-custom-hint'); if (h) h.innerHTML = warmHint(catSel.value);
+      const wl = $('#mw-custom-warm'); if (wl) wl.style.display = NO_WARMTH.includes(catSel.value) ? 'none' : '';
+    };
+    catSel.addEventListener('change', syncHint); syncHint();
+  }
   if (form) form.addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(form);
