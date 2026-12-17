@@ -6,11 +6,11 @@
 // core.js outfitFor, and the shared card renderer in js/wear.js. No duplicated weather
 // or recommendation code. Direct Open-Meteo remains only as a fail-open fallback.
 import './site.js';
-import { locale, units, t } from './site.js?v=3997fd3bcc';
-import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=3997fd3bcc';
-import { wearCard, bindWearExpand } from './wear.js?v=3997fd3bcc';
-import { renderWardrobe, bindWardrobe, groupByCategory } from './wardrobe.js?v=3997fd3bcc';
-import { initAnalytics, selectResort, clothingWidgetViewed, clothingRecommendationGenerated } from './analytics.js?v=3997fd3bcc';
+import { locale, units, t } from './site.js?v=e42d850e69';
+import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=e42d850e69';
+import { wearCard, bindWearExpand } from './wear.js?v=e42d850e69';
+import { renderWardrobe, bindWardrobe, groupByCategory } from './wardrobe.js?v=e42d850e69';
+import { initAnalytics, selectResort, clothingWidgetViewed, clothingRecommendationGenerated } from './analytics.js?v=e42d850e69';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -115,7 +115,9 @@ async function main() {
       fetch('/data/resorts.json').then(r => r.json()).catch(() => null),
       fetch('/data/wardrobe.json').then(r => r.json()).catch(() => null)
     ]);
-    cat = c; cat.resorts.forEach(r => byId.set(r.id, r));
+    cat = c;
+    const groups = new Map((cfg?.resorts || []).map(r => [r.id, r.wxGroup]));
+    cat.resorts.forEach(r => { if (groups.has(r.id)) r.wxGroup = groups.get(r.id); byId.set(r.id, r); });
     if (cfg?.sources?.weather) wxUrl = cfg.sources.weather;
     if (w?.products?.length) wardrobe = groupByCategory(w.products);
   } catch (e) { console.warn('[wear] catalog failed:', e); }

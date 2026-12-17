@@ -6,9 +6,9 @@
 // (rules in js/wardrobe-rec.js). Analytics events carry categories/bands only —
 // never item names, brands, or wardrobe contents.
 import './site.js';
-import { locale, units, t } from './site.js?v=3997fd3bcc';
-import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=3997fd3bcc';
-import { dl } from './analytics.js?v=3997fd3bcc';
+import { locale, units, t } from './site.js?v=e42d850e69';
+import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=e42d850e69';
+import { dl } from './analytics.js?v=e42d850e69';
 import { CATS, CAT_KEYS, catalogCatOf, keyOfCatalogCat, DEFAULT_WARMTH, recommend } from './wardrobe-rec.js?v=c4a255e7c9';
 
 const $ = s => document.querySelector(s);
@@ -59,6 +59,7 @@ let msg = '';
 
 const productImg = p => p?.image_url || null;
 const itemImg = it => it.productId ? productImg(products.find(p => p.product_id === it.productId)) : null;
+const dispName = (brand, name) => brand && !String(name).toLowerCase().startsWith(String(brand).toLowerCase()) ? brand + ' ' + name : name;
 const placeholder = key => `<div class="mw-ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M12 6 3.5 13.5a1.5 1.5 0 0 0 1 2.5h15a1.5 1.5 0 0 0 1-2.5L12 6Z"/></svg><span>${esc(catLabel(key))}</span></div>`;
 
 /* ---------------- dashboard ---------------- */
@@ -67,7 +68,7 @@ function itemCard(it) {
   return `<div class="mw-item">
     <div class="mw-item-img">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : placeholder(it.category)}</div>
     <div class="mw-item-body">
-      <b>${esc(it.brand ? it.brand + ' ' : '')}${esc(it.name)}</b>
+      <b>${esc(dispName(it.brand, it.name))}</b>
       <span class="mw-item-meta">${esc(catLabel(it.category))}${it.custom ? ' · ' + esc(t('mw_custom')) : ''}</span>
       ${it.notes ? `<span class="mw-item-meta">${esc(it.notes)}</span>` : ''}
       <div class="mw-item-row">
@@ -119,13 +120,13 @@ function renderAdd() {
     results = list.length ? `<div class="mw-grid mw-results">${list.map(p => `
       <button type="button" class="mw-item mw-pick${selProduct?.product_id === p.product_id ? ' on' : ''}" data-pick="${esc(p.product_id)}">
         <span class="mw-item-img">${p.image_url ? `<img src="${esc(p.image_url)}" alt="" loading="lazy">` : placeholder(keyOfCatalogCat(p.category) || 'jacket')}</span>
-        <span class="mw-item-body"><b>${esc(p.brand)} ${esc(p.product_name)}</b>
-        <span class="mw-item-meta">${esc(catLabel(keyOfCatalogCat(p.category) || 'jacket'))}</span></span>
+        <span class="mw-item-body"><b>${esc(dispName(p.brand, p.product_name))}</b>
+        <span class="mw-item-meta">${esc(catLabel(keyOfCatalogCat(p.category) || 'jacket'))}${p.color ? ' · ' + esc(p.color) : ''}</span></span>
       </button>`).join('')}</div>`
       : `<p class="muted">${esc(t('mw_no_results'))}</p>`;
   }
   const selPanel = addTab === 'catalog' && selProduct ? `<div class="mw-sel">
-      <b>${esc(selProduct.brand)} ${esc(selProduct.product_name)}</b>
+      <b>${esc(dispName(selProduct.brand, selProduct.product_name))}</b>
       <span>${esc(t('mw_warmth'))}</span>${warmthPicker(selWarmth, 'data-sel-warmth')}
       <div class="mw-row"><button type="button" class="mw-btn" data-add-selected>${esc(t('mw_add_btn'))}</button>
       <button type="button" class="mw-btn2" data-cancel-sel>${esc(t('mw_cancel'))}</button></div></div>` : '';
@@ -211,12 +212,12 @@ function renderOutfit(fireEvents = false) {
       <div class="mw-slot-body"><span class="muted">${esc(tt('mw_gap_none', catLabel(s.slot).toLowerCase()))}</span></div></div>`;
     const it = s.chosen, img = itemImg(it);
     const alts = s.alts.length ? `<div class="mw-alts"><span>${esc(t('mw_alts'))}:</span>${s.alts.map(a =>
-      `<button type="button" class="mw-chip" data-swap="${esc(s.slot)}:${esc(a.id)}">${esc(t('mw_swap'))} · ${esc(a.brand ? a.brand + ' ' : '')}${esc(a.name)} (${esc(warmthLabel(a.warmth))})</button>`).join('')}</div>` : '';
+      `<button type="button" class="mw-chip" data-swap="${esc(s.slot)}:${esc(a.id)}">${esc(t('mw_swap'))} · ${esc(dispName(a.brand, a.name))} (${esc(warmthLabel(a.warmth))})</button>`).join('')}</div>` : '';
     return `<div class="mw-slot">
       <div class="mw-slot-img">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : placeholder(s.slot)}</div>
       <div class="mw-slot-body">
         <div class="mw-slot-cat">${esc(catLabel(s.slot))}${s.optional ? ` <span class="mw-opt">${esc(t('mw_optional'))}</span>` : ''}</div>
-        <b>${esc(it.brand ? it.brand + ' ' : '')}${esc(it.name)}</b>
+        <b>${esc(dispName(it.brand, it.name))}</b>
         <span class="mw-warm-pill">${esc(warmthLabel(it.warmth))}</span>
         <span class="mw-why">${esc(t(WHY[s.slot]))}</span>${alts}
       </div></div>`;
@@ -250,6 +251,7 @@ async function loadWorkerWx(r) {
   return wx;
 }
 async function loadForecast(r) {
+  LS.set('resort', r.id);
   resort = r; days = null; dayIdx = 0; swaps = {}; renderOutfit();
   try {
     days = dailyRows(await loadWorkerWx(r), r);
