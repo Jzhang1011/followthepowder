@@ -6,11 +6,11 @@
 // core.js outfitFor, and the shared card renderer in js/wear.js. No duplicated weather
 // or recommendation code. Direct Open-Meteo remains only as a fail-open fallback.
 import './site.js';
-import { locale, units, t } from './site.js?v=c4a255e7c9';
-import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=c4a255e7c9';
-import { wearCard, bindWearExpand } from './wear.js?v=c4a255e7c9';
-import { renderWardrobe, bindWardrobe, groupByCategory } from './wardrobe.js?v=c4a255e7c9';
-import { initAnalytics, selectResort, clothingWidgetViewed, clothingRecommendationGenerated } from './analytics.js?v=c4a255e7c9';
+import { locale, units, t } from './site.js?v=3997fd3bcc';
+import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=3997fd3bcc';
+import { wearCard, bindWearExpand } from './wear.js?v=3997fd3bcc';
+import { renderWardrobe, bindWardrobe, groupByCategory } from './wardrobe.js?v=3997fd3bcc';
+import { initAnalytics, selectResort, clothingWidgetViewed, clothingRecommendationGenerated } from './analytics.js?v=3997fd3bcc';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

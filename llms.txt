@@ -112,6 +112,7 @@
 ## Tools
 
 - [What to wear](https://followthepowder.com/what-to-wear/): what to wear skiing today, for adults and kids, from live summit weather.
+- [My Ski Wardrobe](https://followthepowder.com/my-wardrobe/): add the ski clothing you already own and get outfit recommendations from your own gear, matched to the forecast. Saved on your device, no account required.
 - [Learn](https://followthepowder.com/learn/): ski-day guides and explainers.
 - [Plan My Ski Day](https://followthepowder.com/?plan=1): pick a resort for today.
 
