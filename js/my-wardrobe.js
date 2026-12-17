@@ -6,10 +6,11 @@
 // (rules in js/wardrobe-rec.js). Analytics events carry categories/bands only —
 // never item names, brands, or wardrobe contents.
 import './site.js';
-import { locale, units, t } from './site.js?v=9e92ce891c';
-import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=9e92ce891c';
-import { dl } from './analytics.js?v=9e92ce891c';
-import { CATS, CAT_KEYS, catalogCatOf, keyOfCatalogCat, DEFAULT_WARMTH, recommend } from './wardrobe-rec.js?v=c4a255e7c9';
+import { locale, units, t } from './site.js?v=675bbc1bb9';
+import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=675bbc1bb9';
+import { dl } from './analytics.js?v=675bbc1bb9';
+import { CATS, CAT_KEYS, catalogCatOf, keyOfCatalogCat, DEFAULT_WARMTH, recommend } from './wardrobe-rec.js?v=9e92ce891c';
+import { parseReceiptText, suggestCategory, matchProduct, guessBrand } from './wardrobe-scan.js?v=9e92ce891c';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -45,7 +46,8 @@ let store = loadStore();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} }
 const uid = () => 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const LS = {
-  get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }
+  get: (k, d) => { try { const v = localStorage.getItem('ski.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem('ski.' + k, JSON.stringify(v)); } catch {} }
 };
 
 /* ---------------- state ---------------- */
@@ -54,6 +56,7 @@ let cat = null, byId = new Map(), wxUrl = 'https://api.open-meteo.com/v1/forecas
 let resort = null, days = null, dayIdx = 0;
 let addOpen = false, addTab = 'catalog', searchQ = '', searchCat = 'all';
 let selProduct = null, selWarmth = 2;
+let scanStatus = '', scanCandidates = []; // receipt scan: status line + confirm rows
 let swaps = {};              // slot -> itemId chosen by the user over the recommendation
 let msg = '';
 
@@ -107,6 +110,86 @@ function warmthPicker(cur, attr) {
     ${[1, 2, 3, 4].map(w => `<button type="button" class="mw-chip${w === cur ? ' on' : ''}" ${attr}="${w}">${esc(warmthLabel(w))}</button>`).join('')}</div>`;
 }
 
+
+/* ---------------- receipt scanning (Tesseract.js, in-browser only) ----------------
+   The receipt photo is read entirely in the browser — it never leaves the
+   device and no AI service is called. OCR suggests, the user confirms:
+   nothing enters the wardrobe until "Add selected" is tapped. */
+const TESSERACT_CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+let tesseractLoading = null;
+function loadTesseract() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (tesseractLoading) return tesseractLoading;
+  tesseractLoading = new Promise((resolve, reject) => {
+    const sc = document.createElement('script');
+    sc.src = TESSERACT_CDN;
+    sc.onload = () => resolve(window.Tesseract);
+    sc.onerror = () => { tesseractLoading = null; reject(new Error('reader failed to load')); };
+    document.head.appendChild(sc);
+  });
+  return tesseractLoading;
+}
+
+async function onScanFile(file) {
+  if (!file) return;
+  scanCandidates = []; scanStatus = t('mw_scan_loading'); renderAdd();
+  try {
+    const Tesseract = await loadTesseract();
+    scanStatus = t('mw_scan_reading'); renderAdd();
+    const result = await Tesseract.recognize(file, 'eng');
+    const found = parseReceiptText(result?.data?.text || '');
+    if (!found.length) { scanStatus = t('mw_scan_none'); renderAdd(); return; }
+    scanCandidates = found.map(c => {
+      const product = matchProduct(c.name, products);
+      // Matched product decides the category; otherwise keyword suggestion,
+      // else 'mid' as a neutral preselect the user can change.
+      const category = product ? (keyOfCatalogCat(product.category) || 'mid')
+        : (suggestCategory(c.name) || 'mid');
+      return { name: product ? product.product_name : c.name,
+        brand: product ? product.brand : guessBrand(c.name, products),
+        category, warmth: DEFAULT_WARMTH[category] || 2, checked: true, product };
+    });
+    scanStatus = '';
+    track('wardrobe_receipt_scanned');
+    renderAdd();
+  } catch (err) {
+    console.warn('[wardrobe] receipt scan failed:', err);
+    scanStatus = t('mw_scan_err'); renderAdd();
+  }
+}
+
+function scanPanel() {
+  const rows = scanCandidates.map((c, i) => `
+    <div class="mw-scan-row">
+      <label class="mw-scan-check"><input type="checkbox" data-scan-check="${i}"${c.checked ? ' checked' : ''} aria-label="${esc(c.name)}"></label>
+      <div class="mw-scan-img">${c.product?.image_url ? `<img src="${esc(c.product.image_url)}" alt="" loading="lazy">` : placeholder(c.category)}</div>
+      <div class="mw-scan-body">
+        <input class="mw-scan-name" data-scan-name="${i}" value="${esc(c.name)}" maxlength="80" aria-label="${esc(t('mw_name'))}">
+        ${c.product ? `<span class="mw-item-meta">${esc(t('mw_scan_matched'))} · ${esc(dispName(c.product.brand, c.product.product_name))} <button type="button" class="mw-link" data-scan-unmatch="${i}">${esc(t('mw_scan_unmatch'))}</button></span>` : ''}
+        <div class="mw-item-row">
+          <label class="mw-warm-sel"><span>${esc(t('mw_category'))}</span>
+            <select data-scan-cat="${i}">${CAT_KEYS.map(k => `<option value="${k}"${k === c.category ? ' selected' : ''}>${esc(catLabel(k))}</option>`).join('')}</select></label>
+          ${NO_WARMTH.includes(c.category) ? '' : `<label class="mw-warm-sel"><span>${esc(t('mw_warmth'))}</span>
+            <select data-scan-warmth="${i}">${[1, 2, 3, 4].map(w => `<option value="${w}"${w === c.warmth ? ' selected' : ''}>${esc(warmthLabel(w))}</option>`).join('')}</select></label>`}
+        </div>
+        ${warmHint(c.category)}
+      </div>
+    </div>`).join('');
+  return `<div class="mw-scan">
+    <p>${esc(t('mw_scan_p'))}</p>
+    <p class="mw-hint">${esc(t('mw_scan_privacy'))}</p>
+    <div class="mw-row">
+      <label class="mw-btn" for="mw-scan-file">${esc(t('mw_scan_btn'))}</label>
+      <input id="mw-scan-file" type="file" accept="image/*" hidden>
+    </div>
+    ${scanStatus ? `<p class="mw-msg" role="status">${esc(scanStatus)}</p>` : ''}
+    ${scanCandidates.length ? `<h3>${esc(t('mw_scan_confirm_h'))}</h3>
+      <p class="mw-hint">${esc(t('mw_scan_confirm_p'))}</p>
+      <div class="mw-scan-rows">${rows}</div>
+      <div class="mw-row"><button type="button" class="mw-btn" data-scan-add>${esc(t('mw_scan_add'))}</button></div>` : ''}
+  </div>`;
+}
+
 function renderAdd() {
   const el = $('#mw-add');
   el.hidden = !addOpen;
@@ -146,9 +229,10 @@ function renderAdd() {
     <div class="mw-tabs" role="tablist">
       <button type="button" role="tab" aria-selected="${addTab === 'catalog'}" class="mw-chip${addTab === 'catalog' ? ' on' : ''}" data-tab="catalog">${esc(t('mw_tab_catalog'))}</button>
       <button type="button" role="tab" aria-selected="${addTab === 'custom'}" class="mw-chip${addTab === 'custom' ? ' on' : ''}" data-tab="custom">${esc(t('mw_tab_custom'))}</button>
+      <button type="button" role="tab" aria-selected="${addTab === 'scan'}" class="mw-chip${addTab === 'scan' ? ' on' : ''}" data-tab="scan">${esc(t('mw_tab_scan'))}</button>
     </div>
     ${addTab === 'catalog' ? `<input id="mw-search" class="mw-search" type="search" autocomplete="off" placeholder="${esc(t('mw_search_ph'))}" value="${esc(searchQ)}">
-      <div class="mw-chips">${chips}</div>${selPanel}${results}` : customForm}
+      <div class="mw-chips">${chips}</div>${selPanel}${results}` : addTab === 'scan' ? scanPanel() : customForm}
     ${msg ? `<p class="mw-msg" role="status">${esc(msg)}</p>` : ''}</div>`;
   const inp = $('#mw-search');
   if (inp) inp.addEventListener('input', () => {
@@ -327,7 +411,7 @@ async function main() {
   store.lastVisit = Date.now(); save();
 
   document.addEventListener('click', e => {
-    const el = e.target.closest('[data-open-add],[data-remove],[data-tab],[data-search-cat],[data-pick],[data-sel-warmth],[data-add-selected],[data-cancel-sel],[data-day],[data-swap],#mw-add-btn,#mw-get-btn,#mw-export,#mw-import-btn');
+    const el = e.target.closest('[data-open-add],[data-remove],[data-tab],[data-search-cat],[data-pick],[data-sel-warmth],[data-add-selected],[data-cancel-sel],[data-day],[data-swap],[data-scan-unmatch],[data-scan-add],#mw-add-btn,#mw-get-btn,#mw-export,#mw-import-btn');
     if (!el) return;
     if (el.matches('[data-open-add],#mw-add-btn')) { addOpen = true; msg = ''; renderAdd(); $('#mw-add').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     else if (el.id === 'mw-get-btn') { track('wardrobe_outfit_requested'); renderOutfit(true); $('#mw-outfit').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -357,6 +441,24 @@ async function main() {
     }
     else if (el.hasAttribute('data-cancel-sel')) { selProduct = null; renderAdd(); }
     else if (el.dataset.day != null && el.hasAttribute('data-day')) { dayIdx = Number(el.dataset.day); swaps = {}; track('wardrobe_outfit_requested'); renderOutfit(true); }
+    else if (el.dataset.scanUnmatch != null && el.hasAttribute('data-scan-unmatch')) {
+      const c = scanCandidates[Number(el.dataset.scanUnmatch)];
+      if (c) { c.product = null; renderAdd(); }
+    }
+    else if (el.hasAttribute('data-scan-add')) {
+      const chosen = scanCandidates.filter(c => c.checked && c.name.trim());
+      chosen.forEach(c => {
+        store.items.push({ id: uid(), productId: c.product?.product_id || null,
+          name: c.name.trim(), brand: c.brand || '', category: c.category,
+          warmth: c.warmth, custom: !c.product, notes: '' });
+        track('wardrobe_item_added', c.category);
+      });
+      if (chosen.length) {
+        save(); msg = tt('mw_scan_added', chosen.length);
+        scanCandidates = []; scanStatus = '';
+        renderDashboard(); renderAdd(); renderOutfit();
+      }
+    }
     else if (el.dataset.swap) {
       const [slot, id] = el.dataset.swap.split(':'); swaps[slot] = id;
       track('wardrobe_item_swapped', slot); renderOutfit();
@@ -369,6 +471,21 @@ async function main() {
       if (it) { it.warmth = Number(sel.value); save(); renderOutfit(); }
     }
     if (e.target.id === 'mw-import-file' && e.target.files?.[0]) { importWardrobe(e.target.files[0]); e.target.value = ''; }
+    if (e.target.id === 'mw-scan-file' && e.target.files?.[0]) { onScanFile(e.target.files[0]); e.target.value = ''; }
+    const sc = e.target.closest('[data-scan-check],[data-scan-cat],[data-scan-warmth]');
+    if (sc) {
+      const i = Number(sc.dataset.scanCheck ?? sc.dataset.scanCat ?? sc.dataset.scanWarmth);
+      const c = scanCandidates[i];
+      if (c) {
+        if (sc.hasAttribute('data-scan-check')) c.checked = sc.checked;
+        else if (sc.hasAttribute('data-scan-cat')) { c.category = sc.value; renderAdd(); }
+        else c.warmth = Number(sc.value);
+      }
+    }
+  });
+  document.addEventListener('input', e => {
+    const inp2 = e.target.closest('[data-scan-name]');
+    if (inp2) { const c = scanCandidates[Number(inp2.dataset.scanName)]; if (c) c.name = inp2.value; }
   });
 
   renderDashboard();
