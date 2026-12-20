@@ -94,264 +94,213 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main>
     <style>
-      .blog-hero{margin:28px 0 8px}
-      .blog-hero h1{font-family:Georgia,serif;font-size:44px;line-height:1.1;margin:0 0 10px;color:#14283f}
-      .blog-hero p{font-size:18px;line-height:1.55;color:#33414f;max-width:720px;margin:0}
-      .blog-feature{display:flex;gap:24px;background:#fff;border:1px solid #e5e0d6;border-radius:20px;overflow:hidden;margin:28px 0 36px;box-shadow:0 6px 24px rgba(20,40,63,.06)}
-      .blog-feature img{width:46%;min-height:260px;object-fit:cover;display:block}
-      .blog-feature .bf-body{padding:28px 28px 28px 4px}
-      .blog-feature h2{font-family:Georgia,serif;font-size:28px;line-height:1.2;margin:8px 0 10px;color:#14283f}
-      .blog-feature h2 a{color:#14283f;text-decoration:none}
-      .blog-feature h2 a:hover{text-decoration:underline}
-      .blog-feature p{color:#33414f;line-height:1.6;margin:0 0 16px}
-      .topic-tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#0f4c6e;background:#e8f0f6;border-radius:999px;padding:4px 10px}
-      .blog-meta{font-size:13px;color:#6b7683;margin:10px 0 0}
-      .blog-sec{font-family:Georgia,serif;font-size:26px;color:#14283f;margin:36px 0 6px}
-      .blog-sub{color:#5b6774;margin:0 0 18px}
-      .topic-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-      .topic-filters button{border:1px solid #c9d2da;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;color:#14283f}
-      .topic-filters button.on{background:#14283f;color:#fff;border-color:#14283f}
-      .blog-list{display:flex;flex-direction:column;gap:0;border-top:1px solid #e5e0d6}
-      .blog-item{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid #e5e0d6;align-items:flex-start}
-      .blog-item img{width:180px;height:120px;object-fit:cover;border-radius:14px;flex:none}
-      .blog-item h3{font-family:Georgia,serif;font-size:21px;line-height:1.3;margin:8px 0 6px;color:#14283f}
-      .blog-item h3 a{color:#14283f;text-decoration:none}
-      .blog-item h3 a:hover{text-decoration:underline}
-      .blog-item p{color:#33414f;line-height:1.6;margin:0}
-      .blog-item .blog-meta{margin-top:8px}
-      .topics-index{columns:3;column-gap:32px;list-style:none;padding:0;margin:0 0 8px}
-      .topics-index li{break-inside:avoid;padding:6px 0}
-      .topics-index a{color:#0f4c6e;text-decoration:none;font-size:15px}
-      .topics-index a:hover{text-decoration:underline}
-      .topics-index span{color:#6b7683;font-size:13px}
-      .blog-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:16px 0 8px}
-      .blog-cats a{display:block;background:#fff;border:1px solid #e5e0d6;border-radius:16px;padding:18px 20px;text-decoration:none;color:#14283f}
-      .blog-cats a:hover{border-color:#14283f}
-      .blog-cats b{display:block;font-size:17px;margin-bottom:4px}
-      .blog-cats span{color:#5b6774;font-size:14px;line-height:1.5}
+      /* Wealthlanding-style blog layout, Follow the Powder branding */
+      .lb-hero{background:#eef1f4;border-bottom:1px solid #dde3e9;padding:44px 0 40px;text-align:center}
+      .lb-hero .lb-crumb{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6b7683;margin:0 0 14px}
+      .lb-hero .lb-crumb a{color:#245e93;text-decoration:none}
+      .lb-hero .lb-crumb a:hover{text-decoration:underline}
+      .lb-hero h1{font-size:46px;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;line-height:1.05;margin:0 0 14px;color:#14283f}
+      .lb-hero p.lb-sub{font-size:16px;line-height:1.6;color:#5b6774;max-width:680px;margin:0 auto}
+      .lb-strip{border-bottom:1px solid #e6e1d7;background:#fff}
+      .lb-strip-in{display:flex;flex-wrap:wrap;gap:8px 36px;justify-content:center;padding:20px 0}
+      .lb-strip h2{width:100%;text-align:center;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6b7683;margin:0 0 4px}
+      .lb-strip a{text-decoration:none;color:#14283f;text-align:center}
+      .lb-strip a b{display:block;font-size:15px;font-weight:800}
+      .lb-strip a span{display:block;font-size:12.5px;color:#6b7683;margin-top:2px;max-width:190px}
+      .lb-strip a:hover b{color:#2459c9}
+      .lb-body{padding:40px 0 64px}
+      .lb-latest{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin:0 0 60px}
+      .lb-latest .lb-img{aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#e9eef3;display:block}
+      .lb-latest .lb-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+      .lb-latest .lb-img:hover img{transform:scale(1.05)}
+      .lb-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6b7683;margin:0 0 10px}
+      .lb-latest h2{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:0 0 14px;color:#14283f}
+      .lb-latest h2 a{color:#14283f;text-decoration:none}
+      .lb-latest h2 a:hover{color:#2459c9}
+      .lb-latest p.lb-sum{font-size:16px;line-height:1.65;color:#44515f;margin:0 0 16px}
+      .lb-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+      .lb-tag{font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;border:1px solid #c8d6e4;background:#e8f0f6;color:#0f4c6e}
+      .lb-date{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a94a0}
+      .lb-sec{margin:0 0 56px}
+      .lb-sec-head{border-bottom:3px solid #14283f;padding-bottom:8px;margin-bottom:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+      .lb-sec-head h2{font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#14283f;margin:0}
+      .lb-sec-head a{font-size:14px;font-weight:700;color:#2459c9;text-decoration:none;white-space:nowrap}
+      .lb-sec-head a:hover{text-decoration:underline}
+      .lb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+      .lb-card{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+      .lb-card .lb-img{aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#e9eef3;margin-bottom:14px}
+      .lb-card .lb-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+      .lb-card:hover .lb-img img{transform:scale(1.05)}
+      .lb-card h3{font-size:20px;font-weight:750;line-height:1.3;color:#14283f;margin:0 0 8px}
+      .lb-card:hover h3{color:#2459c9}
+      .lb-card p{font-size:14px;line-height:1.6;color:#5b6774;margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+      .lb-card .lb-tags{margin:0 0 12px}
+      .lb-card .lb-date{margin-top:auto}
+      @media (max-width:900px){.lb-grid{grid-template-columns:repeat(2,1fr)}}
       @media (max-width:700px){
-        .blog-hero h1{font-size:32px}
-        .blog-feature{flex-direction:column}
-        .blog-feature img{width:100%;min-height:200px}
-        .blog-feature .bf-body{padding:0 20px 22px}
-        .blog-item img{width:110px;height:76px}
-        .topics-index{columns:2}
-        .blog-cats{grid-template-columns:1fr}
+        .lb-hero{padding:32px 0 28px}
+        .lb-hero h1{font-size:32px}
+        .lb-latest{grid-template-columns:1fr;gap:20px;margin-bottom:44px}
+        .lb-latest h2{font-size:26px}
+        .lb-grid{grid-template-columns:1fr;gap:28px}
+        .lb-strip-in{gap:14px 24px}
+        .lb-sec-head h2{font-size:20px}
       }
     </style>
-    <div class="blog-hero">
-      <h1>Learn — Follow the Powder</h1>
-      <p>Practical guides to understanding mountain conditions, choosing the right gear, and planning better ski trips — written from real buyer questions, newest first.</p>
-    </div>
-
-    <article class="blog-feature">
-      <img src="/learn/ski-pick-guide/assets/garage-rack.jpg" alt="Skis on a rack in the garage" />
-      <div class="bf-body">
-        <span class="topic-tag">Featured guide · Ski Pick Guide</span>
-        <h2><a href="/learn/ski-pick-guide/">Ski Pick Guide: find the right ski, in your size, before you pay</a></h2>
-        <p>An interactive ski finder, the five questions smart buyers ask, short videos on sizing and bindings, and answers to the questions buyers actually ask — all in one place.</p>
-        <a class="dlink" href="/learn/ski-pick-guide/">Open the Ski Pick Guide →</a>
-        <p class="blog-meta">Published: December 14, 2026 · Topic: Ski sizing</p>
+    <section class="lb-hero">
+      <div class="wrap">
+        <h1>Learn</h1>
+        <p class="lb-sub">Practical guides to understanding mountain conditions, choosing the right gear, and planning better ski trips — written from real skier questions, organized by topic.</p>
       </div>
-    </article>
-
-    <h2 class="blog-sec">Browse by topic</h2>
-    <p class="blog-sub">Pick a topic to explore every guide in it.</p>
-    <div class="blog-cats">
-      <a href="/learn/topics/snow-and-conditions/"><b>Snow &amp; Conditions</b><span>Snow quality, powder and ice, base depth, reading the report. (5 guides)</span></a>
-      <a href="/learn/topics/gear-and-equipment/"><b>Gear &amp; Equipment</b><span>Skis, boots and bindings: sizing, buying used, renting vs owning. (11 guides)</span></a>
-      <a href="/learn/topics/clothing-and-layering/"><b>Clothing &amp; Layering</b><span>Layering for the forecast, and outfits from gear you own. (2 tools)</span></a>
-      <a href="/learn/topics/trip-planning/"><b>Trip Planning</b><span>Choosing today’s resort: conditions, driving, parking, timing. (2 tools)</span></a>
-      <a href="/learn/topics/kids-and-families/"><b>Kids &amp; Families</b><span>Gear that fits now, warm layers, family planning. (1 guide + tools)</span></a>
+    </section>
+    <section class="lb-strip" aria-label="Browse by topic">
+      <div class="wrap lb-strip-in">
+        <h2>Browse by topic</h2>
+        <a href="/learn/topics/snow-and-conditions/"><b>Snow &amp; Conditions</b><span>Snow quality, powder and ice, base depth, and…</span></a>
+        <a href="/learn/topics/gear-and-equipment/"><b>Gear &amp; Equipment</b><span>Skis, boots and bindings</span></a>
+        <a href="/learn/topics/clothing-and-layering/"><b>Clothing &amp; Layering</b><span>Layering for the actual forecast</span></a>
+        <a href="/learn/topics/trip-planning/"><b>Trip Planning</b><span>Choosing the right resort for today</span></a>
+        <a href="/learn/topics/kids-and-families/"><b>Kids &amp; Families</b><span>Skiing with kids</span></a>
+      </div>
+    </section>
+    <div class="wrap lb-body">
+      <div class="lb-latest">
+        <a class="lb-img" href="/learn/different-snow-different-skis/"><img src="/learn/break-even-owning-vs-renting/assets/hero.jpg" alt="Skier in deep powder snow" /></a>
+        <div>
+          <p class="lb-kicker">Latest article</p>
+          <h2><a href="/learn/different-snow-different-skis/">Different Snow, Different Skis? When Snow Quality Should Change Your Setup</a></h2>
+          <p class="lb-sum">Powder, groomers, ice, spring slush — when snow quality should change your skis, and when a tune matters more than a second pair.</p>
+          <div class="lb-tags"><span class="lb-tag">Snow &amp; Conditions</span></div>
+          <div class="lb-date">December 20, 2026</div>
+        </div>
+      </div>
+      <section class="lb-sec" data-topic="snow-and-conditions">
+        <div class="lb-sec-head">
+          <h2>Snow &amp; Conditions</h2>
+          <a href="/learn/topics/snow-and-conditions/">View all Snow &amp; Conditions →</a>
+        </div>
+        <div class="lb-grid">
+          <a class="lb-card" href="/learn/east-coast-ice-vs-western-powder/">
+            <div class="lb-img"><img src="/learn/5-question-checklist/assets/groomer.jpg" alt="Skier carving on a groomed eastern slope" loading="lazy" /></div>
+            <div class="lb-tags"><span class="lb-tag">Snow &amp; Conditions</span></div>
+            <h3>East Coast Ice vs Western Powder: How Ski Width Should Change</h3>
+            <p>Ice rewards narrow, powder rewards wide. Waist widths by region — and the one-ski compromise that travels.</p>
+            <div class="lb-date">December 20, 2026</div>
+          </a>
+          <a class="lb-card" href="/learn/spring-corn-snow/">
+            <div class="lb-img"><img src="/learn/what-else-do-you-need-besides-skis/assets/groomer.jpg" alt="Skier on a sunny groomed slope" loading="lazy" /></div>
+            <div class="lb-tags"><span class="lb-tag">Snow &amp; Conditions</span></div>
+            <h3>Spring Corn Snow: What It Is and When to Ski It</h3>
+            <p>Velvet for a few hours, ice before, porridge after. How corn snow forms and how to time a spring day around it.</p>
+            <div class="lb-date">December 20, 2026</div>
+          </a>
+          <a class="lb-card" href="/learn/what-base-depth-means/">
+            <div class="lb-img"><img src="/learn/break-even-owning-vs-renting/assets/rental.jpg" alt="Skiers at a resort base area" loading="lazy" /></div>
+            <div class="lb-tags"><span class="lb-tag">Snow &amp; Conditions</span></div>
+            <h3>What Base Depth Really Tells You (and What It Doesn't)</h3>
+            <p>Base depth is the mountain’s savings account, not today’s conditions. What the number does and doesn’t promise.</p>
+            <div class="lb-date">December 20, 2026</div>
+          </a>
+        </div>
+      </section>
+      <section class="lb-sec" data-topic="gear-and-equipment">
+        <div class="lb-sec-head">
+          <h2>Gear &amp; Equipment</h2>
+          <a href="/learn/topics/gear-and-equipment/">View all Gear &amp; Equipment →</a>
+        </div>
+        <div class="lb-grid">
+          <a class="lb-card" href="/learn/will-these-bindings-fit-my-boots/">
+            <div class="lb-img"><img src="/learn/ski-pick-guide/assets/gripwalk.jpg" alt="GripWalk and alpine boot soles" loading="lazy" /></div>
+            <div class="lb-tags"><span class="lb-tag">Gear &amp; Equipment</span></div>
+            <h3>Will These Bindings Fit My Boots? Demo vs Fixed Bindings (Video)</h3>
+            <p>A 50-second video with the full transcript: demo bindings slide to fit almost any boot, fixed bindings are drilled for one size.</p>
+            <div class="lb-date">December 15, 2026</div>
+          </a>
+          <a class="lb-card" href="/learn/what-length-skis-should-i-get/">
+            <div class="lb-img"><img src="/learn/ski-pick-guide/assets/garage-rack.jpg" alt="Skis on a rack in the garage" loading="lazy" /></div>
+            <div class="lb-tags"><span class="lb-tag">Gear &amp; Equipment</span></div>
+            <h3>What Length Skis Should I Get? The Chin-to-Nose Rule (Video)</h3>
+            <p>A 51-second video with the full transcript: intermediates size between chin and nose, advanced intermediates nose to the top of the head.</p>
+            <div class="lb-date">December 15, 2026</div>
+          </a>
+          <a class="lb-card" href="/learn/ski-pick-guide/">
+            <div class="lb-img"><img src="/learn/ski-pick-guide/assets/garage-rack.jpg" alt="Skis on a rack in the garage" loading="lazy" /></div>
+            <div class="lb-tags"><span class="lb-tag">Gear &amp; Equipment</span></div>
+            <h3>Ski Pick Guide: Find the Right Ski, in Your Size, Before You Pay</h3>
+            <p>An interactive ski finder, the five questions smart buyers ask, short videos on sizing and bindings.</p>
+            <div class="lb-date">December 14, 2026</div>
+          </a>
+        </div>
+      </section>
+      <section class="lb-sec" data-topic="clothing-and-layering">
+        <div class="lb-sec-head">
+          <h2>Clothing &amp; Layering</h2>
+          <a href="/learn/topics/clothing-and-layering/">View all Clothing &amp; Layering →</a>
+        </div>
+        <div class="lb-grid">
+          <a class="lb-card" href="/what-to-wear/">
+            <div class="lb-img"><img src="/learn/ski-pick-guide/assets/groomer.jpg" alt="Skier on a groomed run" loading="lazy" /></div>
+            <div class="lb-tags"><span class="lb-tag">Clothing &amp; Layering</span></div>
+            <h3>What to Wear Skiing Today</h3>
+            <p>Live layering recommendations for adults and kids from summit weather — base, mid, outer and extras for the actual forecast.</p>
+            <div class="lb-date">Tool · updated with live weather</div>
+          </a>
+          <a class="lb-card" href="/my-wardrobe/">
+            <div class="lb-img"><img src="/learn/ski-pick-guide/assets/garage-rack.jpg" alt="Skis and gear on a rack" loading="lazy" /></div>
+            <div class="lb-tags"><span class="lb-tag">Clothing &amp; Layering</span></div>
+            <h3>My Ski Wardrobe</h3>
+            <p>Register the ski clothing you already own and get outfit recommendations from your own gear, matched to the forecast. No account required.</p>
+            <div class="lb-date">Tool · saved on your device</div>
+          </a>
+        </div>
+      </section>
+      <section class="lb-sec" data-topic="trip-planning">
+        <div class="lb-sec-head">
+          <h2>Trip Planning</h2>
+          <a href="/learn/topics/trip-planning/">View all Trip Planning →</a>
+        </div>
+        <div class="lb-grid">
+          <a class="lb-card" href="/">
+            <div class="lb-img"><img src="/learn/break-even-owning-vs-renting/assets/hero.jpg" alt="Skier in powder" loading="lazy" /></div>
+            <div class="lb-tags"><span class="lb-tag">Trip Planning</span></div>
+            <h3>Today’s Conditions at 79 Resorts</h3>
+            <p>Fresh snow, base depth, terrain and lifts open, road conditions and parking — pick the right mountain for today.</p>
+            <div class="lb-date">Live · updated every 15 minutes</div>
+          </a>
+          <a class="lb-card" href="/?plan=1">
+            <div class="lb-img"><img src="/learn/ski-pick-guide/assets/groomer.jpg" alt="Skier on a groomed run" loading="lazy" /></div>
+            <div class="lb-tags"><span class="lb-tag">Trip Planning</span></div>
+            <h3>Plan My Ski Day</h3>
+            <p>Tell us your day and we will match you to the resort that fits — conditions, drive and what to wear in one plan.</p>
+            <div class="lb-date">Tool</div>
+          </a>
+        </div>
+      </section>
+      <section class="lb-sec" data-topic="kids-and-families">
+        <div class="lb-sec-head">
+          <h2>Kids &amp; Families</h2>
+          <a href="/learn/topics/kids-and-families/">View all Kids &amp; Families →</a>
+        </div>
+        <div class="lb-grid">
+          <a class="lb-card" href="/learn/buying-used-skis-for-kids/">
+            <div class="lb-img"><img src="/learn/buying-used-skis-for-kids/assets/kid-skiing.jpg" alt="Child skiing" loading="lazy" /></div>
+            <div class="lb-tags"><span class="lb-tag">Kids &amp; Families</span></div>
+            <h3>Buying Used Skis for a Kid Who Will Outgrow Them</h3>
+            <p>Size by weight and runs skied, not by age alone — and do not buy to grow into. An interactive size-by-weight chart and an outgrow-and-resell checklist.</p>
+            <div class="lb-date">December 14, 2026</div>
+          </a>
+          <a class="lb-card" href="/what-to-wear/">
+            <div class="lb-img"><img src="/learn/ski-pick-guide/assets/groomer.jpg" alt="Skier on a groomed run" loading="lazy" /></div>
+            <div class="lb-tags"><span class="lb-tag">Kids &amp; Families</span></div>
+            <h3>What to Wear: Kids’ Layering</h3>
+            <p>Kids’ outfit recommendations from live summit weather, so small skiers stay warm without overheating.</p>
+            <div class="lb-date">Tool · updated with live weather</div>
+          </a>
+        </div>
+      </section>
     </div>
-
-    <h2 class="blog-sec">Latest guides</h2>
-    <p class="blog-sub">Newest first. Pick a topic to filter the list.</p>
-    <div class="topic-filters" id="topicFilters">
-      <button type="button" class="on" data-topic="all">All topics</button>
-      <button type="button" data-topic="snow">Snow &amp; Conditions</button>
-      <button type="button" data-topic="gear">Gear &amp; Equipment</button>
-      <button type="button" data-topic="kids">Kids &amp; Families</button>
-      <button type="button" data-topic="video">Videos</button>
-    </div>
-
-    <div class="blog-list" id="blogList">
-      <article class="blog-item" data-topic="snow">
-        <img src="/learn/5-question-checklist/assets/groomer.jpg" alt="Skier carving on a groomed eastern slope" />
-        <div>
-          <span class="topic-tag">Snow &amp; Conditions</span>
-          <h3><a href="/learn/east-coast-ice-vs-western-powder/">East Coast Ice vs Western Powder: How Ski Width Should Change</a></h3>
-          <p>Ice rewards narrow, powder rewards wide. Waist widths by region — and the one-ski compromise that travels.</p>
-          <p class="blog-meta">Published: December 20, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="snow">
-        <img src="/learn/what-else-do-you-need-besides-skis/assets/groomer.jpg" alt="Skier on a sunny groomed slope" />
-        <div>
-          <span class="topic-tag">Snow &amp; Conditions</span>
-          <h3><a href="/learn/spring-corn-snow/">Spring Corn Snow: What It Is and When to Ski It</a></h3>
-          <p>Velvet for a few hours, ice before, porridge after. How corn snow forms and how to time a spring day around it.</p>
-          <p class="blog-meta">Published: December 20, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="snow">
-        <img src="/learn/break-even-owning-vs-renting/assets/rental.jpg" alt="Skiers at a resort base area" />
-        <div>
-          <span class="topic-tag">Snow &amp; Conditions</span>
-          <h3><a href="/learn/what-base-depth-means/">What Base Depth Really Tells You (and What It Doesn't)</a></h3>
-          <p>Base depth is the mountain’s savings account, not today’s conditions. What the number does and doesn’t promise.</p>
-          <p class="blog-meta">Published: December 20, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="snow">
-        <img src="/learn/ski-pick-guide/assets/groomer.jpg" alt="Skier on a groomed run" />
-        <div>
-          <span class="topic-tag">Snow &amp; Conditions</span>
-          <h3><a href="/learn/powder-packed-powder-ice/">Powder, Packed Powder, Ice: What Snow Reports Actually Mean</a></h3>
-          <p>Packed powder is not powder, and “spring conditions” is a schedule. The snow-report vocabulary, decoded.</p>
-          <p class="blog-meta">Published: December 20, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="snow">
-        <img src="/learn/break-even-owning-vs-renting/assets/hero.jpg" alt="Skier in deep powder snow" />
-        <div>
-          <span class="topic-tag">Snow &amp; Conditions</span>
-          <h3><a href="/learn/different-snow-different-skis/">Different Snow, Different Skis? When Snow Quality Should Change Your Setup</a></h3>
-          <p>Powder, groomers, ice, spring slush — when snow quality should change your skis, and when a tune matters more than a second pair.</p>
-          <p class="blog-meta">Published: December 20, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="gear video">
-        <img src="/learn/ski-pick-guide/assets/gripwalk.jpg" alt="GripWalk and alpine boot soles" />
-        <div>
-          <span class="topic-tag">Boots &amp; bindings</span>
-          <h3><a href="/learn/will-these-bindings-fit-my-boots/">Will These Bindings Fit My Boots? Demo vs Fixed Bindings (Video)</a></h3>
-          <p>A 50-second video with the full transcript: demo bindings slide to fit almost any boot, fixed bindings are drilled for one size — and the one question to ask any seller before you buy.</p>
-          <p class="blog-meta">Published: December 15, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="gear video">
-        <img src="/learn/ski-pick-guide/assets/garage-rack.jpg" alt="Skis on a rack in the garage" />
-        <div>
-          <span class="topic-tag">Ski sizing</span>
-          <h3><a href="/learn/what-length-skis-should-i-get/">What Length Skis Should I Get? The Chin-to-Nose Rule (Video)</a></h3>
-          <p>A 51-second video with the full transcript: intermediates size between chin and nose, advanced intermediates nose to the top of the head — plus the right waist width for East Coast vs West Coast snow.</p>
-          <p class="blog-meta">Published: December 15, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="gear">
-        <img src="/learn/ski-pick-guide/assets/gripwalk.jpg" alt="GripWalk and alpine boot soles" />
-        <div>
-          <span class="topic-tag">Buying used skis</span>
-          <h3><a href="/learn/5-question-checklist/">The 5 Questions Smart Buyers Ask Before Buying Used Skis</a></h3>
-          <p>Year, days on snow, binding and boot fit, core shots and remounts, last tune — the five questions, with the good answers and the spec block every listing should carry.</p>
-          <p class="blog-meta">Published: December 14, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="gear">
-        <img src="/learn/break-even-owning-vs-renting/assets/hero.jpg" alt="Skier in powder" />
-        <div>
-          <span class="topic-tag">Renting to owning</span>
-          <h3><a href="/learn/break-even-owning-vs-renting/">When Does Owning Skis Beat Renting? The Break-Even Maths</a></h3>
-          <p>Days × rental cost vs. used price + one tune. Run the numbers in the interactive calculator and find the day count where owning wins this season.</p>
-          <p class="blog-meta">Published: December 14, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="gear">
-        <img src="/learn/buy-ski-boots-first/assets/boots-hero.jpg" alt="Ski boots" />
-        <div>
-          <span class="topic-tag">Boots &amp; bindings</span>
-          <h3><a href="/learn/buy-ski-boots-first/">Buy Ski Boots First: Why Boots Come Before Skis</a></h3>
-          <p>Boots are fit; skis are spec. Why the right boots decide the day, and what to look for — mondo size, last width, flex, liner life, sole type, BSL.</p>
-          <p class="blog-meta">Published: December 14, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="gear">
-        <img src="/learn/will-used-skis-fit-my-boots/assets/gripwalk.jpg" alt="GripWalk boot sole" />
-        <div>
-          <span class="topic-tag">Boots &amp; bindings</span>
-          <h3><a href="/learn/will-used-skis-fit-my-boots/">Will Used Skis Fit My Boots? Demo Bindings, Fixed Bindings, BSL and GripWalk Explained</a></h3>
-          <p>Demo bindings fit almost any boot; fixed bindings are drilled for one. Find your BSL, check the binding range, and check GripWalk — with an interactive fit checker.</p>
-          <p class="blog-meta">Published: December 14, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="gear">
-        <img src="/learn/ski-pick-guide/assets/groomer.jpg" alt="Skier on a groomed run" />
-        <div>
-          <span class="topic-tag">Renting to owning</span>
-          <h3><a href="/learn/what-else-do-you-need-besides-skis/">What Else Do You Need Besides Skis? Poles, a Helmet, and a Shop Binding Check</a></h3>
-          <p>The first-set checklist: poles that fit, why to buy a helmet new, and the shop binding check that makes a used set safe to ski.</p>
-          <p class="blog-meta">Published: December 14, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="gear">
-        <img src="/learn/used-skis-wax-or-tune/assets/waxing-bench.webp" alt="Hot-waxing skis on a bench" />
-        <div>
-          <span class="topic-tag">Buying used skis</span>
-          <h3><a href="/learn/used-skis-wax-or-tune/">Do Used Skis Need a Wax or a Tune Before You Ski Them?</a></h3>
-          <p>Dry base vs. freshly waxed base, the fingernail edge test, and a ready-to-ski vs. tune-first check — plus what the seller's last-tune answer tells you.</p>
-          <p class="blog-meta">Published: December 14, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="kids gear">
-        <img src="/learn/buying-used-skis-for-kids/assets/kid-skiing.jpg" alt="Child skiing" />
-        <div>
-          <span class="topic-tag">Kids</span>
-          <h3><a href="/learn/buying-used-skis-for-kids/">Buying Used Skis for a Kid Who Will Outgrow Them</a></h3>
-          <p>Size by weight and runs skied, not by age alone — and do not buy to grow into. An interactive size-by-weight chart and an outgrow-and-resell checklist.</p>
-          <p class="blog-meta">Published: December 14, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="gear">
-        <img src="/learn/judge-used-ski-condition/assets/base-scratches.jpg" alt="Close-up of a scratched ski base" />
-        <div>
-          <span class="topic-tag">Buying used skis</span>
-          <h3><a href="/learn/judge-used-ski-condition/">How to Judge Used Ski Condition If You Have Only Ever Rented</a></h3>
-          <p>Six checks before you negotiate — year, days, binding, core shots, mounts, last tune — with a diagram-led inspection flow and pass / negotiate / walk-away ratings.</p>
-          <p class="blog-meta">Published: December 14, 2026</p>
-        </div>
-      </article>
-      <article class="blog-item" data-topic="gear">
-        <img src="/learn/renting-to-owning/assets/groomer.jpg" alt="Skier on a groomed run" />
-        <div>
-          <span class="topic-tag">Renting to owning</span>
-          <h3><a href="/learn/renting-to-owning/">Renting to Owning: When Buying Your First Skis Beats the Rental Line</a></h3>
-          <p>The hub for the whole series: break-even maths, boots first, binding fit, extra gear, wax and tune, kids, and judging condition — one article each.</p>
-          <p class="blog-meta">Published: December 14, 2026</p>
-        </div>
-      </article>
-    </div>
-
-    <h2 class="blog-sec">All topics</h2>
-    <p class="blog-sub">Browse every guide by topic — new guides are added here as they are published.</p>
-    <ul class="topics-index">
-      <li><a href="/learn/topics/snow-and-conditions/">Snow &amp; Conditions</a> <span>(5 guides)</span></li>
-      <li><a href="/learn/topics/gear-and-equipment/">Gear &amp; Equipment</a> <span>(11 guides)</span></li>
-      <li><a href="/learn/topics/clothing-and-layering/">Clothing &amp; Layering</a> <span>(2 tools)</span></li>
-      <li><a href="/learn/topics/trip-planning/">Trip Planning</a> <span>(2 tools)</span></li>
-      <li><a href="/learn/topics/kids-and-families/">Kids &amp; Families</a> <span>(1 guide + tools)</span></li>
-    </ul>
-
-    <h2 class="blog-sec">More from Follow the Powder</h2>
-    <div class="blog-cats">
-      <a href="/what-to-wear/"><b>Ski Gear &amp; Clothing</b><span>Ski layering, jackets and pants, gloves and goggles — see what to wear.</span></a>
-      <a href="/"><b>Understanding Snow &amp; Weather</b><span>Snow quality, powder conditions, wind chill, and mountain weather forecasts.</span></a>
-      <a href="/"><b>Ski Trip Planning</b><span>Choosing a resort, the best time to ski, driving and parking, trip preparation.</span></a>
-      <a href="/what-to-wear/"><b>Skiing for Beginners &amp; Families</b><span>First ski trip, children's ski clothing, equipment preparation, beginner guidance.</span></a>
-    </div>
-    <script>
-      (function(){
-        var btns=document.querySelectorAll('#topicFilters button');
-        var items=document.querySelectorAll('#blogList .blog-item');
-        btns.forEach(function(b){b.addEventListener('click',function(){
-          btns.forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
-          var t=b.getAttribute('data-topic');
-          items.forEach(function(it){ it.style.display = (t==='all' || (it.getAttribute('data-topic')||'').split(' ').indexOf(t)>=0) ? '' : 'none'; });
-        });});
-      })();
-    </script>
   </main>
 
   <div class="wrap">
