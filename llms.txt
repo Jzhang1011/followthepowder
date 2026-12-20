@@ -113,7 +113,12 @@
 
 - [What to wear](https://followthepowder.com/what-to-wear/): what to wear skiing today, for adults and kids, from live summit weather.
 - [My Ski Wardrobe](https://followthepowder.com/my-wardrobe/): add the ski clothing you already own and get outfit recommendations from your own gear, matched to the forecast. Saved on your device, no account required.
-- [Learn](https://followthepowder.com/learn/): ski-day guides and explainers.
+- [Learn](https://followthepowder.com/learn/): ski-day guides and explainers, grouped by topic.
+- [Learn: Snow & Conditions](https://followthepowder.com/learn/topics/snow-and-conditions/): snow quality, powder vs ice, base depth, and reading snow reports.
+- [Learn: Gear & Equipment](https://followthepowder.com/learn/topics/gear-and-equipment/): ski sizing, boots, bindings, buying used, renting vs owning.
+- [Learn: Clothing & Layering](https://followthepowder.com/learn/topics/clothing-and-layering/): layering tools and outfit recommendations.
+- [Learn: Trip Planning](https://followthepowder.com/learn/topics/trip-planning/): choosing today's resort, conditions, driving and parking.
+- [Learn: Kids & Families](https://followthepowder.com/learn/topics/kids-and-families/): kids' gear sizing and family ski planning.
 - [Plan My Ski Day](https://followthepowder.com/?plan=1): pick a resort for today.
 
 ## About
