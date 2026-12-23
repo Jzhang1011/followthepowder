@@ -2,8 +2,9 @@
 // Backup snapshot (GitHub Action): writes data/latest.json, intel.json, cameras.json — the
 // fallback the page uses when the ski-data Worker (/api/*) is unreachable.
 // Never invents data and never overwrites good data with nothing: each source is merged with the
-// previous file (last good value + its own fetchedAt kept, failure recorded). Exits 1 if any source
-// failed, so the workflow run goes red and GitHub emails the repo owner.
+// previous file (last good value + its own fetchedAt kept, failure recorded). Source failures are
+// logged as warnings but the script still exits 0 (Jie's call 2026-12-23: no daily failure emails
+// from the backup workflow; failures stay visible in the Actions log).
 //   node scripts/fetch-data.mjs              all sources
 //   node scripts/fetch-data.mjs --intel-only resort intel only
 import { readFile, writeFile } from 'node:fs/promises';
@@ -26,4 +27,4 @@ if (names.length > 1) {
   if (rec.camsall?.status === 'ok') await writeFile(join(dataDir, 'cameras.json'), JSON.stringify(toCameras(all.camsall, cfg, 'github-action')));
 }
 for (const [k, v] of Object.entries(rec)) console.log(`${k.padEnd(8)} ${v.status.padEnd(6)} fetchedAt=${v.fetchedAt}${v.error ? ` error=${v.error}` : ''}`);
-if (failures.length) { console.error(`FAILED sources:\n  ${failures.join('\n  ')}`); process.exitCode = 1; }
+if (failures.length) console.warn(`WARNING — FAILED sources (last good data kept, run not failed):\n  ${failures.join('\n  ')}`);
