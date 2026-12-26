@@ -4,6 +4,7 @@
 
 ## Live data
 
+- [Ski Powder Ranking](https://followthepowder.com/powder-ranking/): today's resorts ranked by fresh snow, next-48h forecast, base depth and terrain open
 - [Today’s conditions for all resorts (JSON)](https://followthepowder.com/api/catalog-conditions.json)
 - [Resort index (JSON)](https://followthepowder.com/data/catalog.json)
 

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://followthepowder.com/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://followthepowder.com/about/</loc>
@@ -326,7 +326,7 @@
   </url>
   <url>
     <loc>https://followthepowder.com/learn/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://followthepowder.com/what-to-wear/</loc>
@@ -427,5 +427,21 @@
   <url>
     <loc>https://followthepowder.com/learn/east-coast-ice-vs-western-powder/</loc>
     <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://followthepowder.com/resorts/liberty/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://followthepowder.com/resorts/snowshoe/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://followthepowder.com/powder-ranking/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://followthepowder.com/learn/ski-pick-guide/videos/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>

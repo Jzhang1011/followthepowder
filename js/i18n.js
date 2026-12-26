@@ -606,7 +606,7 @@ Object.assign(STR.en, V3.en); Object.assign(STR.zh, V3.zh); Object.assign(STR.es
 // ---- v4: resort page (recommendation, mountain vs getting there, grouped alerts) ----
 const V4 = {
   en: {
-    q_dyn: 'Is {0} worth skiing today?',
+    q_dyn: '{0} Ski Conditions Today',
     rec_great: 'Great conditions today', rec_good: 'Good conditions today', rec_some: 'Good skiing, some limitations', rec_limited: 'Limited terrain today',
     rec_other: 'Consider another mountain', rec_closed: 'Resort currently closed', rec_noreport: 'No resort report right now',
     rec_basis: 'Based on {0}.', rec_src_rep: 'the resort’s report ({0})', rec_src_rest: 'CDOT road data, National Weather Service alerts and the Open-Meteo forecast', rec_src_rest_ut: 'UDOT road data, National Weather Service alerts and the Open-Meteo forecast', rec_src_rest_ca: 'Caltrans road data, National Weather Service alerts and the Open-Meteo forecast', rec_src_rest_ne: 'Tri-State 511 and 511NY road data, National Weather Service alerts and the Open-Meteo forecast', rec_src_rest_wy: 'WYDOT road data, National Weather Service alerts and the Open-Meteo forecast', rec_src_rest_mt: 'MDT 511 road data, National Weather Service alerts and the Open-Meteo forecast', rec_src_rest_id: 'Idaho 511 road data, National Weather Service alerts and the Open-Meteo forecast', rec_src_rest_nm: 'NMRoads road data, National Weather Service alerts and the Open-Meteo forecast', rec_src_rest_wa: 'WSDOT road data, National Weather Service alerts and the Open-Meteo forecast', rec_src_rest_or: 'ODOT TripCheck road data, National Weather Service alerts and the Open-Meteo forecast', rec_src_rest_ak: 'Alaska 511 road data, National Weather Service alerts and the Open-Meteo forecast', rec_src_rest_bc: 'DriveBC road data, National Weather Service alerts and the Open-Meteo forecast', rec_src_rest_ab: '511 Alberta road data, National Weather Service alerts and the Open-Meteo forecast', rec_src_rest_qc: 'Québec 511 road data, National Weather Service alerts and the Open-Meteo forecast', rec_src_rest_on: 'Ontario 511 road data, National Weather Service alerts and the Open-Meteo forecast',
@@ -628,7 +628,7 @@ const V4 = {
     snow_rep_note: 'Measured and published by the resort ({0}, {1}). Not a weather-model estimate.', outlook_src: 'Forecast: Open-Meteo weather model, summit grid point (not resort-reported).', last24_rep: 'Last 24h · resort'
   },
   zh: {
-    q_dyn: '今天值得去{0}滑雪吗？',
+    q_dyn: '{0} 今日雪况',
     rec_great: '今天雪况很好', rec_good: '今天雪况不错', rec_some: '可以滑，但有一些限制', rec_limited: '今天开放地形有限',
     rec_other: '考虑换一座雪山', rec_closed: '雪场目前未开放', rec_noreport: '暂时没有雪场报告',
     rec_basis: '依据：{0}。', rec_src_rep: '雪场报告（{0}）', rec_src_rest: 'CDOT 路况、美国国家气象局预警和 Open-Meteo 预报', rec_src_rest_ut: 'UDOT 路况、美国国家气象局预警和 Open-Meteo 预报', rec_src_rest_ca: 'Caltrans 路况、美国国家气象局预警和 Open-Meteo 预报', rec_src_rest_ne: 'Tri-State 511 与 511NY 路况、美国国家气象局预警和 Open-Meteo 预报', rec_src_rest_wy: 'WYDOT 路况、美国国家气象局预警和 Open-Meteo 预报', rec_src_rest_mt: 'MDT 511 路况、美国国家气象局预警和 Open-Meteo 预报', rec_src_rest_id: 'Idaho 511 路况、美国国家气象局预警和 Open-Meteo 预报', rec_src_rest_nm: 'NMRoads 路况、美国国家气象局预警和 Open-Meteo 预报', rec_src_rest_wa: 'WSDOT 路况、美国国家气象局预警和 Open-Meteo 预报', rec_src_rest_or: 'ODOT TripCheck 路况、美国国家气象局预警和 Open-Meteo 预报', rec_src_rest_ak: 'Alaska 511 路况、美国国家气象局预警和 Open-Meteo 预报', rec_src_rest_bc: 'DriveBC 路况、美国国家气象局预警和 Open-Meteo 预报', rec_src_rest_ab: '511 Alberta 路况、美国国家气象局预警和 Open-Meteo 预报', rec_src_rest_qc: 'Québec 511 路况、美国国家气象局预警和 Open-Meteo 预报', rec_src_rest_on: 'Ontario 511 路况、美国国家气象局预警和 Open-Meteo 预报',
@@ -650,7 +650,7 @@ const V4 = {
     snow_rep_note: '由雪场测量并公布（{0}，{1}），不是天气模型估算。', outlook_src: '预报：Open-Meteo 天气模型，山顶格点（非雪场公布）。', last24_rep: '过去24h · 雪场'
   },
   es: {
-    q_dyn: '¿Vale la pena esquiar hoy en {0}?',
+    q_dyn: '{0} — Condiciones de esquí hoy',
     rec_great: 'Excelentes condiciones hoy',
     rec_good: 'Buenas condiciones hoy',
     rec_some: 'Buen esquí, con algunas limitaciones',
@@ -780,7 +780,7 @@ Object.assign(STR.en, V4.en); Object.assign(STR.zh, V4.zh); Object.assign(STR.es
 // ---- v5: homepage redesign (nav, hero sections, footer) + /what-to-wear/ + /learn/ ----
 const V5 = {
   en: {
-    nav_resorts: 'Resorts', nav_wear: 'What to Wear', nav_learn: 'Learn', nav_plan: 'Plan My Ski Day',
+    nav_resorts: 'Resorts', nav_ranking: 'Powder Ranking', nav_wear: 'What to Wear', nav_learn: 'Learn', nav_plan: 'Plan My Ski Day',
     nav_about: 'About', nav_contact: 'Contact', nav_privacy: 'Privacy Policy', nav_terms: 'Terms of Use',
     foot_about: 'Follow the Powder helps skiers decide where to ski, what conditions to expect, and what to wear — before leaving home.',
     foot_product: 'Product', foot_company: 'Company',
@@ -798,7 +798,7 @@ const V5 = {
     wp_loading: 'Loading forecast…', wp_unavailable: 'Forecast unavailable right now.'
   },
   zh: {
-    nav_resorts: '雪场', nav_wear: '穿衣指南', nav_learn: '学习', nav_plan: '规划滑雪日',
+    nav_resorts: '雪场', nav_ranking: '粉雪排名', nav_wear: '穿衣指南', nav_learn: '学习', nav_plan: '规划滑雪日',
     nav_about: '关于', nav_contact: '联系', nav_privacy: '隐私政策', nav_terms: '使用条款',
     foot_about: 'Follow the Powder 帮助滑雪者决定去哪滑、会遇到什么雪况、该穿什么——出发前就心中有数。',
     foot_product: '产品', foot_company: '公司',
@@ -818,6 +818,7 @@ const V5 = {
   es: {
     nav_resorts: 'Estaciones',
     nav_wear: 'Qué ponerse',
+    nav_ranking: 'Ranking de polvo',
     nav_learn: 'Aprender',
     nav_plan: 'Planear mi día de esquí',
     nav_about: 'Acerca de',
