@@ -6,9 +6,9 @@
 // (rules in js/wardrobe-rec.js). Analytics events carry categories/bands only —
 // never item names, brands, or wardrobe contents.
 import './site.js';
-import { locale, units, t } from './site.js?v=d5fa413bcc';
-import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=d5fa413bcc';
-import { dl } from './analytics.js?v=d5fa413bcc';
+import { locale, units, t } from './site.js?v=0e14676d92';
+import { openMeteoUrl, splitOpenMeteo, dailyRows, fmt, outfitFor, resortUrl, wxGroupOf } from './core.js?v=0e14676d92';
+import { dl } from './analytics.js?v=0e14676d92';
 import { CATS, CAT_KEYS, catalogCatOf, keyOfCatalogCat, DEFAULT_WARMTH, recommend } from './wardrobe-rec.js?v=9e92ce891c';
 import { parseReceiptText, suggestCategory, matchProduct, guessBrand } from './wardrobe-scan.js?v=9e92ce891c';
 

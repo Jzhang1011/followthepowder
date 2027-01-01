@@ -912,6 +912,8 @@ a.dgo{display:inline-block;text-decoration:none}
 .park-peek-main{flex:1;min-width:12em;cursor:pointer}
 .park-peek-more{margin:6px 0 0;font-size:13px;font-weight:650;color:#245e93}
 .park-peek-act{flex:none}
+.park-peek-carpool{flex:1 1 100%;margin-top:2px}
+.park-peek-carpool .btn{justify-content:center}
 @media (max-width:560px){
   .park-peek-act{width:100%}
   .park-peek-act .btn{width:100%;justify-content:center}

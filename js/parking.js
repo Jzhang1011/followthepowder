@@ -153,7 +153,7 @@ function bookBtn(entry, t) {
 }
 
 /** Compact always-visible summary (above the collapsed Getting there section). */
-export function parkingPeekHtml(id, t, now = new Date(), locale = 'en-US') {
+export function parkingPeekHtml(id, t, now = new Date(), locale = 'en-US', name = '') {
   const entry = parkingOf(id); if (!entry) return '';
   const today = todayLine(entry, t, now);
   const book = bookBtn(entry, t);
@@ -165,6 +165,11 @@ export function parkingPeekHtml(id, t, now = new Date(), locale = 'en-US') {
       <p class="park-peek-more">${esc(t('park_lots'))}</p>
     </div>
     ${book ? `<div class="park-peek-act">${book}</div>` : ''}
+    <div class="park-carpool park-peek-carpool">
+      <h4>${esc(t('cp_park_h'))}</h4>
+      <p>${esc(t('cp_park_text', name || t('park_h')))}</p>
+      <a class="btn primary" href="/carpool/?resort=${encodeURIComponent(id)}">${esc(t('cp_park_btn'))} →</a>
+    </div>
   </div>`;
 }
 
@@ -207,7 +212,7 @@ export function renderParking(el, id, t, now, locale, name) {
   }
   const peek = typeof document !== 'undefined' ? document.getElementById('parking-peek') : null;
   if (peek) {
-    const html = parkingPeekHtml(id, t, now, locale);
+    const html = parkingPeekHtml(id, t, now, locale, name);
     peek.innerHTML = html;
     peek.hidden = !html;
   }
