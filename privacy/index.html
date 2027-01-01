@@ -24,7 +24,7 @@
   <link rel="icon" href="../img/favicon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
   <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../css/ski.css?v=0e14676d92" />
+  <link rel="stylesheet" href="../css/ski.css?v=378f7c7e3b" />
 <style>
 .spg-dd{position:relative;display:flex}
 .spg-dd::before{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
@@ -164,7 +164,7 @@
     <section class="block">
       <h2>7. Carpool matching (optional)</h2>
       <p>If you use <a href="/carpool/">Ski Carpool Match</a>, we store your email address (for sign-in codes and match notifications), a nickname you choose (not your real name), your home city or area, a contact handle you provide (such as a WeChat ID or phone number), and the trips you post (resort, dates, departure city or area, driver or passenger, seats, and an optional note). Please do not enter your exact home address anywhere.</p>
-      <p>Your email address and contact handle are never shown to other users unless both of you agree to connect: when a connect request is accepted, each side sees the other's contact handle and email address so you can arrange the ride yourselves. Your nickname, departure area, dates, and trip note are visible to signed-in users whose trips match yours. Trips stop being shown after their last day. Sign-in codes expire in 10 minutes; sessions last up to 30 days. We use Resend to send sign-in codes and match notifications. Anonymous carpool usage counts (for example, how many trips were posted) follow the same no-identifier rule as section 1.</p>
+      <p>Your email address and contact handle are never shown to other users unless both of you agree to connect: when a connect request is accepted, each side sees the other's contact handle and email address so you can arrange the ride yourselves. Your nickname, departure area, dates, and trip note are visible to signed-in users whose trips match yours. Trips stop being shown after their last day. Sign-in codes expire in 10 minutes; sessions last up to 90 days and renew as you use the site, so you stay signed in on this device until you sign out. We use Resend to send sign-in codes and match notifications. Anonymous carpool usage counts (for example, how many trips were posted) follow the same no-identifier rule as section 1.</p>
       <p>You can delete your carpool account and trips at any time from the carpool page, or email <a href="mailto:admin@followthepowder.com">admin@followthepowder.com</a> and we will delete them. Reports you make about other users are kept so we can act on abuse.</p>
     </section>
 
@@ -208,7 +208,7 @@
     </footer>
   </div>
 
-  <script type="module" src="../js/site.js?v=0e14676d92"></script>
+  <script type="module" src="../js/site.js?v=378f7c7e3b"></script>
 <script>
 (function(){var dds=document.querySelectorAll('.spg-dd');dds.forEach(function(dd){var b=dd.querySelector('.spg-btn');b.addEventListener('click',function(e){e.stopPropagation();var was=dd.classList.contains('open');document.querySelectorAll('.spg-dd.open').forEach(function(x){x.classList.remove('open')});if(!was){dd.classList.add('open');dd.classList.remove('no-hover');b.setAttribute('aria-expanded','true')}else{b.setAttribute('aria-expanded','false')}});dd.querySelectorAll('.spg-menu a').forEach(function(a){a.addEventListener('click',function(){dd.classList.add('no-hover');dd.classList.remove('open');b.blur()})});dd.addEventListener('mouseleave',function(){dd.classList.remove('no-hover')})});document.addEventListener('click',function(e){if(!e.target.closest('.spg-dd')){document.querySelectorAll('.spg-dd.open').forEach(function(x){x.classList.remove('open')})}});})();
 </script>

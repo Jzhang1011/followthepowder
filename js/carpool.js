@@ -113,7 +113,8 @@ function render() {
       <div id="cp-code-row" hidden><label>${esc(t('code'))}<input id="cp-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
       <button class="cp-btn primary" id="cp-verify">${esc(t('verify'))}</button></div></section>`;
     $('#cp-send').onclick = async () => { try {
-      await api('code', { method: 'POST', body: { email: $('#cp-email').value } });
+      const r = await api('code', { method: 'POST', body: { email: $('#cp-email').value } });
+      if (r.alreadySignedIn) { await loadAll(); return; }
       $('#cp-code-row').hidden = false; msg(t('code_sent'));
     } catch (e) { msg(e.message, false); } };
     $('#cp-verify').onclick = async () => { try {
