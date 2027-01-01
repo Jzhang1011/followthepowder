@@ -1,10 +1,10 @@
 // Resort discovery (default home) + basic resort view for catalog resorts without a full dashboard.
 // Data: data/catalog.json (static, verified) + api/catalog-conditions.json (Open-Meteo model, refreshed hourly by
 // the ski-data Worker; resort-published base depth / terrain open / lifts / 24 h snow where Follow the Powder reads a public feed) + api/forecast.json?r=<id> (basic view).
-import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt, shareRow } from './core.js?v=e4913acd7e';
-import { STR } from './i18n.js?v=e4913acd7e';
-import { getRoute, getTable } from './start.js?v=e4913acd7e';
-import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=e4913acd7e';
+import { fmt, weatherEmoji, chainLevel, recommendFrom, visLevel, wyHtmlDecode, resortUrl, ticketTxt, shareRow } from './core.js?v=d5fa413bcc';
+import { STR } from './i18n.js?v=d5fa413bcc';
+import { getRoute, getTable } from './start.js?v=d5fa413bcc';
+import { loadParking, parkingData, parkingHtml, parkingPeekHtml, bindParkingPeek } from './parking.js?v=d5fa413bcc';
 
 const S = {
   en: {
@@ -907,7 +907,7 @@ export function renderBasic() {
       ${UI.grow(T('g_traffic'), `<span class="muted">${esc(T('g_traffic_na'))}</span>`, '', co ? `<a href="https://www.cotrip.org/trip-planner" target="_blank" rel="noopener">${esc(T('g_traffic_link'))} ↗</a>` : `<a href="${gdir}" target="_blank" rel="noopener">${esc(tr('b_traffic_link'))} ↗</a>`)}
       ${co ? ['chain', 'closure', 'incident'].map((k, n) => { const v = cnt(n === 2 ? ['incident', 'conditions'] : [k]); return UI.grow(T('g_' + k), esc(v.txt), v.cls); }).join('')
         : UI.grow(tr('b_roads_out'), esc(tr('b_roads_out_v')), 'unknown')}
-    </ul><p class="hp-src">${esc(tr('b_drive_src', X.L(s.name) || ''))}${co ? ` · ${esc(T('g_src', X.state.roads?.at ? updTime(X.state.roads.at) : T('unavailable')))}` : ''}</p>${parkingHtml(r.id, T, new Date(), locOf())}`;
+    </ul><p class="hp-src">${esc(tr('b_drive_src', X.L(s.name) || ''))}${co ? ` · ${esc(T('g_src', X.state.roads?.at ? updTime(X.state.roads.at) : T('unavailable')))}` : ''}</p>${parkingHtml(r.id, T, new Date(), locOf(), r.name)}`;
   const stEl = document.getElementById('start'); if (stEl && el.contains(stEl)) stEl.remove();
   el.innerHTML = `
   <div class="hero-wrap b2" style="${r.photo?.src ? `--hero-img:url('${esc(new URL(r.photo.src, location.href).href)}')` : ''}"><div class="wrap hero-in">

@@ -24,7 +24,7 @@
   <link rel="icon" href="../../../img/favicon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png" />
   <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../../css/ski.css?v=e4913acd7e" />
+  <link rel="stylesheet" href="../../../css/ski.css?v=d5fa413bcc" />
 <style>
 .spg-dd{position:relative;display:flex}
 .spg-dd::before{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
@@ -175,6 +175,13 @@
             <p>Tell us your day and we will match you to the resort that fits — conditions, drive and what to wear in one plan.</p>
             <div class="lb-date">Tool</div>
           </a>
+          <a class="lb-card" href="/carpool/">
+            <div class="lb-img"><img src="/img/cat/palisades.jpg" alt="Cars arriving at a ski resort base area" loading="lazy" /></div>
+            <div class="lb-tags"><span class="lb-tag">Trip Planning</span></div>
+            <h3>Ski Carpool Match</h3>
+            <p>Considering carpool instead of parking? Enter your departure city, resort and dates — we match you with a driver or passenger going the same way. Driver provides the car, passenger splits gas and tolls.</p>
+            <div class="lb-date">Tool</div>
+          </a>
         </div>
       </section>
     </div>
@@ -202,6 +209,7 @@
           <a href="/what-to-wear/" data-i18n="nav_wear">What to Wear</a>
           <a href="/learn/" data-i18n="nav_learn">Learn</a>
           <a href="/?plan=1" data-i18n="nav_plan">Plan My Ski Day</a>
+          <a href="/carpool/" data-i18n="nav_carpool">Carpool Match</a>
         </nav>
         <nav class="foot-col" aria-label="Company">
           <h3 data-i18n="foot_company">Company</h3>
@@ -218,7 +226,7 @@
     </footer>
   </div>
 
-  <script type="module" src="../../../js/site.js?v=e4913acd7e"></script>
+  <script type="module" src="../../../js/site.js?v=d5fa413bcc"></script>
 <script>
 (function(){var dds=document.querySelectorAll('.spg-dd');dds.forEach(function(dd){var b=dd.querySelector('.spg-btn');b.addEventListener('click',function(e){e.stopPropagation();var was=dd.classList.contains('open');document.querySelectorAll('.spg-dd.open').forEach(function(x){x.classList.remove('open')});if(!was){dd.classList.add('open');dd.classList.remove('no-hover');b.setAttribute('aria-expanded','true')}else{b.setAttribute('aria-expanded','false')}});dd.querySelectorAll('.spg-menu a').forEach(function(a){a.addEventListener('click',function(){dd.classList.add('no-hover');dd.classList.remove('open');b.blur()})});dd.addEventListener('mouseleave',function(){dd.classList.remove('no-hover')})});document.addEventListener('click',function(e){if(!e.target.closest('.spg-dd')){document.querySelectorAll('.spg-dd.open').forEach(function(x){x.classList.remove('open')})}});})();
 </script>

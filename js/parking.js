@@ -169,7 +169,7 @@ export function parkingPeekHtml(id, t, now = new Date(), locale = 'en-US') {
 }
 
 /** Render the parking card HTML for a resort id, or '' if we have no data. */
-export function parkingHtml(id, t, now = new Date(), locale = 'en-US') {
+export function parkingHtml(id, t, now = new Date(), locale = 'en-US', name = '') {
   const entry = parkingOf(id); if (!entry) return '';
   const today = todayLine(entry, t, now);
   const groups = GROUPS.map(g => {
@@ -191,12 +191,17 @@ export function parkingHtml(id, t, now = new Date(), locale = 'en-US') {
     <div class="park-act">${book}${more}${info}</div>
     ${notes}
     ${sourcesFooter(entry, t, locale)}
+    <div class="park-carpool">
+      <h4>${esc(t('cp_park_h'))}</h4>
+      <p>${esc(t('cp_park_text', name || t('park_h')))}</p>
+      <a class="btn primary" href="/carpool/?resort=${encodeURIComponent(id)}">${esc(t('cp_park_btn'))} →</a>
+    </div>
   </div>`;
 }
 
-export function renderParking(el, id, t, now, locale) {
+export function renderParking(el, id, t, now, locale, name) {
   if (el) {
-    const html = parkingHtml(id, t, now, locale);
+    const html = parkingHtml(id, t, now, locale, name);
     el.innerHTML = html;
     el.hidden = !html;
   }

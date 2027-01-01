@@ -1003,3 +1003,7 @@ button.mw-item.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 .mw-scan-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .mw-scan-name{font:inherit;font-size:14.5px;font-weight:650;color:var(--navy);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
 @media (max-width:560px){.mw-scan-img{flex-basis:56px;width:56px;height:52px}}
+
+.park-carpool{margin-top:14px;padding:12px;background:var(--surface2,#f1ece1);border:1px solid var(--line);border-radius:12px}
+.park-carpool h4{margin:0 0 4px;font-size:15px;font-weight:700;color:var(--ink)}
+.park-carpool p{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}

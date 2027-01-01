@@ -1079,3 +1079,22 @@ const V6 = {
   }
 };
 Object.assign(STR.en, V6.en); Object.assign(STR.zh, V6.zh); Object.assign(STR.es, V6.es);
+
+Object.assign(STR.en, {
+  nav_carpool: 'Carpool Match',
+  cp_park_h: 'Considering carpool instead?',
+  cp_park_text: 'We will match you with someone heading to {0} if there is a match. Enter your criteria first — the driver provides the car, the passenger splits gas and tolls.',
+  cp_park_btn: 'Find a carpool match'
+});
+Object.assign(STR.zh, {
+  nav_carpool: '拼车匹配',
+  cp_park_h: '考虑拼车吗？',
+  cp_park_text: '如果有匹配的人，我们会帮你匹配到同样去 {0} 的人。先填写你的需求——司机出车，乘客分担油费和过路费。',
+  cp_park_btn: '找拼车伙伴'
+});
+Object.assign(STR.es, {
+  nav_carpool: 'Match de carpool',
+  cp_park_h: '¿Consideras compartir coche?',
+  cp_park_text: 'Te emparejamos con alguien que va a {0} si hay un match. Ingresa tus criterios primero — el conductor pone el coche, el pasajero comparte gasolina y peajes.',
+  cp_park_btn: 'Buscar match de carpool'
+});

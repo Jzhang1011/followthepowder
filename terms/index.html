@@ -24,7 +24,7 @@
   <link rel="icon" href="../img/favicon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
   <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../css/ski.css?v=e4913acd7e" />
+  <link rel="stylesheet" href="../css/ski.css?v=d5fa413bcc" />
 <style>
 .spg-dd{position:relative;display:flex}
 .spg-dd::before{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
@@ -137,17 +137,23 @@
     </section>
 
     <section class="block">
-      <h2>6. No accounts or payments</h2>
-      <p>The service is free and does not require an account. We do not charge for access and do not collect payment information. How we handle the limited information the service does collect is described in our <a href="/privacy/">Privacy Policy</a>.</p>
+      <h2>6. No payments; optional carpool account</h2>
+      <p>The service is free. We do not charge for access and do not collect payment information. The conditions service needs no account; the optional carpool matching feature uses an email sign-in code. How we handle information is described in our <a href="/privacy/">Privacy Policy</a>.</p>
     </section>
 
     <section class="block">
-      <h2>7. Changes to the service and these terms</h2>
+      <h2>7. Carpool matching</h2>
+      <p><a href="/carpool/">Ski Carpool Match</a> introduces skiers who are travelling to the same resort so they can arrange to share a ride. The basic rule is: the driver provides the car, and the passenger splits gas and tolls. Any other arrangement is between the people involved.</p>
+      <p>We do not verify identities, driving licences, insurance, or vehicle condition, and we do not guarantee that any match, ride, or person is safe, reliable, or as described. Meeting and travelling with another user is entirely at your own risk and judgement. Meet in a public place, never prepay, and do not share your exact home address. You must be 18 or older to use carpool matching. Do not use it for commercial transport, advertising, or harassment; we may remove trips, block accounts, or pause the feature at any time. If something goes wrong, use the report button and contact <a href="mailto:admin@followthepowder.com">admin@followthepowder.com</a>.</p>
+    </section>
+
+    <section class="block">
+      <h2>8. Changes to the service and these terms</h2>
       <p>We may change, suspend, or discontinue the service, or update these terms, at any time. The date at the top will change when the terms are updated. Your continued use of the site after a change means you accept the updated terms.</p>
     </section>
 
     <section class="block">
-      <h2>8. Contact</h2>
+      <h2>9. Contact</h2>
       <p>Questions about these terms can be sent to <a href="mailto:admin@followthepowder.com">admin@followthepowder.com</a>.</p>
     </section>
   </main>
@@ -181,7 +187,7 @@
     </footer>
   </div>
 
-  <script type="module" src="../js/site.js?v=e4913acd7e"></script>
+  <script type="module" src="../js/site.js?v=d5fa413bcc"></script>
 <script>
 (function(){var dds=document.querySelectorAll('.spg-dd');dds.forEach(function(dd){var b=dd.querySelector('.spg-btn');b.addEventListener('click',function(e){e.stopPropagation();var was=dd.classList.contains('open');document.querySelectorAll('.spg-dd.open').forEach(function(x){x.classList.remove('open')});if(!was){dd.classList.add('open');dd.classList.remove('no-hover');b.setAttribute('aria-expanded','true')}else{b.setAttribute('aria-expanded','false')}});dd.querySelectorAll('.spg-menu a').forEach(function(a){a.addEventListener('click',function(){dd.classList.add('no-hover');dd.classList.remove('open');b.blur()})});dd.addEventListener('mouseleave',function(){dd.classList.remove('no-hover')})});document.addEventListener('click',function(e){if(!e.target.closest('.spg-dd')){document.querySelectorAll('.spg-dd.open').forEach(function(x){x.classList.remove('open')})}});})();
 </script>

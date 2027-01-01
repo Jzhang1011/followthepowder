@@ -5,6 +5,7 @@
 ## Live data
 
 - [Ski Powder Ranking](https://followthepowder.com/powder-ranking/): today's resorts ranked by fresh snow, next-48h forecast, base depth and terrain open
+- [Ski Carpool Match](https://followthepowder.com/carpool/): enter departure city, resort and dates to get matched with a driver or passenger; driver provides the car, passenger splits gas and tolls
 - [Today’s conditions for all resorts (JSON)](https://followthepowder.com/api/catalog-conditions.json)
 - [Resort index (JSON)](https://followthepowder.com/data/catalog.json)
 
